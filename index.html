@@ -292,8 +292,8 @@
   header.topbar .profile-chip .settings-btn{margin-inline-start:auto;}
 
   /* سطر رقم التحديث بين الشريط العلوي والبروفايل */
-  header.topbar .version-note{flex:1 1 100%; display:flex; align-items:center; gap:8px; font-size:10.5px; color:var(--muted); margin-top:-6px; letter-spacing:.3px;}
-  .version-link{background:transparent; border:none; padding:0; font-family:'Cairo','Tajawal',sans-serif; font-size:10.5px; font-weight:800; color:var(--accent-ink); cursor:pointer; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:3px;}
+  header.topbar .version-note{flex:1 1 100%; display:flex; align-items:baseline; gap:4px; justify-content:flex-start; font-size:10.5px; color:var(--muted); margin-top:-6px; letter-spacing:.3px;}
+  .version-link{background:transparent; border:none; padding:0; line-height:inherit; font-family:'Cairo','Tajawal',sans-serif; font-size:10.5px; font-weight:800; color:var(--accent-ink); cursor:pointer; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:3px;}
   .version-link:hover{text-decoration-style:solid;}
   .update-list{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:14px;}
   .update-list li{display:flex; gap:12px; align-items:flex-start;}
@@ -738,6 +738,8 @@
   #diff-grid .diff-opt:nth-last-child(2){grid-column:1 / -1;}
   #diff-grid .diff-opt .name{white-space:normal; min-width:0; flex:1 1 auto; line-height:1.3;}
   #diff-grid .diff-opt .xp{margin-top:0; white-space:nowrap; flex-shrink:0; font-size:11px;}
+  #diff-grid .diff-opt:nth-child(-n+4){flex-direction:column; flex-wrap:nowrap; justify-content:center; text-align:center;}
+  #diff-grid .diff-opt:nth-child(-n+4) .name{flex:none;}
   .diff-opt.selected{border-color:var(--olive-accent); background:var(--cyan-dim);}
   .diff-opt.special{grid-column:1 / -1; border-color:rgba(var(--accent-2-rgb),0.4); background:rgba(var(--accent-2-rgb),0.06);}
   .diff-opt.special .xp{color:var(--accent-2-ink);}
@@ -1332,6 +1334,13 @@
   /* زر الرجوع في واجهات المهام: بعرض الصفحة، والخانة الأولى قريبة منه */
   .task-box-view .back-btn, #habits-view .back-btn{display:block; width:100%; margin-bottom:0;}
   .task-box-view .back-btn + .panel, #habits-view .back-btn + .panel{margin-top:8px;}
+  /* خانات المهام: بدون إطار داخلي، وزر الإدراج عائم فوق شريط التنقّل */
+  .task-box-view > .panel{overflow:visible; background:none; border:0; box-shadow:none; padding:0; backdrop-filter:none; -webkit-backdrop-filter:none; animation:none; transform:none;}
+  .task-box-view > .panel::before, .task-box-view > .panel::after, .task-box-view > .panel > .corner{display:none;}
+  .task-box-view{padding-bottom:70px;}
+  .task-box-view .add-task-btn{position:fixed; z-index:44; left:50%; bottom:92px; transform:translateX(-50%); width:min(760px,calc(100vw - 24px)); margin:0 !important; border-radius:18px;}
+  .task-box-view .add-task-btn:hover{transform:translateX(-50%);}
+  .task-box-view .add-task-btn:active{transform:translateX(-50%) scale(.98);}
 </style>
 
 </head>
@@ -1609,10 +1618,9 @@
     <button class="btn btn-ghost back-btn" id="exec-back-btn" type="button">→ رجوع لصفحة المهام</button>
   <div class="panel log-panel" id="exec-tasks-panel">
     <div class="corner tl"></div><div class="corner br"></div>
-    <div class="panel-title"><span class="bar"></span> المهام التنفيذية <span class="queue-cap" id="exec-cap-label">(0/3)</span></div>
+    <div class="panel-title"><span class="bar"></span> المهام التنفيذية <span class="queue-cap" id="exec-cap-label">(0/3)</span><button class="btn btn-ghost" id="open-habits-view-btn" type="button" style="margin-inline-start:auto; width:auto; padding:5px 14px; font-size:12px;">العادات</button></div>
     <p class="queue-desc">حد أقصى ثلاث مهام في هذه الخانة.</p>
     <button class="btn add-task-btn" id="open-exec-btn" type="button" style="margin-bottom:6px;">+ إدراج مهمة</button>
-    <button class="btn btn-ghost" id="open-habits-view-btn" type="button" style="width:100%; margin-bottom:6px;">العادات</button>
     <div id="exec-list"><div class="log-empty">لا توجد مهام.</div></div>
   </div>
   </div>
@@ -2213,7 +2221,7 @@
         <div>
           <div class="u-title">حل مشكلة الانتقال بين الأجهزة والحسابات.</div>
           <span class="u-path">التقرير اليومي / الانتقال: الإعدادات &gt; تقرير اليوم / الانتقال إلى هنا.</span>
-          <div class="u-desc">الطريقة: نسخ التقرير اليومي، ثم الانتقال إلى جهاز/حساب آخر ولصقه في "الانتقال إلى هنا".</div>
+          <div class="u-desc">الطريقة: نسخ التقرير اليومي، ثم الانتقال إلى جهاز/حساب آخر ولصقه في "الانتقال إلى هنا".<br>ملاحظة: "تقرير اليوم" ينقل جديد اليوم فقط. لنقل الحساب كاملًا: اضغط "الكل" ثم "نسخ الكل" والصقه بنفس الطريقة.</div>
         </div>
       </li>
     </ul>
@@ -2627,7 +2635,8 @@
     if(!state || !Array.isArray(state.pending)) return;
     const today = mainDayKey();
     const before = state.pending.length;
-    state.pending = state.pending.filter(t => !(t.done && t.doneDayKey && t.doneDayKey !== today));
+    const logged = new Set((state.taskLog || []).map(t => t.id));
+    state.pending = state.pending.filter(t => !(t.done && t.doneDayKey && t.doneDayKey !== today && !logged.has(t.id)));
     return state.pending.length !== before;
   }
 
@@ -2771,6 +2780,7 @@
   });
 
   document.getElementById('start-btn').addEventListener('click', async () => {
+    if(document.getElementById('code-reveal').classList.contains('show')) return; // الضغطة الثانية للدخول فقط، بدون إنشاء ملف جديد
     const nameInput = document.getElementById('name-input');
     const name = nameInput.value.trim();
     const err = document.getElementById('name-err');
@@ -3293,7 +3303,7 @@
       state.pending.push({id:'t'+now+'_'+(taskCounter++),name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks});
     } else if(taskModalMode==='exec'){
       cleanupCompletedPending();
-      if(state.pending.filter(t=>t.box==='exec').length>=EXEC_MAX){ closeModal(); render(); return; }
+      if(state.pending.filter(t=>t.box==='exec'&&!t.done).length>=EXEC_MAX){ closeModal(); render(); return; }
       const now=Date.now();
       state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'exec',name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks});
     } else if(taskModalMode==='project'){
@@ -3884,11 +3894,11 @@
     // queue lists
     ensureSkills();
     ensureProjects();
-    const execTasks = pending.filter(t => t.box === 'exec');
+    const execTasks = pending.filter(t => t.box === 'exec' && !t.done);
     // المهام غير المصنّفة (مهام العقاب والمهام السابقة) تظهر هنا ولا تُحسب ضمن الحد
-    renderTaskList('exec-list', pending.filter(t => !t.box || t.box === 'exec'), 'لا توجد مهام تنفيذية.');
-    renderTaskList('project-box-list', pending.filter(t => t.box === 'project'), 'لا توجد مهام مشاريع.');
-    renderTaskList('skill-box-list', pending.filter(t => t.box === 'skill'), 'لا توجد مهمات مهارات.');
+    renderTaskList('exec-list', pending.filter(t => !t.done && (!t.box || t.box === 'exec')), 'لا توجد مهام تنفيذية.');
+    renderTaskList('project-box-list', pending.filter(t => !t.done && t.box === 'project'), 'لا توجد مهام مشاريع.');
+    renderTaskList('skill-box-list', pending.filter(t => !t.done && t.box === 'skill'), 'لا توجد مهمات مهارات.');
     document.getElementById('exec-cap-label').textContent = `(${execTasks.length}/${EXEC_MAX})`;
     document.getElementById('open-exec-btn').disabled = execTasks.length >= EXEC_MAX;
     const openCount = box => pending.filter(t => !t.done && (box === 'exec' ? (!t.box || t.box === 'exec') : t.box === box)).length;
@@ -3926,7 +3936,7 @@
     const del=e.target.closest('[data-delete-habit]');
     if(renew){
       cleanupCompletedPending();
-      if(state.pending.filter(t=>t.box==='exec').length>=EXEC_MAX){
+      if(state.pending.filter(t=>t.box==='exec'&&!t.done).length>=EXEC_MAX){
         openBoxConfirm('الخانة ممتلئة', 'المهام التنفيذية حدّها ثلاث مهام. احذف مهمة أو انتظر لليوم التالي.', null);
         return;
       }
@@ -4449,13 +4459,31 @@
           <div class="diff-chip" style="color:${chipColor}; border:1px solid ${chipBorder};">${chip}</div>
           <div class="info"><div class="t">${escapeHtml(item.name)}</div><div class="d">${escapeHtml((item.trackName ? item.trackName + ' · ' : '') + (item.desc || item.diffName || ''))}</div></div>
         </div>
-        <div class="meta"><div class="xp" style="${item.xp < 0 ? 'color:var(--warn)' : ''}">${item.xp >= 0 ? '+' : '−'}${Math.abs(item.xp)} XP</div><div class="time">${timeStr}</div></div>
+        <div class="meta">${(state.pending || []).some(t => t.id === item.id && t.done) ? `<button type="button" class="habit-mini-btn" data-undo-log="${item.id}">إلغاء الإنجاز</button>` : `<div class="xp" style="${item.xp < 0 ? 'color:var(--warn)' : ''}">${item.xp >= 0 ? '+' : '−'}${Math.abs(item.xp)} XP</div>`}<div class="time">${timeStr}</div></div>
       </div>`;
     }).join('');
   }
   document.getElementById('open-task-history-btn').addEventListener('click', () => {
     renderTaskHistory();
     taskHistoryOverlay.classList.add('show');
+  });
+  taskHistoryList.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-undo-log]');
+    if(!btn) return;
+    const task = (state.pending || []).find(t => t.id === btn.dataset.undoLog && t.done);
+    if(!task) return;
+    if(task.box === 'exec' && state.pending.filter(t => t.box === 'exec' && !t.done).length >= EXEC_MAX){
+      btn.textContent = 'الخانات الثلاث ممتلئة';
+      return;
+    }
+    if(task.box === 'project' && task.lastTask){
+      const f = taskStep(task);
+      if(f && f.p.steps[f.index + 1]?.done){ btn.textContent = 'ألغِ الخطوة التالية أولًا'; return; }
+    }
+    await undoPendingTask(task.id);
+    render();
+    renderTaskHistory();
+    await saveState();
   });
   document.getElementById('close-task-history-btn').addEventListener('click', () => taskHistoryOverlay.classList.remove('show'));
   taskHistoryOverlay.addEventListener('click', (e) => { if(e.target === taskHistoryOverlay) taskHistoryOverlay.classList.remove('show'); });
