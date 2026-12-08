@@ -756,7 +756,7 @@
   .diff-opt.special.selected{border-color:var(--silver-accent); background:rgba(var(--accent-2-rgb),0.16); box-shadow:0 0 20px -6px rgba(var(--accent-2-rgb),0.5);}
   #penalty-grid .diff-opt .xp{color:var(--accent-2-ink);}
   #penalty-grid .diff-opt.selected{border-color:var(--silver-accent); background:rgba(var(--accent-2-rgb),0.12); box-shadow:0 0 20px -6px rgba(var(--accent-2-rgb),0.5);}
-  .penalty-task-field{background:rgba(var(--accent-2-rgb),0.035);border:1px dashed rgba(var(--accent-2-rgb),0.28);border-radius:11px;padding:10px 12px;margin-bottom:14px;}
+  .penalty-task-field{background:rgba(var(--accent-2-rgb),0.035);border:1px solid rgba(var(--accent-2-rgb),0.28);border-radius:11px;padding:10px 12px;margin-bottom:14px;}
   .field .penalty-task-toggle{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;margin-bottom:10px;}
   .penalty-task-toggle input{
     appearance:none;-webkit-appearance:none;
@@ -2174,6 +2174,19 @@
         إضافة مهمة عقاب
       </label>
       <input type="text" id="penalty-task-input" class="penalty-task-input" maxlength="120" placeholder="مثال: تنظيف الغرفة بالكامل" style="display:none;">
+      <div id="penalty-count-wrap" style="display:none;margin-top:10px;">
+        <div class="diff-grid" id="penalty-type-grid" style="margin-bottom:8px;">
+          <div class="diff-opt selected" data-ptype="exec"><div class="name">تنفيذية</div><div class="xp">تُنجَز بالإتمام</div></div>
+          <div class="diff-opt" data-ptype="count"><div class="name">تعدادية</div><div class="xp">تُنجَز بالعدّ</div></div>
+        </div>
+        <div id="penalty-count-opts" style="display:none;">
+          <input type="number" id="penalty-count-target" class="penalty-task-input" inputmode="numeric" min="1" max="100000" placeholder="العدد المطلوب، مثال: 100" style="display:block;">
+          <div class="diff-grid" id="penalty-count-mode-grid" style="margin-top:8px;">
+            <div class="diff-opt selected" data-pcount-mode="up"><div class="name">تصاعدي</div><div class="xp">من 0 إلى العدد</div></div>
+            <div class="diff-opt" data-pcount-mode="down"><div class="name">تنازلي</div><div class="xp">من العدد إلى 0</div></div>
+          </div>
+        </div>
+      </div>
       <div class="penalty-task-hint">إذا أضفت مهمة وأتممتها يُسترجع الخصم الذي حصل بسبب هذه العقوبة. يمكنك تنفيذ العقوبة بدون إضافة مهمة.</div>
       <div class="field-err" id="penalty-task-err">اكتب مهمة العقاب أو ألغِ خيار إضافة مهمة العقاب.</div>
     </div>
@@ -4020,8 +4033,16 @@
     document.getElementById('penalty-task-input').value='';
     document.getElementById('penalty-task-enabled').checked=false;
     document.getElementById('penalty-task-input').style.display='none';
+    document.getElementById('penalty-count-wrap').style.display='none';
+    penaltyTaskType='exec';
+    document.querySelectorAll('[data-ptype]').forEach(o=>o.classList.toggle('selected',o.dataset.ptype==='exec'));
+    document.getElementById('penalty-count-opts').style.display='none';
+    document.getElementById('penalty-count-target').value='';
+    penaltyCountMode='up';
+    document.querySelectorAll('[data-pcount-mode]').forEach(o=>o.classList.toggle('selected',o.dataset.pcountMode==='up'));
     document.getElementById('penalty-reason-err').style.display='none';
     document.getElementById('penalty-task-err').style.display='none';
+    document.getElementById('penalty-task-err').textContent='اكتب مهمة العقاب أو ألغِ خيار إضافة مهمة العقاب.';
     selectedPenalty = null;
     selectedPenaltyTrack = null;
     penaltyGrid.querySelectorAll('.diff-opt').forEach(o => o.classList.remove('selected'));
@@ -4035,8 +4056,23 @@
   document.getElementById('penalty-task-enabled').addEventListener('change', (e) => {
     const input = document.getElementById('penalty-task-input');
     input.style.display = e.target.checked ? 'block' : 'none';
+    document.getElementById('penalty-count-wrap').style.display = e.target.checked ? 'block' : 'none';
     document.getElementById('penalty-task-err').style.display='none';
     if(e.target.checked) input.focus();
+  });
+  let penaltyCountMode = 'up';
+  let penaltyTaskType = 'exec';   // exec | count — زر تبادلي
+  document.getElementById('penalty-type-grid').addEventListener('click', (e) => {
+    const o = e.target.closest('[data-ptype]'); if(!o) return;
+    penaltyTaskType = o.dataset.ptype;
+    document.querySelectorAll('[data-ptype]').forEach(x => x.classList.toggle('selected', x === o));
+    document.getElementById('penalty-count-opts').style.display = penaltyTaskType === 'count' ? 'block' : 'none';
+    document.getElementById('penalty-task-err').style.display='none';
+  });
+  document.getElementById('penalty-count-mode-grid').addEventListener('click', (e) => {
+    const o = e.target.closest('[data-pcount-mode]'); if(!o) return;
+    penaltyCountMode = o.dataset.pcountMode;
+    document.querySelectorAll('[data-pcount-mode]').forEach(x => x.classList.toggle('selected', x === o));
   });
 
   document.getElementById('open-penalty-btn').addEventListener('click', openPenaltyModal);
@@ -4055,6 +4091,13 @@
     let ok = true;
     if(!reason){ document.getElementById('penalty-reason-err').style.display='block'; ok=false; }
     if(penaltyTaskEnabled && !penaltyTaskName){ document.getElementById('penalty-task-err').style.display='block'; ok=false; }
+    const penaltyCountOn = penaltyTaskEnabled && penaltyTaskType === 'count';
+    const penaltyCountTarget = Math.floor(Number(document.getElementById('penalty-count-target').value));
+    if(penaltyCountOn && !(penaltyCountTarget >= 1 && penaltyCountTarget <= 100000)){
+      document.getElementById('penalty-task-err').textContent='اكتب العدد المطلوب لمهمة العقاب التعدادية (من 1 فصاعدًا).';
+      document.getElementById('penalty-task-err').style.display='block';
+      ok=false;
+    }
     if(penaltyTaskEnabled && (state.pending || []).length >= dailyTaskMax()){
       document.getElementById('penalty-task-err').textContent='قائمة المهام ممتلئة. احذف أو أنجز مهمة أولًا.';
       document.getElementById('penalty-task-err').style.display='block';
@@ -4076,7 +4119,8 @@
         id:'t' + Date.now() + '_' + (taskCounter++),
         name:penaltyTaskName, desc:'مهمة عقاب مرتبطة بعقوبة: ' + pObj.name,
         xp:0, diffKey:'penalty', diffName:'مهمة عقاب', trackKey:selectedPenaltyTrack || '', trackName:TRACKS.find(t=>t.key===selectedPenaltyTrack)?.name || '',
-        createdTs:Date.now(), subtasks:[], penaltyTask:true, penaltyId:penaltyId
+        createdTs:Date.now(), subtasks:[], penaltyTask:true, penaltyId:penaltyId,
+        ...(penaltyCountOn ? { box:'count', countMode:penaltyCountMode, target:penaltyCountTarget, count:0 } : {})
       });
     }
     await saveState();
@@ -6500,11 +6544,11 @@
   function countItemHtml(t){
     const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     return `<div class="queue-item count-card" data-open-counter="${t.id}" role="button" tabindex="0">
-      <div class="left"><div class="info"><div class="t">${escapeHtml(t.name)}</div>
-        <div class="d">${escapeHtml(t.trackName)} · ${escapeHtml(t.diffName)} · +${t.xp} XP</div>
+      <div class="left"><div class="info"><div class="t">${escapeHtml(t.name)}${t.penaltyTask ? ' <span style="color:var(--accent-2-ink);font-size:10px;font-family:Tajawal;">· مهمة عقاب</span>' : ''}</div>
+        <div class="d">${t.penaltyTask ? 'إتمامها يسترجع خصم العقوبة' : `${escapeHtml(t.trackName)} · ${escapeHtml(t.diffName)} · +${t.xp} XP`}</div>
         <div class="queue-progress">${t.countMode === 'down' ? 'تنازلي · المتبقي ' + (t.target - t.count) : 'تصاعدي · ' + t.count} من ${t.target}</div></div></div>
       <div class="actions">
-        <button type="button" class="icon-btn icon-edit" data-edit-task="${t.id}" title="تعديل">${icon('<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>')}</button>
+        ${t.penaltyTask ? '' : `<button type="button" class="icon-btn icon-edit" data-edit-task="${t.id}" title="تعديل">${icon('<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>')}</button>`}
         <button type="button" class="icon-btn icon-del" data-cancel="${t.id}" title="حذف">${icon('<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>')}</button>
       </div></div>`;
   }
