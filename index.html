@@ -45,7 +45,7 @@
     --muted-2:#707070;
     --on-accent:#000000;
     --on-accent-rgb:0,0,0;
-    --warn:#FF4D5E;
+    --warn:#8A8A8A;
     --page-ink:#FFFFFF;
     --accent-ink:#3DD9CE;
     --accent-hi-ink:#8CF0E8;
@@ -59,7 +59,7 @@
     --cyan-dim:rgba(61,217,206,0.20);
     --scrim-rgb:0,0,0;
     --nav-rgb:0,0,0;
-    --warn-rgb:255,77,94;
+    --warn-rgb:138,138,138;
     --ov-rgb:255,255,255;
     --glow-rgb:61,217,206;
     --radius:16px;
@@ -90,7 +90,7 @@
     --muted-2:#8A8A8A;
     --on-accent:#FFFFFF;
     --on-accent-rgb:255,255,255;
-    --warn:#D6283A;
+    --warn:#6B6B6B;
     --page-ink:#0A0A0A;
     --accent-ink:#007A75;
     --accent-hi-ink:#007A75;
@@ -104,7 +104,7 @@
     --cyan-dim:rgba(0,122,117,0.16);
     --scrim-rgb:0,0,0;
     --nav-rgb:255,255,255;
-    --warn-rgb:214,40,58;
+    --warn-rgb:107,107,107;
     --ov-rgb:0,0,0;
     --glow-rgb:0,122,117;
     --radius:16px;
@@ -1377,9 +1377,23 @@
     --accent:#7E6100; --accent-rgb:126,97,0; --accent-hi:#907100; --accent-hi-rgb:144,113,0; --accent-mid:#6B5200;
     --accent-ink:#7E6100; --accent-hi-ink:#7E6100; --cyan-dim:rgba(126,97,0,0.16); --glow-rgb:126,97,0;
   }
-  /* النمط الأحمر: لون التحذير/العقوبة يختلف عن لون التمييز حتى لا يتشابها */
-  :root[data-palette="red"]{ --warn:#FFC247; --warn-rgb:255,194,71; }
-  :root[data-theme="light"][data-palette="red"]{ --warn:#8A5A00; --warn-rgb:138,90,0; }
+  /* لون الخصم والعقوبات: درجة داكنة/خافتة من درجات النمط المختار (بدل الأحمر الثابت) — تبقى دالّة على الخصم بدرجتها الأعمق من لون التمييز */
+  :root[data-palette="green"]{ --warn:#1FA39A; --warn-rgb:31,163,154; }
+  :root[data-theme="light"][data-palette="green"]{ --warn:#004E4B; --warn-rgb:0,78,75; }
+  :root[data-palette="blue"]{ --warn:#3469C9; --warn-rgb:52,105,201; }
+  :root[data-theme="light"][data-palette="blue"]{ --warn:#0F3A8A; --warn-rgb:15,58,138; }
+  :root[data-palette="purple"]{ --warn:#8A55E0; --warn-rgb:138,85,224; }
+  :root[data-theme="light"][data-palette="purple"]{ --warn:#45208A; --warn-rgb:69,32,138; }
+  :root[data-palette="red"]{ --warn:#C93A47; --warn-rgb:201,58,71; }
+  :root[data-theme="light"][data-palette="red"]{ --warn:#7A1220; --warn-rgb:122,18,32; }
+  :root[data-palette="orange"]{ --warn:#D2751A; --warn-rgb:210,117,26; }
+  :root[data-theme="light"][data-palette="orange"]{ --warn:#7A3C00; --warn-rgb:122,60,0; }
+  :root[data-palette="yellow"]{ --warn:#C9A21A; --warn-rgb:201,162,26; }
+  :root[data-theme="light"][data-palette="yellow"]{ --warn:#5C4700; --warn-rgb:92,71,0; }
+  :root[data-palette="lime"]{ --warn:#3AA84F; --warn-rgb:58,168,79; }
+  :root[data-theme="light"][data-palette="lime"]{ --warn:#0F5220; --warn-rgb:15,82,32; }
+  :root:not([data-palette]), :root[data-palette="mono"]{ --warn:#8A8A8A; --warn-rgb:138,138,138; }
+  :root[data-theme="light"]:not([data-palette]), :root[data-theme="light"][data-palette="mono"]{ --warn:#6B6B6B; --warn-rgb:107,107,107; }
   .pal-opt[data-palette="green"] .sw{background:#3DD9CE;}
   :root[data-theme="light"] .pal-opt[data-palette="green"] .sw{background:#00716D;}
   :root[data-theme="light"] .pal-opt[data-palette="lime"] .sw{background:#19742A;}
@@ -1855,7 +1869,7 @@
     <div class="panel log-panel">
       <div class="corner tl"></div><div class="corner br"></div>
       <div class="panel-title"><span class="bar"></span> <span id="habits-title">العادات</span></div>
-      <p class="queue-desc">جدّد العادة يوميًا وأنجزها من خانتها. تُثبَّت بعد 21 يوم إنجاز خلال دورة من 28 يومًا، وتُحذف إذا انتهت الدورة قبل ذلك، أو إذا انقطعت عنها 14 يومًا متتالية حتى بعد تثبيتها.</p>
+      <p class="queue-desc">تتجدد العادة وحدها كل يوم، أنجزها من خانتها. تُثبَّت بعد 21 يوم إنجاز خلال دورة من 28 يومًا، وتُحذف إذا انتهت الدورة قبل ذلك، أو إذا انقطعت عنها 14 يومًا متتالية حتى بعد تثبيتها.</p>
       <button class="btn add-task-btn" id="open-habit-btn" type="button">+ إضافة عادة</button>
       <div id="habits-list"><div class="log-empty">لا توجد عادات بعد — أضف أول عادة.</div></div>
     </div>
@@ -2814,7 +2828,7 @@
         if(Array.isArray(v)){
           const withD = v.filter(e => e && Number.isFinite(e.desire));
           day = { desire: withD.length ? withD[withD.length - 1].desire : null,
-                  events: v.filter(e => e && typeof e.slip === 'boolean').map(e => ({ slip: e.slip, ts: e.ts })) };
+                  events: v.filter(e => e && typeof e.slip === 'boolean').map(e => ({ slip: e.slip, ts: e.ts, id: e.id })) };
         } else if(v && Array.isArray(v.events)){
           day = { desire: Number.isFinite(v.desire) ? v.desire : null, events: v.events.filter(e => e && typeof e.slip === 'boolean') };
         } else if(v && typeof v === 'object'){
@@ -4455,6 +4469,7 @@
 
     // habits
     if(sweepHabits()) saveState();
+    if(autoRenewHabits()){ saveState(); render(); return; }
     renderHabits();
     showHabitNotices();
   }
@@ -4624,7 +4639,13 @@
         return f ? pickStep(f.p.id, relink) : pickProject(relink);
       }
     }
-    const {doneDays,cycleStart,trackStart,confirmed,confirmedDay,...base}=h;
+    addHabitTask(h);
+    await saveState();
+    openTaskBoxView(HABIT_BOXES[box].view);
+  }
+  function addHabitTask(h){
+    const box=h.box||'exec';
+    const {doneDays,cycleStart,trackStart,confirmed,confirmedDay,autoDay,...base}=h;
     const now=Date.now();
     const task={...JSON.parse(JSON.stringify(base)), habitId:h.id, box, id:'t'+now+'_'+(taskCounter++), createdTs:now, startedTs:now,
       subtasks:(h.subtasks||[]).map(st=>({...st,id:'st'+now+'_'+(taskCounter++),done:false}))};
@@ -4632,8 +4653,26 @@
     if(box==='count') task.count=0;
     if(box==='skill'){ task.timerStartTs=null; if(task.timeMode==='open'){ task.minutes=0; task.xp=0; } }
     state.pending.push(task);
-    await saveState();
-    openTaskBoxView(HABIT_BOXES[box].view);
+    return task;
+  }
+  // تجديد تلقائي: كل يوم تُدرج كل عادة وحدها (مرة واحدة في اليوم) إن لم تُنجَز ولم تكن مُدرجة، وتتخطى بصمت ما يتعذّر (خانة ممتلئة، تعارض وقت، ربط ناقص)
+  function autoRenewHabits(){
+    ensureHabits();
+    const today=mainDayKey(); let changed=false;
+    state.habits.forEach(h=>{
+      const box=h.box||'exec';
+      if(h.autoDay===today || (h.doneDays||[]).includes(today)) return;
+      if(state.pending.some(t=>t.habitId===h.id && !t.done)){ h.autoDay=today; changed=true; return; }
+      if(box==='exec' && state.pending.filter(t=>t.box==='exec'&&!t.done).length>=EXEC_MAX) return;
+      if(box==='plan' && state.pending.some(t=>t.box==='plan' && !t.done && t.planFrom<h.planTo && h.planFrom<t.planTo)) return;
+      if(box==='skill' && !(state.skills||[]).some(sk=>sk.id===h.skillId)) return;
+      if(box==='project'){
+        const f=findProjectStep({projectId:h.linkProjectId, stepId:h.linkStepId});
+        if(!f || f.step.done || !stepUnlocked(f.p,f.index)) return;
+      }
+      addHabitTask(h); h.autoDay=today; changed=true;
+    });
+    return changed;
   }
   document.getElementById('open-habit-btn').addEventListener('click', ()=>habitFilter ? startHabit(habitFilter) : pickHabitBox());
   habitsList.addEventListener('click',async e=>{
@@ -6229,6 +6268,9 @@
     document.querySelectorAll('#syn-desire-grid .diff-opt').forEach(o => o.classList.toggle('selected', Number(o.dataset.desire) === shown));
     document.querySelectorAll('#syn-result-grid .diff-opt').forEach(o => o.classList.toggle('selected', o.dataset.result === synEntry.result));
   }
+  const SYN_OVERCOME_XP = 250;
+  const SYN_SLIP_XP = 125;
+  const SYN_OVERCOME_TRACKS = ['body', 'mind', 'faith', 'psych'];
   let synLogAll = false;   // false: آخر تسجيلين · true: كل تسجيلات اليوم
   function renderSynEntryList(){
     const el = document.getElementById('syn-entry-list');
@@ -6307,7 +6349,35 @@
     if(!addDesire && !synEntry.result){ document.getElementById('syn-desire-err').style.display = 'block'; return; }
     if(!syn.logs[synEntry.key]) syn.logs[synEntry.key] = day;
     if(addDesire) day.desire = synEntry.desire;
-    if(synEntry.result) day.events.push({ slip: synEntry.result === 'slip', ts: Date.now() });
+    if(synEntry.result){
+      const ev = { slip: synEntry.result === 'slip', ts: Date.now() };
+      ev.id = 'synev_' + ev.ts + '_' + Math.random().toString(36).slice(2, 6);
+      if(ev.slip){
+        // كل زلّة: خصم 125 من كل من البدني والعقلي والإيماني والنفسي
+        if(!state.penalties) state.penalties = [];
+        SYN_OVERCOME_TRACKS.forEach(k => {
+          const tr = TRACKS.find(t => t.key === k);
+          if(!tr) return;
+          const deductedAmount = Math.min(state.xp, SYN_SLIP_XP);
+          const trackDeductedAmount = Math.min(getTrackXP(k), deductedAmount);
+          state.penalties.push({ id: ev.id + '_' + k, synEv: ev.id, name: 'زلّة متلازمة', amount: SYN_SLIP_XP, deductedAmount, trackKey: k, trackName: tr.name, trackDeductedAmount, reason: 'زلّة متلازمة', ts: ev.ts, restored: false });
+          state.xp = Math.max(0, state.xp - deductedAmount);
+        });
+      } else {
+        // كل تجاوز: 250 اكسبي في كل من البدني والعقلي والإيماني والنفسي
+        SYN_OVERCOME_TRACKS.forEach(k => {
+          const tr = TRACKS.find(t => t.key === k);
+          if(tr) recordTask({ id: ev.id + '_' + k, splitOf: ev.id, synEv: ev.id, name: 'تجاوز متلازمة', desc: 'تجاوز متلازمة', xp: SYN_OVERCOME_XP, trackKey: k, trackName: tr.name, ts: ev.ts, done: true });
+        });
+        state.xp += SYN_OVERCOME_XP * SYN_OVERCOME_TRACKS.length;
+      }
+      day.events.push(ev);
+      closeSynEntry();
+      render();
+      saveState();
+      if(!ev.slip) showCelebration('تجاوز!', 'بدني · عقلي · إيماني · نفسي', SYN_OVERCOME_XP * SYN_OVERCOME_TRACKS.length);
+      return;
+    }
     closeSynEntry();
     render();
     saveState();
@@ -6318,7 +6388,20 @@
     if(!syn) return;
     const day = synDayOf(syn, synEntry.key);
     const evBtn = e.target.closest('[data-syn-entry-del]');
-    if(evBtn) day.events.splice(Number(evBtn.dataset.synEntryDel), 1);
+    if(evBtn){
+      const removed = day.events.splice(Number(evBtn.dataset.synEntryDel), 1)[0];
+      if(removed && removed.id){   // التراجع عن اكسبي التجاوز / خصم الزلّة المحذوفة
+        if(removed.slip){
+          const pens = (state.penalties || []).filter(pn => pn.synEv === removed.id);
+          pens.forEach(pn => { if(!pn.restored) state.xp += Number(pn.deductedAmount) || 0; });
+          state.penalties = (state.penalties || []).filter(pn => pn.synEv !== removed.id);
+        } else {
+          state.tasks = (state.tasks || []).filter(t => t.synEv !== removed.id);
+          removeTaskLogById(removed.id);
+          state.xp = Math.max(0, state.xp - SYN_OVERCOME_XP * SYN_OVERCOME_TRACKS.length);
+        }
+      }
+    }
     else if(e.target.closest('[data-syn-desire-del]')) day.desire = null;
     else return;
     if(day.desire === null && !day.events.length) delete syn.logs[synEntry.key];
