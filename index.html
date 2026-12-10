@@ -7591,7 +7591,7 @@
     el.style.fontWeight = n.bold ? '700' : '400';
     $('note-bold').setAttribute('aria-pressed', String(!!n.bold));
     // المسافة تحت الكتابة تتناسب مع حجم الخط
-    el.parentElement.style.paddingBottom = n.text.trim() ? Math.round(n.size * 0.6) + 'px' : '';
+    el.parentElement.style.paddingBottom = n.text.trim() ? Math.round(n.size * 0.1) + 'px' : '';
     $('note-size-val').textContent = n.size;
   }
   function update(){
