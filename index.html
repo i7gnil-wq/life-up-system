@@ -435,10 +435,17 @@
   .rank-node .mini-bar{height:4px; border-radius:3px; background:linear-gradient(90deg, rgba(var(--ov-rgb),0.03), rgba(var(--ov-rgb),0.09)); margin-top:6px; overflow:hidden;}
   .rank-node .mini-fill{height:100%; background:var(--olive-accent); width:0%; border-radius:3px;}
 
+  .rail-toggle-btn{margin-inline-start:auto; background:none; border:none; padding:2px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--accent-ink);}
+  .rail-toggle-btn svg{width:16px; height:16px; transition:transform .2s ease;}
+  .rail-toggle-btn.open svg{transform:rotate(180deg);}
+  .rail-toggle-btn[hidden]{display:none;}
   /* governor horizontal rail */
   .rail.gov-mode{padding-inline-start:0;}
   .rail.gov-mode::before{display:none;}
   .gov-head{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+  .gov-head .stars{display:flex; gap:2px;}
+  .gov-head .stars svg{width:11px; height:11px; filter:drop-shadow(0 0 1.5px rgba(var(--accent-rgb),0.55));}
+  .rail.gov-mode > .range{font-size:10.5px; color:var(--muted); font-family:'Tajawal'; opacity:.8;}
   .gov-name{font-family:'Tajawal'; font-weight:800; font-size:18px; color:var(--text);}
   .gov-window{position:relative; overflow:hidden; padding:4px 0 2px;
     -webkit-mask-image:linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%);
@@ -726,6 +733,12 @@
   }
   .modal textarea::-webkit-resizer{background-color:rgba(var(--accent-rgb),0.18);}
   .modal textarea:focus, .modal input:focus{border-color:var(--olive-accent); box-shadow:0 0 0 3px var(--cyan-dim);}
+  .path-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .path-grid .diff-opt{display:flex; align-items:center; justify-content:center; text-align:center; padding-inline:4px;}
+  .path-grid .diff-opt .name{font-size:13px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;}
+  .track-chip{background:transparent; border:1px solid rgba(var(--accent-rgb),.45); color:var(--accent-ink); border-radius:999px; font-family:'Tajawal'; font-weight:800; font-size:10.5px; line-height:1.4; padding:1px 9px; margin-inline-start:6px; cursor:pointer;}
+  .track-chip.none{border-style:dashed; color:var(--muted);}
+  .syn-col-track{display:block; margin:3px auto 0; font-size:9.5px; padding:0 6px; margin-inline-start:auto;}
   .diff-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:6px;}
   .diff-grid > .diff-opt{min-width:0; box-sizing:border-box;}
   .diff-opt{
@@ -741,6 +754,18 @@
   #diff-grid .diff-opt:nth-last-child(2){grid-column:1 / -1;}
   #diff-grid .diff-opt .name{white-space:normal; min-width:0; flex:1 1 auto; line-height:1.3;}
   #diff-grid .diff-opt .xp{margin-top:0; white-space:nowrap; flex-shrink:0; font-size:11px;}
+  #diff-grid .crit-label{font-size:12px;font-weight:800;color:var(--text);margin-top:2px;}
+  #diff-grid .crit-label span{font-weight:500;color:var(--muted);font-size:10.5px;margin-inline-start:6px;}
+  #diff-grid .crit-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px;}
+  #diff-grid .crit-row .diff-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:50px;padding:0 2px;text-align:center;box-sizing:border-box;overflow:hidden;}
+  #diff-grid .crit-row .diff-opt .n{font-family:'Tajawal';font-weight:800;font-size:15px;line-height:1;color:var(--accent-ink);}
+  #diff-grid .crit-row .diff-opt .name{font-size:10px;flex:none;line-height:1;white-space:nowrap;max-width:100%;}
+  #diff-grid .crit-row > .diff-opt{grid-column:auto !important;min-width:0;width:auto;margin:0;flex-wrap:nowrap;}
+  #diff-grid .crit-row .diff-opt .name{overflow:hidden;text-overflow:ellipsis;}
+  #diff-grid .diff-opt.special{display:flex;align-items:center;justify-content:center;}
+  #diff-grid .crit-preview{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(var(--accent-rgb),0.28);background:rgba(var(--accent-rgb),0.06);font-size:11.5px;color:var(--text);}
+  #diff-grid .crit-preview b{font-family:'Tajawal';font-weight:800;color:var(--accent-ink);font-size:13px;white-space:nowrap;}
+  #diff-grid .crit-hint{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.5;}
   #diff-grid .diff-opt:nth-child(-n+4){flex-direction:column; flex-wrap:nowrap; justify-content:center; text-align:center;}
   #diff-grid .diff-opt:nth-child(-n+4) .name{flex:none;}
   #header-note{flex:1 1 100%; min-width:0; text-align:center; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; color:var(--accent-ink);}
@@ -867,6 +892,15 @@
   .track-card .tp-label{font-size:9.5px; font-weight:700; color:var(--muted); text-align:right; line-height:1.2;}
   .track-card .tp-num{font-family:'Tajawal'; font-weight:900; font-size:38px; line-height:1; color:var(--accent-ink); text-align:center; letter-spacing:-.5px; flex:1; display:flex; align-items:center; justify-content:center; white-space:nowrap; min-width:0; padding-top:12px;}
   .track-card .track-info{position:relative;}
+  .track-card .tp-goal{font-size:9.5px; color:var(--muted); text-align:center; line-height:1.3; margin-bottom:12px;}
+  .track-card .tp-goal.set{color:var(--accent-ink); font-weight:700;}
+  .track-card .tp-goal .g-bar{height:4px; border-radius:3px; background:rgba(var(--line-rgb),0.35); margin-top:3px; overflow:hidden;}
+  .track-card .tp-goal .g-bar i{display:block; height:100%; background:var(--accent); border-radius:3px;}
+  .skill-goal{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:11px; color:var(--muted);}
+  .skill-goal .sg-btn{background:transparent; border:1px solid rgba(var(--accent-rgb),.45); color:var(--accent-ink); border-radius:999px; font-family:'Tajawal'; font-weight:800; font-size:10.5px; line-height:1.4; padding:1px 9px; cursor:pointer; flex-shrink:0;}
+  .skill-goal .sg-bar{flex:1; height:5px; border-radius:3px; background:rgba(var(--line-rgb),0.35); overflow:hidden;}
+  .skill-goal .sg-bar i{display:block; height:100%; background:var(--accent); border-radius:3px;}
+  .skill-goal .sg-txt{font-weight:700; color:var(--accent-ink); flex-shrink:0;}
   .track-card .tp-sub{font-size:9px; color:var(--muted); text-align:center; line-height:1.2; position:absolute; left:0; right:0; bottom:0;}
 
   /* quick nav: skills & syndromes — small side-by-side buttons, own box (not tracks-grid) */
@@ -1395,7 +1429,6 @@
   :root:not([data-palette]), :root[data-palette="mono"]{ --warn:#8A8A8A; --warn-rgb:138,138,138; }
   :root[data-theme="light"]:not([data-palette]), :root[data-theme="light"][data-palette="mono"]{ --warn:#6B6B6B; --warn-rgb:107,107,107; }
   .pal-opt[data-palette="green"] .sw{background:#3DD9CE;}
-  :root[data-theme="light"] .pal-opt[data-palette="green"] .sw{background:#00716D;}
   :root[data-theme="light"] .pal-opt[data-palette="lime"] .sw{background:#19742A;}
   :root[data-theme="light"] .pal-opt[data-palette="orange"] .sw{background:#A04E00;}
   :root[data-theme="light"] .pal-opt[data-palette="yellow"] .sw{background:#7E6100;}
@@ -1433,7 +1466,6 @@
   .pal-opt .lbl-light{display:none;}
   :root[data-theme="light"] .pal-opt .lbl-light{display:inline;}
   :root[data-theme="light"] .pal-opt .lbl-dark{display:none;}
-  .pal-opt[data-palette="green"] .sw{background:#3DD9CE;}
   :root[data-theme="light"] .pal-opt[data-palette="green"] .sw{background:#007A75;}
   .pal-opt[data-palette="blue"] .sw{background:#6AA2FF;}
   :root[data-theme="light"] .pal-opt[data-palette="blue"] .sw{background:#1F55C2;}
@@ -1595,7 +1627,11 @@
     <!-- ranks -->
     <div class="panel">
       <div class="corner tl"></div><div class="corner br"></div>
-      <div class="panel-title"><span class="bar"></span> سلّم الرُتب</div>
+      <div class="panel-title"><span class="bar"></span> سلّم الرُتب
+        <button type="button" class="rail-toggle-btn" id="rail-toggle-btn" aria-label="عرض المزيد/عرض أقل">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
       <div class="rail" id="rank-rail"></div>
     </div>
 
@@ -1624,7 +1660,7 @@
           <svg id="life-radar-svg" viewBox="0 0 520 430" role="img" aria-label="مخطط راداري تفاعلي لإحصائيات مجالات الحياة"></svg>
           <div class="radar-tooltip" id="radar-tooltip"></div>
         </div>
-        
+
         <button class="btn penalty-btn" id="open-penalty-btn"><svg class="icon-inline" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17H2.5L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg> تسجيل عقوبة</button>
       </div>
     </div>
@@ -1742,7 +1778,6 @@
     </div>
   </div>
 
-
   <div class="panel log-panel" id="habits-nav-panel" style="display:none;">
     <div class="corner tl"></div><div class="corner br"></div>
     <div class="panel-title"><span class="bar"></span> العادات</div>
@@ -1836,7 +1871,7 @@
   <div class="panel log-panel" id="skill-tasks-panel">
     <div class="corner tl"></div><div class="corner br"></div>
     <div class="panel-title"><span class="bar"></span> مهمات المهارات <button class="btn btn-ghost box-habits-btn" data-habits-box="skill" type="button">العادات</button></div>
-    <p class="queue-desc">عند إتمام المهمة يُضاف وقتها بالدقائق إلى المهارة، ويُحسب الـXP من عدد الساعات فقط (250 XP لكل ساعة).</p>
+    <p class="queue-desc">عند إتمام المهمة يُضاف وقتها بالدقائق إلى المهارة، ويُحسب الـXP من الوقت: كل 60 دقيقة تمنحك XP يتناسب مع مستوى مسار المهارة (250 XP في بداية المسار).</p>
     <button class="btn add-task-btn" id="open-skill-task-btn" type="button" style="margin-bottom:6px;">+ إدراج مهمة</button>
     <div id="skill-box-list"><div class="log-empty">لا توجد مهام.</div></div>
   </div>
@@ -1881,7 +1916,7 @@
     <div class="panel log-panel">
       <div class="corner tl"></div><div class="corner br"></div>
       <div class="panel-title"><span class="bar"></span> المهارات</div>
-      <p class="queue-desc">أضف مهارة وسجّل دقائق التدريب عليها — كل 60 دقيقة = 250 XP. المراحل: 1,440 دقيقة، 4,320 دقيقة، 6,000 دقيقة، ثم الاحتراف عند 60,000 دقيقة.</p>
+      <p class="queue-desc">أضف مهارة وسجّل دقائق التدريب عليها — كل 60 دقيقة = XP يتناسب مع مستوى مسار المهارة (250 XP في البداية). المراحل: 1,440 دقيقة، 4,320 دقيقة، 6,000 دقيقة، ثم الاحتراف عند 60,000 دقيقة.</p>
       <button class="btn add-task-btn" id="open-skill-btn" style="margin-bottom:14px;"><svg class="icon-inline" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> إضافة مهارة</button>
       <div id="skills-list"><div class="log-empty">لا توجد مهارات بعد — أضف مهارتك الأولى.</div></div>
     </div>
@@ -1892,7 +1927,7 @@
     <button class="btn btn-ghost back-btn" id="syndromes-back-btn">→ رجوع للوحة الرئيسية</button>
     <div class="panel log-panel">
       <div class="corner tl"></div><div class="corner br"></div>
-      <div class="panel-title"><span class="bar"></span> متلازمات</div>
+      <div class="panel-title"><span class="bar"></span> متلازمات <button class="btn btn-ghost box-habits-btn" id="syn-habits-btn" type="button">العادات</button></div>
       <p class="queue-desc">أضف متلازمة برمزها، وسجّل كل يوم مدى رغبتك فيها وهل تجاوزتها أو زللت.</p>
       <button class="btn add-task-btn" id="open-syndrome-btn" style="margin-bottom:14px;"><svg class="icon-inline" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> إضافة متلازمة</button>
       <div id="syndromes-list"><div class="log-empty">لا توجد متلازمات بعد — أضف أول متلازمة.</div></div>
@@ -1918,9 +1953,7 @@
     </div>
   </div>
 
-
 </div>
-
 
 <!-- عدّاد ملء الشاشة -->
 <div id="counter-overlay" role="dialog" aria-label="العدّاد">
@@ -1989,9 +2022,9 @@
       <div class="field-err" id="track-select-err">اختر فئة المهمة.</div>
     </div>
     <div class="field">
-      <label>المستوى</label>
+      <label>الأهمية والصعوبة</label>
       <div class="diff-grid" id="diff-grid"></div>
-      <div class="field-err" id="diff-err">اختر المستوى.</div>
+      <div class="field-err" id="diff-err">اختر الأهمية والصعوبة.</div>
     </div>
     <div class="field" id="plan-split-field">
       <label>توزيع المهام الفرعية</label>
@@ -2254,11 +2287,77 @@
   </div>
 </div>
 
+<!-- ================= EDIT / ASK TRACK ================= -->
+<div class="modal-overlay" id="track-edit-overlay">
+  <div class="modal">
+    <h2 id="track-edit-title">تحديد المسار</h2>
+    <p class="sub" id="track-edit-sub"></p>
+    <div class="diff-grid path-grid" id="track-edit-grid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-track-edit-btn" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TRACK GOAL ================= -->
+<div class="modal-overlay" id="track-goal-overlay">
+  <div class="modal">
+    <h2>هدف المسار<span id="track-goal-name"></span></h2>
+    <p class="sub">حدّد عدد نقاط المسار التي تريد الوصول لها، مثلًا 5 نقاط في هذا المسار.</p>
+    <div class="field">
+      <label>الهدف (نقاط المسار)</label>
+      <input type="number" id="track-goal-input" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 5">
+      <div class="field-err" id="track-goal-err">اكتب رقمًا أكبر من صفر.</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-track-goal-btn" type="button">إلغاء</button>
+      <button class="btn btn-ghost" id="clear-track-goal-btn" type="button" style="display:none;">حذف الهدف</button>
+      <button class="btn btn-primary" id="confirm-track-goal-btn" type="button">حفظ الهدف</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SYNDROME HABIT ================= -->
+<div class="modal-overlay" id="syn-habit-overlay">
+  <div class="modal">
+    <h2 id="syn-habit-title">عادة للمتلازمة</h2>
+    <p class="sub">اكتب العادة التي تساعدك على تجاوز هذه المتلازمة — تتجدد كل يوم وتُثبَّت بعد 21 يوم إنجاز خلال 28 يومًا.</p>
+    <div class="field">
+      <label>اسم العادة</label>
+      <input type="text" id="syn-habit-name" maxlength="60" placeholder="مثال: شرب كوب ماء بدل المشروب الغازي">
+      <div class="field-err" id="syn-habit-err">اكتب اسم العادة.</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-syn-habit-btn" type="button">إلغاء</button>
+      <button class="btn btn-primary" id="confirm-syn-habit-btn" type="button">إضافة العادة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SKILL GOAL ================= -->
+<div class="modal-overlay" id="skill-goal-overlay">
+  <div class="modal">
+    <h2>هدف المهارة<span id="skill-goal-name"></span></h2>
+    <p class="sub">حدّد عدد دقائق التدريب التي تريد الوصول لها في هذه المهارة.</p>
+    <div class="field">
+      <label>الهدف (دقائق)</label>
+      <input type="number" id="skill-goal-input" min="1" step="1" inputmode="numeric" placeholder="مثال: 1440">
+      <div class="field-err" id="skill-goal-err">اكتب عدد دقائق صحيحًا (1 أو أكثر).</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-skill-goal-btn" type="button">إلغاء</button>
+      <button class="btn btn-ghost" id="clear-skill-goal-btn" type="button" style="display:none;">حذف الهدف</button>
+      <button class="btn btn-primary" id="confirm-skill-goal-btn" type="button">حفظ الهدف</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= SKILL ================= -->
 <div class="modal-overlay" id="skill-overlay">
   <div class="modal">
     <h2>إضافة مهارة جديدة</h2>
-    <p class="sub">اختر تصنيف المهارة — كل 60 دقيقة تدريب تُسجَّل عليها تمنحك 250 XP.</p>
+    <p class="sub">اختر تصنيف المهارة ومسارها — كل 60 دقيقة تدريب تمنحك XP يتناسب مع مستوى المسار (250 XP في البداية).</p>
+    <div class="wiz-dots" id="skill-add-wiz-dots"></div>
     <div class="field">
       <label>اسم المهارة</label>
       <input type="text" id="skill-name" placeholder="مثال: البرمجة، اللغة الإنجليزية...">
@@ -2269,9 +2368,15 @@
       <div class="diff-grid" id="skill-cat-grid"></div>
       <div class="field-err" id="skill-cat-err">اختر تصنيف المهارة.</div>
     </div>
+    <div class="field">
+      <label>المسار</label>
+      <div class="diff-grid path-grid" id="skill-track-grid"></div>
+      <div class="field-err" id="skill-track-err">اختر مسار المهارة.</div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="cancel-skill-btn">إلغاء</button>
-      <button class="btn btn-primary" id="confirm-skill-btn">إضافة المهارة</button>
+      <button class="btn btn-primary" id="skill-add-next-btn" type="button">التالي</button>
+      <button class="btn btn-primary" id="confirm-skill-btn" style="display:none;">إضافة المهارة</button>
     </div>
   </div>
 </div>
@@ -2280,7 +2385,8 @@
 <div class="modal-overlay" id="syndrome-overlay">
   <div class="modal">
     <h2>إضافة متلازمة</h2>
-    <p class="sub">اختر رمزًا يعبّر عن المتلازمة، واكتب اسمها إن أحببت.</p>
+    <p class="sub">اختر رمزًا ومسارًا للمتلازمة، واكتب اسمها إن أحببت — التجاوز والزلّة يُحسبان على هذا المسار حسب مدى الرغبة أو النفور.</p>
+    <div class="wiz-dots" id="syn-add-wiz-dots"></div>
     <div class="field">
       <label>اسم المتلازمة (اختياري)</label>
       <input type="text" id="syndrome-name" maxlength="30" placeholder="مثال: التدخين، السكر، السوشال ميديا...">
@@ -2290,9 +2396,15 @@
       <label>الرمز</label>
       <div class="syn-icon-grid" id="syn-icon-grid"></div>
     </div>
+    <div class="field">
+      <label>المسار</label>
+      <div class="diff-grid path-grid" id="syn-track-grid"></div>
+      <div class="field-err" id="syn-track-err">اختر مسار المتلازمة.</div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="cancel-syndrome-btn">إلغاء</button>
-      <button class="btn btn-primary" id="confirm-syndrome-btn">إضافة المتلازمة</button>
+      <button class="btn btn-primary" id="syn-add-next-btn" type="button">التالي</button>
+      <button class="btn btn-primary" id="confirm-syndrome-btn" style="display:none;">إضافة المتلازمة</button>
     </div>
   </div>
 </div>
@@ -2322,6 +2434,7 @@
         <div class="diff-opt" data-result="ok"><div class="name">✓ تجاوزتها</div></div>
         <div class="diff-opt" data-result="slip"><div class="name">✕ زلّة</div></div>
       </div>
+      <div class="penalty-task-hint" id="syn-xp-preview" style="display:none;"></div>
       <div class="field-err" id="syn-result-err">اختر هل تجاوزتها أو زللت.</div>
     </div>
     <div class="modal-actions">
@@ -2336,7 +2449,8 @@
 <div class="modal-overlay" id="project-overlay">
   <div class="modal">
     <h2>إضافة مشروع جديد</h2>
-    <p class="sub">حدّد اسم المشروع وهدفه — بعدها ابنِ له خط سير من خطوات، ولكل خطوة مهامها الخاصة.</p>
+    <p class="sub">حدّد اسم المشروع وهدفه ومساره — بعدها ابنِ له خط سير من خطوات؛ وإتمام كل خطوة يمنحك XP على مسار المشروع.</p>
+    <div class="wiz-dots" id="project-add-wiz-dots"></div>
     <div class="field">
       <label>اسم المشروع</label>
       <input type="text" id="project-name" placeholder="مثال: إطلاق مشروعي الخاص">
@@ -2347,9 +2461,15 @@
       <textarea id="project-goal" placeholder="ما الهدف النهائي من هذا المشروع؟"></textarea>
       <div class="field-err" id="project-goal-err">اكتب هدف المشروع.</div>
     </div>
+    <div class="field">
+      <label>المسار</label>
+      <div class="diff-grid path-grid" id="project-track-grid"></div>
+      <div class="field-err" id="project-track-err">اختر مسار المشروع.</div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="cancel-project-btn">إلغاء</button>
-      <button class="btn btn-primary" id="confirm-project-btn">إضافة المشروع</button>
+      <button class="btn btn-primary" id="project-add-next-btn" type="button">التالي</button>
+      <button class="btn btn-primary" id="confirm-project-btn" style="display:none;">إضافة المشروع</button>
     </div>
   </div>
 </div>
@@ -2506,6 +2626,27 @@
         <div>
           <div class="u-title">نظام نقاط المسار الجديد.</div>
           <div class="u-desc">نقطة واحدة لكل 10000 XP في كل مسار.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">6</span>
+        <div>
+          <div class="u-title">هدف نقاط المسار.</div>
+          <div class="u-desc">اضغط على بطاقة أي مسار لتحديد هدف بالنقاط، مثلًا 5 نقاط، وتابع تقدّمك نحوه بشريط تحت الرقم.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">7</span>
+        <div>
+          <div class="u-title">هدف المهارة.</div>
+          <div class="u-desc">حدّد لكل مهارة هدفًا بالدقائق وتابع تقدّمك نحوه بشريط على بطاقتها. وعند تحقيق أي هدف (مسار أو مهارة) تظهر شاشة احتفالية ثم نافذة لتحديد هدف جديد.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">8</span>
+        <div>
+          <div class="u-title">العادات في صفحة المتلازمات.</div>
+          <div class="u-desc">زر «العادات» في صفحة المتلازمات يفتح عادات المتلازمات، وكل عادة مرتبطة بمتلازمة وتسجّلها بزر «تم اليوم».</div>
         </div>
       </li>
     </ul>
@@ -2674,6 +2815,62 @@
     { key:'lvl5', name:'المستوى الخامس',  xp:2500 },
   ];
   const SPECIAL = { key:'pivot', name:'مِحوَر تغيُّر!', xp:7500 };
+  // =========================================================
+  // معيارا المهمة: الأهمية والصعوبة (بدل المستويات الخمسة)
+  // ---------------------------------------------------------
+  // اكسبي المهمة = وزن المهمة × وحدة المسار
+  //   • وزن المهمة = وزن الأهمية × وزن الصعوبة   (من 1 إلى ≈25، نفس مدى المستويات القديمة 100 → 2500)
+  //   • وحدة المسار تُبنى على سلّم الرتب ونقاط المسار دون تغيير أيٍّ منهما:
+  //       مستوى المسار = levelFromXp(نقاط المسار)  ← من سلّم الرتب نفسه
+  //       الوحدة = xpToClimb(مستوى المسار) ÷ 66    ← 66 = وزن المهمة المتوسطة (3،3) × 12
+  //     أي أن المهمة المتوسطة تساوي ≈ 1/12 من صعود مستوى المسار الحالي، فيزداد اكسبي المهام
+  //     كلما تطوّر الشخص في هذا الجانب، ويبقى صعود المستويات متناسبًا مع سلّم الرتب عند كل مرحلة.
+  //   • حدٌّ أدنى للوحدة (18) كي لا تصير مكافآت البدايات تافهة، وتُقرَّب النتيجة لأقرب 5.
+  // =========================================================
+  const IMPORTANCE = [
+    { v:1, name:'ثانوية',  w:1   },
+    { v:2, name:'عادية',   w:1.5 },
+    { v:3, name:'مهمة',    w:2.2 },
+    { v:4, name:'عالية',  w:3.2 },
+    { v:5, name:'حاسمة',   w:4.6 },
+  ];
+  const DIFFICULTY = [
+    { v:1, name:'بسيطة',  w:1   },
+    { v:2, name:'سهلة',     w:1.6 },
+    { v:3, name:'متوسطة',   w:2.5 },
+    { v:4, name:'صعبة',     w:3.8 },
+    { v:5, name:'شاقّة',    w:5.4 },
+  ];
+  const PIVOT_WEIGHT = 50;          // مِحوَر تغيُّر ≈ ضعف أقصى مهمة (5،5)
+  const TASK_UNIT_DIV = 66;
+  const TASK_UNIT_MIN = 18;
+  // نقاط التطوّر المعتمدة: متوسط نقاط المسارات المعنية (أو كل المسارات إن لم يُحدَّد مسار)
+  function devXpForTracks(trackKeys){
+    const keys = (trackKeys && trackKeys.length) ? trackKeys : TRACKS.map(t => t.key);
+    return keys.reduce((a,k) => a + getTrackXP(k), 0) / keys.length;
+  }
+  function taskUnit(trackKeys){
+    const lvl = levelFromXp(Math.floor(devXpForTracks(trackKeys)));
+    return Math.max(TASK_UNIT_MIN, xpToClimb(lvl) / TASK_UNIT_DIV);
+  }
+  function xpFromWeight(w, trackKeys){
+    return Math.max(5, Math.round(w * taskUnit(trackKeys) / 5) * 5);
+  }
+  function critKey(imp, dif){ return 'i' + imp + 'd' + dif; }
+  function parseCritKey(key){
+    const m = /^i([1-5])d([1-5])$/.exec(key || '');
+    return m ? { imp:Number(m[1]), dif:Number(m[2]) } : null;
+  }
+  function critWeight(imp, dif){ return IMPORTANCE[imp-1].w * DIFFICULTY[dif-1].w; }
+  function critName(imp, dif){ return 'أهمية ' + IMPORTANCE[imp-1].name + ' · صعوبة ' + DIFFICULTY[dif-1].name; }
+  // يحوّل مفتاح الأهمية/الصعوبة (أو المفاتيح القديمة lvl1..lvl5) إلى {key,name,xp}
+  function resolveDiff(key, trackKeys){
+    if(key === SPECIAL.key) return { key:SPECIAL.key, name:SPECIAL.name, xp:xpFromWeight(PIVOT_WEIGHT, trackKeys) };
+    const c = parseCritKey(key);
+    if(c) return { key, name:critName(c.imp, c.dif), xp:xpFromWeight(critWeight(c.imp, c.dif), trackKeys), imp:c.imp, dif:c.dif };
+    const legacy = DIFFS.find(d => d.key === key);
+    return legacy ? { key:legacy.key, name:legacy.name, xp:legacy.xp } : null;
+  }
   const PENALTIES = [
     { key:'p5',   name:'مخالفة بسيطة',  amount:100  },
     { key:'p10',  name:'تقصير',          amount:250  },
@@ -2739,7 +2936,25 @@
       icon:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5 12 4l10 4.5-10 4.5-10-4.5Z"/><path d="M6 10.7V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5.3"/><path d="M20.5 9v6"/></svg>' },
   ];
   const SKILL_STAGES = [24, 72, 100, 1000];
-  const SKILL_HOUR_XP = 250;
+  const SKILL_HOUR_XP = 250;   // (قديم) صار الاكسبي يتناسب مع مستوى المسار — انظر SKILL_HOUR_W
+
+  // =========================================================
+  // اكسبي المهارات والمشاريع والمتلازمات = وزن × وحدة المسار (نفس منطق المهام)
+  // فيزداد كلما ارتفع مستوى المسار المحدَّد للعنصر.
+  //   • المهارة: وزن الساعة 14 → ≈250 XP في بداية المسار (مثل السابق)
+  //   • المشروع: وزن إتمام الخطوة 12
+  //   • المتلازمة: وزن التجاوز/الزلّة يتغيّر بمدى الرغبة أو النفور المسجَّل لذلك اليوم
+  // =========================================================
+  const SKILL_HOUR_W   = 14;
+  const PROJECT_STEP_W = 12;
+  const SYN_OVERCOME_W = {1:8,  2:11,  3:14, 4:20,  5:28};   // نفور قوي → رغبة قوية (تجاوز الرغبة الأقوى يستحق أكثر)
+  const SYN_SLIP_W     = {1:10, 2:8.5, 3:7,  4:5.5, 5:4};    // الزلّة مع نفور تُخصم أكثر منها مع رغبة قوية
+  function trackNameOf(k){ const t = TRACKS.find(t => t.key === k); return t ? t.name : ''; }
+  function skillHourXp(skill){ return xpFromWeight(SKILL_HOUR_W, skill && skill.track ? [skill.track] : []); }
+  function projectStepXp(p){ return xpFromWeight(PROJECT_STEP_W, p && p.track ? [p.track] : []); }
+  function synDesireKey(d){ return SYN_OVERCOME_W[d] ? Number(d) : 3; }
+  function synOvercomeXp(desire, trackKey){ return xpFromWeight(SYN_OVERCOME_W[synDesireKey(desire)], trackKey ? [trackKey] : []); }
+  function synSlipXp(desire, trackKey){ return xpFromWeight(SYN_SLIP_W[synDesireKey(desire)], trackKey ? [trackKey] : []); }
 
   function ensureSkills(){
     if(!state.skills) state.skills = [];
@@ -3010,6 +3225,7 @@
     overlay.classList.remove('show');
     const wrap = document.getElementById('celebrate-confetti');
     if(wrap) wrap.innerHTML = '';
+    if(window.__afterCeleb){ const f = window.__afterCeleb; window.__afterCeleb = null; setTimeout(f, 300); }
   }
   // احتفالية الوصول إلى رتبة حاكم — تظهر مرة واحدة فقط، عند دخول الصفحة الرئيسية بعد بلوغ الرتبة (وليس لحظة إنجاز المهمة)
   function maybeShowGovernorCelebration(){
@@ -3400,24 +3616,45 @@
   // ---------- modal ----------
   const overlay = document.getElementById('modal-overlay');
   const diffGrid = document.getElementById('diff-grid');
+  let selectedImp = null, selectedDif = null;
+  function critTracks(){ return selectedTracks.length ? selectedTracks : (selectedTrack ? [selectedTrack] : []); }
+  function setSelectedDiffFromCrit(){
+    selectedDiff = (selectedImp && selectedDif) ? critKey(selectedImp, selectedDif) : null;
+  }
+  function syncDiffGridUI(){
+    diffGrid.querySelectorAll('[data-imp]').forEach(o => o.classList.toggle('selected', Number(o.dataset.imp) === selectedImp));
+    diffGrid.querySelectorAll('[data-dif]').forEach(o => o.classList.toggle('selected', Number(o.dataset.dif) === selectedDif));
+    updateDiffPreview();
+  }
+  function updateDiffPreview(){
+    const el = document.getElementById('diff-preview');
+    if(!el) return;
+    const d = selectedDiff ? resolveDiff(selectedDiff, critTracks()) : null;
+    const tn = critTracks().map(k => (TRACKS.find(t => t.key === k) || {}).name).filter(Boolean);
+    el.innerHTML = d
+      ? `<span>${escapeHtml(d.name)}</span><b>+${formatXp(d.xp)} XP</b>`
+      : '<span>اختر الأهمية والصعوبة لتظهر الخبرة (XP)</span>';
+    const hint = document.getElementById('diff-preview-hint');
+    if(hint) hint.textContent = tn.length ? 'تُحسب الخبرة حسب تطوّرك الحالي في: ' + tn.join(' + ') : 'اختر الفئة ليُحسب اكسبي حسب تطوّرك فيها.';
+  }
   function buildDiffGrid(){
-    diffGrid.innerHTML = DIFFS.map(d => `
-      <div class="diff-opt" data-key="${d.key}">
-        <div class="name">${d.name}</div>
-        <div class="xp">+${d.xp} XP</div>
-      </div>`).join('') + `
-      <div class="diff-opt special" data-key="${SPECIAL.key}">
-        <div class="name" style="display:flex; align-items:center; justify-content:center; gap:5px;">${ICON_BOLT} ${SPECIAL.name}</div>
-        <div class="xp">+${SPECIAL.xp} XP</div>
-      </div>`;
-    diffGrid.querySelectorAll('.diff-opt').forEach(el => {
-      el.addEventListener('click', () => {
-        diffGrid.querySelectorAll('.diff-opt').forEach(o => o.classList.remove('selected'));
-        el.classList.add('selected');
-        selectedDiff = el.dataset.key;
-        document.getElementById('diff-err').style.display='none';
-      });
+    const row = (axis, arr) => `<div class="crit-row">` + arr.map(x => `
+        <div class="diff-opt" data-${axis}="${x.v}"><div class="n">${x.v}</div><div class="name">${x.name}</div></div>`).join('') + `</div>`;
+    diffGrid.style.display = 'block';
+    diffGrid.innerHTML = `
+      <div class="crit-label">الأهمية <span>كم تعني هذه المهمة لك؟</span></div>${row('imp', IMPORTANCE)}
+      <div class="crit-label" style="margin-top:10px;">الصعوبة <span>كم تحتاج من جهد؟</span></div>${row('dif', DIFFICULTY)}
+      <div class="crit-preview" id="diff-preview"></div>
+      <div class="crit-hint" id="diff-preview-hint"></div>`;
+    diffGrid.addEventListener('click', (e) => {
+      const el = e.target.closest('.diff-opt'); if(!el) return;
+      if(el.dataset.imp) selectedImp = Number(el.dataset.imp);
+      if(el.dataset.dif) selectedDif = Number(el.dataset.dif);
+      setSelectedDiffFromCrit();
+      document.getElementById('diff-err').style.display='none';
+      syncDiffGridUI();
     });
+    updateDiffPreview();
   }
   buildDiffGrid();
 
@@ -3440,6 +3677,7 @@
           selectedTrack = el.dataset.key; selectedTracks = [selectedTrack];
         }
         document.getElementById('track-select-err').style.display='none';
+        updateDiffPreview();
       });
     });
   }
@@ -3559,8 +3797,8 @@
     setPlanUI(false);
     setCountUI(false);
     habitBox=null;
-    selectedDiff=null; selectedTrack=null; selectedTracks=[]; planSplitData=[]; planSplitTotal=0; selectedMainSlot=null;
-    diffGrid.querySelectorAll('.diff-opt').forEach(o=>o.classList.remove('selected'));
+    selectedDiff=null; selectedImp=null; selectedDif=null; selectedTrack=null; selectedTracks=[]; planSplitData=[]; planSplitTotal=0; selectedMainSlot=null;
+    syncDiffGridUI();
     trackSelectGrid.querySelectorAll('.diff-opt').forEach(o=>o.classList.remove('selected'));
     const diffField=diffGrid.closest('.field');
     const trackField=trackSelectGrid.closest('.field');
@@ -3578,8 +3816,11 @@
     if((task.subtasks||[]).length>2){document.getElementById('subtask-3').style.display='block';document.getElementById('add-subtask-btn').style.display='none';}
     if((task.subtasks||[]).length>0){document.getElementById('subtasks-field-wrap').classList.add('open');}
     selectedDiff=task.diffKey||null; selectedTrack=task.trackKey||null; selectedTracks=selectedTrack?[selectedTrack]:[];
-    if(selectedDiff) diffGrid.querySelector(`[data-key="${selectedDiff}"]`)?.classList.add('selected');
+    { const c=parseCritKey(selectedDiff); const lg=/^lvl([1-5])$/.exec(selectedDiff||'');
+      if(c){ selectedImp=c.imp; selectedDif=c.dif; }
+      else if(lg){ selectedImp=selectedDif=Number(lg[1]); setSelectedDiffFromCrit(); } }
     if(selectedTrack) trackSelectGrid.querySelector(`[data-key="${selectedTrack}"]`)?.classList.add('selected');
+    syncDiffGridUI();
     document.querySelector('#modal-overlay h2').textContent = mode==='habit' ? 'إضافة عادة جديدة' : (mode==='editHabit' ? 'تعديل العادة' : (mode==='editTask' ? 'تعديل المهمة' : 'إدراج مهمة جديدة'));
     document.getElementById('confirm-task-btn').textContent = mode==='habit' || mode==='editHabit' ? 'حفظ العادة' : (mode==='editTask' ? 'حفظ التعديل' : 'إضافة إلى القائمة');
     document.getElementById('modal-overlay').classList.add('show');
@@ -3595,7 +3836,6 @@
     selectedMainSlot=slotKey;
     selectedDiff='lvl3';
     selectedTrack=info.track;
-    diffGrid.querySelectorAll('.diff-opt').forEach(o=>o.classList.remove('selected'));
     trackSelectGrid.querySelectorAll('.diff-opt').forEach(o=>o.classList.remove('selected'));
     document.querySelector('#modal-overlay h2').textContent='إدراج مهمة رئيسية — '+info.label;
     document.getElementById('confirm-task-btn').textContent='إضافة المهمة الرئيسية';
@@ -3715,7 +3955,7 @@
   }
   // ---------- توزيع اكسبي الخطة على المهام الفرعية ----------
   function planSubtaskTexts(){ return [...document.querySelectorAll('#subtasks-fields .subtask-input')].map(el=>el.value.trim()).filter(Boolean); }
-  function planTotalXp(){ const d=selectedDiff===SPECIAL.key?SPECIAL:DIFFS.find(x=>x.key===selectedDiff); return d?d.xp:0; }
+  function planTotalXp(){ const d=resolveDiff(selectedDiff, critTracks()); return d?d.xp:0; }
   function planTracks(){ return selectedTracks.map(k=>TRACKS.find(t=>t.key===k)).filter(Boolean); }
   function autoSplit(n,total){ const base=Math.floor(total/n); return Array.from({length:n},(_,i)=>i===n-1?total-base*(n-1):base); }
   function planSplitSum(){ return planSplitData.reduce((a,r)=>a+(Number(r.xp)||0),0); }
@@ -3771,7 +4011,7 @@
     overlay:'modal-overlay', dots:'task-wiz-dots', next:'task-next-btn', confirm:'confirm-task-btn', cancel:'cancel-modal-btn',
     hideExtraOnFirst:()=>isPlanModal(),
     labels:()=>['اسم المهمة','الفئة','المستوى',isCountModal()?'العدد':'التوزيع'],
-    subs:()=>['اكتب اسم المهمة'+(isCountModal()?'.':'، ويمكنك إضافة مهام فرعية.'),'اختر فئة المهمة.','اختر مستوى المهمة لتحديد الخبرة (XP) التي ستحصل عليها عند إنجازها.',isCountModal()?'اختر طريقة العدّ وحدّد العدد.':'وزّع اكسبي المهمة على مهامها الفرعية، وحدّد الفئة التي تخدمها كل مهمة.'],
+    subs:()=>['اكتب اسم المهمة'+(isCountModal()?'.':'، ويمكنك إضافة مهام فرعية.'),'اختر فئة المهمة.','اختر أهمية المهمة وصعوبتها لتحديد الخبرة (XP) التي ستحصل عليها عند إنجازها.',isCountModal()?'اختر طريقة العدّ وحدّد العدد.':'وزّع اكسبي المهمة على مهامها الفرعية، وحدّد الفئة التي تخدمها كل مهمة.'],
     steps:()=>[[document.getElementById('task-name').closest('.field'),document.getElementById('plan-time-field'),document.getElementById('subtasks-field-wrap')],[trackSelectGrid.closest('.field')],[diffGrid.closest('.field')],[document.getElementById('plan-split-field'),document.getElementById('count-field')]],
     total:()=>(taskModalMode==='mainTemplate'||taskModalMode==='editMainTask')?1:((isCountModal() || (isPlanModal() && planSubtaskTexts().length))?4:3),
     onShow:n=>{ if(n===4 && isPlanModal()) buildPlanSplit(); },
@@ -3827,7 +4067,7 @@
       });
       await saveState(); render(); closeModal(); return;
     }
-    const diffObj=selectedDiff===SPECIAL.key?SPECIAL:DIFFS.find(d=>d.key===selectedDiff);
+    const diffObj=resolveDiff(selectedDiff, critTracks());
     let trackObj=TRACKS.find(t=>t.key===selectedTrack);
     const planOn=isPlanModal();
     if(planOn){ const m=planTimeError(); showPlanErr(m); if(m) return; }
@@ -4079,7 +4319,6 @@
   document.getElementById('cancel-penalty-btn').addEventListener('click', closePenaltyModal);
   penaltyOverlay.addEventListener('click', (e) => { if(e.target === penaltyOverlay) closePenaltyModal(); });
 
-
   document.getElementById('confirm-penalty-btn').addEventListener('click', async () => {
     let selectionOk = true;
     if(!selectedPenaltyTrack){ document.getElementById('penalty-track-err').style.display='block'; selectionOk=false; }
@@ -4152,7 +4391,7 @@
       T.filter(t => isT(t.ts) && String(t.name||'').startsWith('تسجيل دقائق: ')).forEach(t => {
         const k = t.name.replace('تسجيل دقائق: ',''); minToday[k] = (minToday[k]||0) + (parseInt(t.desc)||0);
       });
-      const ach = a => a.type === 'project' ? `مشروع: ${a.projectName}` : a.syndromeName ? `تحدي: ${a.syndromeName}` : `مهارة: ${a.skillName}`;
+      const ach = a => a.type === 'track-goal' ? `هدف مسار: ${a.trackName} (${a.goal})` : a.type === 'skill-goal' ? `هدف مهارة: ${a.skillName} (${a.goal})` : a.type === 'project' ? `مشروع: ${a.projectName}` : a.syndromeName ? `تحدي: ${a.syndromeName}` : `مهارة: ${a.skillName}`;
       const J = a => a.length ? a.join(' | ') : '';
       return [
         { l:'نقاط الخبرة (XP)', all:String(s.xp), today: xpToday ? String(xpToday) : '' },
@@ -4371,7 +4610,6 @@
     await saveState();
   });
 
-
 </script>
 <script>
 // ملاحظة: صفحة المهام والعادات
@@ -4582,11 +4820,13 @@
     project:{name:'مهام المشاريع', view:'project-tasks-view'},
     skill:{name:'مهمات المهارات', view:'skill-tasks-view'},
     plan:{name:'خطة متكاملة', view:'plan-view'},
-    count:{name:'مهام العدّ', view:'count-view'}
+    count:{name:'مهام العدّ', view:'count-view'},
+    syndrome:{name:'المتلازمات', view:'syndromes-view'}
   };
   function habitMeta(h){
     const box=h.box||'exec', parts=[HABIT_BOXES[box].name];
-    if(box==='skill') parts.push(h.skillName, h.timeMode==='open' ? 'وقت مفتوح' : h.minutes+' دقيقة');
+    if(box==='syndrome') parts.push(h.synName);
+    else if(box==='skill') parts.push(h.skillName, h.timeMode==='open' ? 'وقت مفتوح' : h.minutes+' دقيقة');
     else {
       parts.push(h.trackName, h.diffName, '+'+h.xp+' XP');
       if(box==='project') parts.push(h.linkProjectName+' ← '+h.linkStepName);
@@ -4602,7 +4842,7 @@
     const status=h.confirmed ? '✓ عادة مثبّتة' : `قيد التثبيت: ${habitCount(h)}/${HABIT_GOAL} يوم · اليوم ${dayDiff(h.cycleStart,mainDayKey())+1} من ${HABIT_CYCLE}`;
     return `<div class="habit-item">
       <div class="info"><div class="name">${escapeHtml(h.name)}</div><div class="meta">${escapeHtml(habitMeta(h))}</div>${h.desc?`<div class="meta">${escapeHtml(h.desc)}</div>`:''}<div class="habit-status">${status}</div></div>
-      <div class="habit-actions"><button class="btn btn-renew" data-renew-habit="${h.id}" ${open||doneToday?'disabled':''}>${doneToday?'أُنجزت اليوم':(open?'مُدرجة':'تجديد')}</button><button class="btn btn-edit" data-edit-habit="${h.id}">تعديل</button><button class="btn btn-delete" data-delete-habit="${h.id}">حذف</button></div>
+      <div class="habit-actions"><button class="btn btn-renew" data-renew-habit="${h.id}" ${open||doneToday?'disabled':''}>${doneToday?'أُنجزت اليوم':(open?'مُدرجة':(h.box==='syndrome'?'تم اليوم':'تجديد'))}</button><button class="btn btn-edit" data-edit-habit="${h.id}">تعديل</button><button class="btn btn-delete" data-delete-habit="${h.id}">حذف</button></div>
     </div>`;
   }
   function renderHabits(){
@@ -4613,17 +4853,20 @@
     document.getElementById('qn-habits-count').textContent='عدد العادات: '+state.habits.length;
   }
   let habitFilter=null;   // null = كل العادات
-  function openHabitsView(box){
+  let habitReturn=null;   // 'syn' عند الفتح من صفحة المتلازمات
+  function openHabitsView(box, ret){
+    habitReturn=ret||null;
     habitFilter=box||null;
     document.getElementById('habits-title').textContent=box ? 'عادات '+HABIT_BOXES[box].name : 'كل العادات';
-    document.getElementById('habits-back-btn').textContent=box ? '→ رجوع إلى '+HABIT_BOXES[box].name : '→ رجوع لصفحة المهام';
+    document.getElementById('habits-back-btn').textContent=box ? '→ رجوع إلى '+HABIT_BOXES[box].name : (habitReturn==='syn' ? '→ رجوع إلى المتلازمات' : '→ رجوع لصفحة المهام');
     openTaskBoxView('habits-view');
   }
-  function closeHabitsView(){ if(habitFilter) openTaskBoxView(HABIT_BOXES[habitFilter].view); else closeTaskBoxViews(); }
+  function closeHabitsView(){ if(habitReturn==='syn'){ habitReturn=null; habitsView.style.display='none'; openSyndromesView(); return; } if(habitFilter) openTaskBoxView(HABIT_BOXES[habitFilter].view); else closeTaskBoxViews(); }
   document.getElementById('habits-back-btn').addEventListener('click',closeHabitsView);
   // إضافة عادة: اختيار الخانة أولًا ثم حقول المهمة الخاصة بها
   function startHabit(box, onBack){
-    if(box==='project') pickProject(link=>openHabitModal('project', null, link), onBack);
+    if(box==='syndrome') pickSyndromeHabit(onBack);
+    else if(box==='project') pickProject(link=>openHabitModal('project', null, link), onBack);
     else if(box==='skill') pickSkill(id=>openSkillHabit(id), onBack);
     else { closePicker(); openHabitModal(box); }
   }
@@ -4661,6 +4904,7 @@
   const habitAlert=(title,text)=>openBoxConfirm(title,text,null);
   async function renewHabit(h){
     const box=h.box||'exec';
+    if(box==='syndrome'){ markHabitDone(h.id); await saveState(); render(); return; }
     cleanupCompletedPending();
     if(state.pending.some(t=>t.habitId===h.id && !t.done)) return;
     if(box==='exec' && state.pending.filter(t=>t.box==='exec'&&!t.done).length>=EXEC_MAX)
@@ -4693,6 +4937,8 @@
     const now=Date.now();
     const task={...JSON.parse(JSON.stringify(base)), habitId:h.id, box, id:'t'+now+'_'+(taskCounter++), createdTs:now, startedTs:now,
       subtasks:(h.subtasks||[]).map(st=>({...st,id:'st'+now+'_'+(taskCounter++),done:false}))};
+    // اكسبي العادة يتبع تطوّرك الحالي في مسارها (للمعيارين الجديدين فقط)
+    if(parseCritKey(h.diffKey) || h.diffKey===SPECIAL.key){ const d=resolveDiff(h.diffKey, h.trackKey?[h.trackKey]:[]); if(d && !(h.subtasks||[]).length){ task.xp=d.xp; h.xp=d.xp; } }
     if(box==='plan') task.planDay=mainDayKey();
     if(box==='count') task.count=0;
     if(box==='skill'){ task.timerStartTs=null; if(task.timeMode==='open'){ task.minutes=0; task.xp=0; } }
@@ -4705,6 +4951,7 @@
     const today=mainDayKey(); let changed=false;
     state.habits.forEach(h=>{
       const box=h.box||'exec';
+      if(box==='syndrome') return;   // عادة المتلازمة تُسجَّل بزر «تم اليوم» وليس مهمة
       if(h.autoDay===today || (h.doneDays||[]).includes(today)) return;
       if(state.pending.some(t=>t.habitId===h.id && !t.done)){ h.autoDay=today; changed=true; return; }
       if(box==='exec' && state.pending.filter(t=>t.box==='exec'&&!t.done).length>=EXEC_MAX) return;
@@ -4729,7 +4976,8 @@
     } else if(edit){
       const h=state.habits.find(x=>x.id===edit.dataset.editHabit);
       if(h){
-        if(h.box==='skill') openSkillHabit(h.skillId, h);
+        if(h.box==='syndrome') openSynHabitModal({synId:h.synId, synName:h.synName}, h);
+        else if(h.box==='skill') openSkillHabit(h.skillId, h);
         else openHabitModal(h.box||'exec', h, h.box==='project' ? {projectId:h.linkProjectId, stepId:h.linkStepId} : null);
       }
     } else if(del){
@@ -4737,7 +4985,6 @@
     }
   });
 
-  
   // ---------- queue: complete / cancel (event delegation) ----------
   // المهمة تبقى في القائمة بعد إنجازها (بعلامة صح) في كل الأوضاع حتى الساعة 12 ليلًا
   async function finishPendingTask(taskId){
@@ -4885,7 +5132,6 @@
     document.getElementById(id).addEventListener('click', handleQueueClick);
   });
 
-
   // ---------- ربط الأحداث القادمة من core.js (event bus بدل الاستدعاء المباشر) ----------
   document.addEventListener('app:render', renderTasksPage);
 
@@ -5009,6 +5255,12 @@
 
   // نقطة مسار واحدة لكل 10000 اكسبي (تظهر بخانتين عشريتين كحد أقصى)
   function fmtTrackPts(xp){ return String(Math.floor(xp / 100) / 100); }
+  function goalLineHtml(key, netXp){
+    const g = Number((state.trackGoals || {})[key]) || 0;
+    if(!g) return '<div class="tp-goal">＋ حدّد هدفًا</div>';
+    const cur = netXp / 10000, pct = Math.max(0, Math.min(100, Math.round(cur / g * 100)));
+    return `<div class="tp-goal set">${cur >= g ? '✓ تحقق الهدف' : 'الهدف'} ${g} · ${pct}%<div class="g-bar"><i style="width:${pct}%"></i></div></div>`;
+  }
 
   function renderProfilePage(){
     if(!state) return;
@@ -5053,8 +5305,54 @@
 
     // rank rail — قبل "حاكم": تدرّج عمودي (10 رتب + معاينة حاكم). عند بلوغ "حاكم": يختفي العمودي ويظهر تدرّج أفقي (20 مستوى، كل مستوى خط)
     const rail = document.getElementById('rank-rail');
-    rail.classList.toggle('gov-mode', !!rank.governor);
-    if(rank.governor){
+    let railExpanded = false;
+    try{ railExpanded = localStorage.getItem('lifeup-rail-expanded') === '1'; }catch(e){}
+    const railBtn = document.getElementById('rail-toggle-btn');
+    if(railBtn){
+      railBtn.hidden = !!rank.governor;
+      railBtn.classList.toggle('open', railExpanded);
+      railBtn.setAttribute('aria-label', railExpanded ? 'عرض أقل' : 'عرض المزيد');
+      if(!railBtn.dataset.bound){
+        railBtn.dataset.bound = '1';
+        railBtn.addEventListener('click', () => {
+          let cur = false;
+          try{ cur = localStorage.getItem('lifeup-rail-expanded') === '1'; localStorage.setItem('lifeup-rail-expanded', cur ? '0' : '1'); }catch(e){}
+          renderProfilePage();
+        });
+      }
+    }
+    const railCompact = !rank.governor && !railExpanded;
+    rail.classList.toggle('gov-mode', !!rank.governor || railCompact);
+    if(railCompact){
+      // عرض أقل: نفس شكل حاكم الأفقي، لكن الدوائر = المستويات
+      const cur = lv.level, frac = lv.pct / 100;
+      const start = Math.max(1, cur - 1);
+      const slots = [start-1, start, start+1, start+2, start+3];
+      const curIdx = slots.indexOf(cur);
+      let steps = '';
+      slots.forEach((g, i) => {
+        const edge = (i === 0 || i === slots.length-1) ? ' edge' : '';
+        if(g < 1){ steps += `<div class="gov-step empty${edge}"></div>`; return; }
+        const cls = g < cur ? 'done' : (g === cur ? 'active' : '');
+        steps += `<div class="gov-step ${cls}${edge}"><div class="gov-dot"></div><div class="gov-num">${g}</div></div>`;
+      });
+      const lineStart = slots[0] < 1 ? 30 : 0;
+      const fillEnd = Math.min(100, ((curIdx + 0.5 + frac) / slots.length) * 100);
+      const fillW = Math.max(0, fillEnd - lineStart);
+      rail.innerHTML = `
+        <div class="gov-head">
+          <div class="gov-name">${rank.name}</div>
+          <div class="stars">${insigniaSvg({stars:rank.tierIndex+1}, 'var(--accent)')}</div>
+        </div>
+        <div class="gov-window">
+          <div class="gov-inner">
+            <div class="gov-line" style="right:${lineStart}%"></div>
+            <div class="gov-line-fill" style="right:${lineStart}%; width:${fillW}%"></div>
+            ${steps}
+          </div>
+        </div>
+        <div class="range" style="margin-top:10px">المستوى ${cur} · ${formatXp(lv.floorXp)} – ${formatXp(lv.nextXp)} XP</div>`;
+    }else if(rank.governor){
       // في عداد الرتب: كل 10 مستويات = نقطة واحدة. نافذة: 3 نقاط كاملة + نقطة نصف مخفية ضبابية يمين ويسار
       const gi = govGroupFromXp(xp);
       const grp = gi.grp, frac = gi.frac;                         // رقم النقطة الحالية وتقدّمها حسب XP
@@ -5124,7 +5422,7 @@
     if(tracksGrid){
       const trackData = TRACKS.map(t => ({ track:t, pts:getTrackPoints(t.key) }));
       tracksGrid.innerHTML = trackData.map(({track:t, pts}) => `
-        <div class="track-card">
+        <div class="track-card" data-track-goal="${t.key}">
           <div class="t-side">
             <div class="t-icon">${t.icon}</div>
             <div class="t-name">${t.name}</div>
@@ -5132,12 +5430,14 @@
           <div class="track-info">
             <div class="tp-label">نقاط المسار : </div>
             <div class="tp-num" style="font-size:${fmtTrackPts(pts.net).length <= 4 ? 38 : fmtTrackPts(pts.net).length <= 6 ? 30 : 23}px">${fmtTrackPts(pts.net)}</div>
+            ${goalLineHtml(t.key, pts.net)}
             <div class="tp-sub">${pts.deducted > 0 ? `بعد خصم ${fmtTrackPts(pts.deducted)}` : ''}</div>
           </div>
         </div>`).join('');
     }
 
     renderLifeRadar();
+    if(typeof scheduleGoalCheck === 'function') scheduleGoalCheck();
 
     // achievements
     ensureAchievements();
@@ -5202,7 +5502,7 @@
     </svg>`;
   }
   function achievementIconSvg(a){
-    if((a.type === 'skill' || a.type === 'skill-pro') && a.category){
+    if((a.type === 'skill' || a.type === 'skill-pro' || a.type === 'skill-goal') && a.category){
       const cat = SKILL_CATS.find(c => c.key === a.category);
       if(cat) return cat.icon;
     }
@@ -5217,7 +5517,7 @@
         ${achievementShieldSvg()}
         <div class="ach-shield-icon">${achievementIconSvg(a)}</div>
       </div>
-      <div class="ach-badge-name">${a.type === 'skill-pro' ? `احتراف "${escapeHtml(a.skillName)}"` : a.type === 'skill' ? `أتقن "${escapeHtml(a.skillName)}"` : a.type === 'project' ? `إتمام "${escapeHtml(a.projectName)}"` : `تغلَّبَ على ${escapeHtml(a.syndromeName)}`}</div>
+      <div class="ach-badge-name">${a.type === 'skill-pro' ? `احتراف "${escapeHtml(a.skillName)}"` : a.type === 'skill' ? `أتقن "${escapeHtml(a.skillName)}"` : a.type === 'project' ? `إتمام "${escapeHtml(a.projectName)}"` : a.type === 'track-goal' ? `هدف ${a.goal} نقاط في مسار ${escapeHtml(a.trackName)}` : a.type === 'skill-goal' ? `هدف ${formatXp(a.goal)} دقيقة في "${escapeHtml(a.skillName)}"` : `تغلَّبَ على ${escapeHtml(a.syndromeName)}`}</div>
       <div class="ach-badge-date">${dateStr}</div>
     </div>`;
   }
@@ -5302,7 +5602,6 @@
   });
   document.getElementById('close-task-history-btn').addEventListener('click', () => taskHistoryOverlay.classList.remove('show'));
   taskHistoryOverlay.addEventListener('click', (e) => { if(e.target === taskHistoryOverlay) taskHistoryOverlay.classList.remove('show'); });
-
 
   // ---------- ربط الأحداث القادمة من core.js (event bus بدل الاستدعاء المباشر) ----------
   document.addEventListener('app:render', renderProfilePage);
@@ -5472,8 +5771,13 @@
   document.getElementById('open-projects-view-btn').addEventListener('click', openProjectsView);
   document.getElementById('projects-back-btn').addEventListener('click', closeProjectsView);
 
-
   // ---------- skills ----------
+  function skillGoalHtml(s){
+    const g = Number(s.goal) || 0;
+    if(!g) return `<div class="skill-goal"><button class="sg-btn" type="button" data-skill-goal="${s.id}">＋ حدّد هدفًا</button></div>`;
+    const pct = Math.max(0, Math.min(100, Math.round((Number(s.minutes) || 0) / g * 100)));
+    return `<div class="skill-goal"><button class="sg-btn" type="button" data-skill-goal="${s.id}">${(Number(s.minutes) || 0) >= g ? '✓ تحقق الهدف' : 'الهدف'}: ${formatXp(g)} د</button><div class="sg-bar"><i style="width:${pct}%"></i></div><span class="sg-txt">${pct}%</span></div>`;
+  }
   function skillCardHtml(s){
     const catName = skillCatName(s.category);
     const stagesHtml = SKILL_STAGES.map(th => {
@@ -5486,7 +5790,7 @@
       <div class="skill-top">
         <div>
           <div class="skill-name">${escapeHtml(s.name)}</div>
-          <div class="skill-cat">${catName}</div>
+          <div class="skill-cat">${catName}<button class="track-chip ${s.track ? '' : 'none'}" type="button" data-skill-track="${s.id}">${s.track ? 'مسار: ' + trackNameOf(s.track) : 'حدّد المسار'}</button></div>
         </div>
         <div>
           <div class="skill-hours">${formatXp(s.minutes)}<span> دقيقة</span></div>
@@ -5494,6 +5798,7 @@
         <button class="skill-del" type="button" data-skill-del="${s.id}" aria-label="حذف المهارة">×</button>
       </div>
       <div class="skill-stages">${stagesHtml}</div>
+      ${skillGoalHtml(s)}
       <div class="skill-log-row">
         <button class="skill-step" type="button" data-step-dir="down" data-step-target="${s.id}">−</button>
         <input type="number" min="1" step="5" value="30" class="skill-hours-input" id="hrs-${s.id}">
@@ -5518,7 +5823,6 @@
       : state.skills.map(skillCardHtml).join('');
   }
 
-  
 // ---------- skills ----------
   const skillOverlay = document.getElementById('skill-overlay');
   const skillCatGrid = document.getElementById('skill-cat-grid');
@@ -5540,8 +5844,61 @@
   }
   buildSkillCatGrid();
 
+  // ---------- المسار: اختيار عند الإضافة + تعديل لاحقًا ----------
+  function mountPathGrid(gridId, errId){
+    const g = document.getElementById(gridId), st = { key:null };
+    g.innerHTML = TRACKS.map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
+    g.addEventListener('click', (e) => {
+      const o = e.target.closest('.diff-opt'); if(!o) return;
+      g.querySelectorAll('.diff-opt').forEach(x => x.classList.toggle('selected', x === o));
+      st.key = o.dataset.key;
+      document.getElementById(errId).style.display = 'none';
+    });
+    return { get:() => st.key, reset:() => { st.key = null; g.querySelectorAll('.diff-opt').forEach(x => x.classList.remove('selected')); document.getElementById(errId).style.display = 'none'; } };
+  }
+  const skillPath = mountPathGrid('skill-track-grid', 'skill-track-err');
+  const projectPath = mountPathGrid('project-track-grid', 'project-track-err');
+  const synPath = mountPathGrid('syn-track-grid', 'syn-track-err');
+
+  const trackEditOverlay = document.getElementById('track-edit-overlay');
+  let trackEditCb = null;
+  function askTrack(title, sub, current, cb){
+    document.getElementById('track-edit-title').textContent = title;
+    document.getElementById('track-edit-sub').textContent = sub || '';
+    document.querySelectorAll('#track-edit-grid .diff-opt').forEach(o => o.classList.toggle('selected', o.dataset.key === current));
+    trackEditCb = cb;
+    trackEditOverlay.classList.add('show');
+  }
+  document.getElementById('track-edit-grid').innerHTML = TRACKS.map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
+  document.getElementById('track-edit-grid').addEventListener('click', (e) => {
+    const o = e.target.closest('.diff-opt'); if(!o) return;
+    const cb = trackEditCb; trackEditCb = null;
+    trackEditOverlay.classList.remove('show');
+    if(cb) cb(o.dataset.key);
+  });
+  function closeTrackEdit(){ trackEditCb = null; trackEditOverlay.classList.remove('show'); }
+  document.getElementById('cancel-track-edit-btn').addEventListener('click', closeTrackEdit);
+  trackEditOverlay.addEventListener('click', (e) => { if(e.target === trackEditOverlay) closeTrackEdit(); });
+
+  document.getElementById('skills-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-skill-track]'); if(!b) return;
+    const s = (state.skills || []).find(x => x.id === b.dataset.skillTrack); if(!s) return;
+    askTrack('مسار المهارة', s.name + ' — الاكسبي القادم يُحسب على هذا المسار.', s.track, (k) => { s.track = k; render(); saveState(); });
+  });
+  document.getElementById('projects-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-project-track]'); if(!b) return;
+    const p = (state.projects || []).find(x => x.id === b.dataset.projectTrack); if(!p) return;
+    askTrack('مسار المشروع', p.name + ' — اكسبي الخطوات القادمة يُحسب على هذا المسار.', p.track, (k) => { p.track = k; render(); saveState(); });
+  });
+  document.getElementById('syndromes-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-syn-track]'); if(!b) return;
+    const s = (state.syndromes || []).find(x => x.id === b.dataset.synTrack); if(!s) return;
+    askTrack('مسار المتلازمة', (s.name || 'المتلازمة') + ' — التجاوز والزلّات القادمة تُحسب على هذا المسار.', s.track, (k) => { s.track = k; render(); saveState(); });
+  });
+
   function openSkillModal(){
     document.getElementById('skill-name').value='';
+    skillPath.reset();
     selectedSkillCat = null;
     skillCatGrid.querySelectorAll('.diff-opt').forEach(o => o.classList.remove('selected'));
     document.getElementById('skill-name-err').style.display='none';
@@ -5550,8 +5907,172 @@
   }
   function closeSkillModal(){ skillOverlay.classList.remove('show'); }
 
+  // ---------- أهداف المسار والمهارة ----------
+  (function(){   // هدف المهارة (بالدقائق)
+    const ov = document.getElementById('skill-goal-overlay'), inp = document.getElementById('skill-goal-input');
+    const err = document.getElementById('skill-goal-err'), clr = document.getElementById('clear-skill-goal-btn');
+    const sub = ov.querySelector('.sub'), SUB0 = sub.textContent;
+    let goalSkill = null;
+    const close = () => ov.classList.remove('show');
+    window.openSkillGoal = (id, fresh) => {
+      const sk = (state.skills || []).find(x => x.id === id); if(!sk) return;
+      goalSkill = sk;
+      document.getElementById('skill-goal-name').textContent = ' — ' + sk.name;
+      sub.textContent = fresh ? 'تحقق هدفك! حدّد هدفًا جديدًا لهذه المهارة.' : SUB0;
+      document.getElementById('cancel-skill-goal-btn').textContent = fresh ? 'لاحقًا' : 'إلغاء';
+      inp.value = fresh ? '' : (sk.goal || ''); err.style.display = 'none'; clr.style.display = (!fresh && sk.goal) ? '' : 'none';
+      ov.classList.add('show'); setTimeout(() => inp.focus(), 50);
+    };
+    document.getElementById('skills-list').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-skill-goal]'); if(b) window.openSkillGoal(b.dataset.skillGoal, false);
+    });
+    document.getElementById('cancel-skill-goal-btn').addEventListener('click', close);
+    ov.addEventListener('click', (e) => { if(e.target === ov) close(); });
+    const save = (v) => { if(v) goalSkill.goal = v; else delete goalSkill.goal; delete goalSkill.goalDone; close(); render(); saveState(); };
+    document.getElementById('confirm-skill-goal-btn').addEventListener('click', () => {
+      const v = Number(inp.value), cur = Number(goalSkill.minutes) || 0;
+      if(!(Number.isInteger(v) && v >= 1)){ err.textContent = 'اكتب عدد دقائق صحيحًا (1 أو أكثر).'; err.style.display = 'block'; return; }
+      if(v <= cur){ err.textContent = 'الهدف يجب أن يكون أكبر من دقائقك الحالية (' + formatXp(cur) + ').'; err.style.display = 'block'; return; }
+      save(v);
+    });
+    clr.addEventListener('click', () => save(0));
+    inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('confirm-skill-goal-btn').click(); } });
+  })();
+
+  (function(){   // هدف نقاط المسار
+    const ov = document.getElementById('track-goal-overlay'), inp = document.getElementById('track-goal-input');
+    const err = document.getElementById('track-goal-err'), clr = document.getElementById('clear-track-goal-btn');
+    const sub = ov.querySelector('.sub'), SUB0 = sub.textContent;
+    let goalKey = null;
+    const close = () => ov.classList.remove('show');
+    window.openTrackGoal = (key, fresh) => {
+      const t = TRACKS.find(x => x.key === key); if(!t) return;
+      goalKey = key;
+      const cur = Number((state.trackGoals || {})[key]) || 0;
+      document.getElementById('track-goal-name').textContent = ' — ' + t.name;
+      sub.textContent = fresh ? 'تحقق هدفك! حدّد هدفًا جديدًا لهذا المسار.' : SUB0;
+      document.getElementById('cancel-track-goal-btn').textContent = fresh ? 'لاحقًا' : 'إلغاء';
+      inp.value = fresh ? '' : (cur || ''); err.style.display = 'none'; clr.style.display = (!fresh && cur) ? '' : 'none';
+      ov.classList.add('show'); setTimeout(() => inp.focus(), 50);
+    };
+    document.getElementById('tracks-grid').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-track-goal]'); if(card) window.openTrackGoal(card.dataset.trackGoal, false);
+    });
+    document.getElementById('cancel-track-goal-btn').addEventListener('click', close);
+    ov.addEventListener('click', (e) => { if(e.target === ov) close(); });
+    const save = (v) => {
+      state.trackGoals = state.trackGoals || {}; state.trackGoalDone = state.trackGoalDone || {};
+      if(v) state.trackGoals[goalKey] = v; else delete state.trackGoals[goalKey];
+      delete state.trackGoalDone[goalKey];
+      close(); render(); saveState();
+    };
+    document.getElementById('confirm-track-goal-btn').addEventListener('click', () => {
+      const v = Math.round(Number(inp.value) * 100) / 100, net = getTrackPoints(goalKey).net;
+      if(!(v > 0)){ err.textContent = 'اكتب رقمًا أكبر من صفر.'; err.style.display = 'block'; return; }
+      if(v <= net / 10000){ err.textContent = 'الهدف يجب أن يكون أكبر من نقاطك الحالية (' + fmtTrackPts(net) + ').'; err.style.display = 'block'; return; }
+      save(v);
+    });
+    clr.addEventListener('click', () => save(0));
+    inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('confirm-track-goal-btn').click(); } });
+  })();
+
+  // احتفالية تحقق الهدف ثم نافذة هدف جديد
+  function checkGoalsReached(){
+    if(!state) return;
+    state.trackGoalDone = state.trackGoalDone || {};
+    for(const t of TRACKS){
+      const g = Number((state.trackGoals || {})[t.key]) || 0;
+      if(!g || state.trackGoalDone[t.key]) continue;
+      if(getTrackPoints(t.key).net / 10000 >= g){
+        ensureAchievements();
+        state.achievements.push({ id:'ach' + Date.now() + '_' + (taskCounter++), type:'track-goal', trackName:t.name, goal:g, ts:Date.now() });
+        delete state.trackGoals[t.key]; delete state.trackGoalDone[t.key];   // يختفي الهدف المحقَّق من البطاقة ويظهر في الإنجازات
+        saveState(); render();
+        window.__afterCeleb = () => window.openTrackGoal(t.key, true);
+        showCelebration('تحقق هدف المسار', `بلغت ${g} نقاط في مسار ${t.name}.`, 0, { heading:'مبروك!' });
+        return;
+      }
+    }
+    for(const sk of (state.skills || [])){
+      const g = Number(sk.goal) || 0;
+      if(!g || sk.goalDone) continue;
+      if((Number(sk.minutes) || 0) >= g){
+        ensureAchievements();
+        state.achievements.push({ id:'ach' + Date.now() + '_' + (taskCounter++), type:'skill-goal', skillName:sk.name, category:sk.category, goal:g, ts:Date.now() });
+        delete sk.goal; delete sk.goalDone;
+        saveState(); render();
+        window.__afterCeleb = () => window.openSkillGoal(sk.id, true);
+        showCelebration('تحقق هدف المهارة', `أتممت ${formatXp(g)} دقيقة في «${sk.name}».`, 0, { heading:'مبروك!' });
+        return;
+      }
+    }
+  }
+  let goalChkTimer = null;
+  function scheduleGoalCheck(){
+    if(goalChkTimer) return;
+    goalChkTimer = setTimeout(() => {
+      goalChkTimer = null;
+      const c = document.getElementById('celebrate-overlay');
+      if(c && c.classList.contains('show')){ scheduleGoalCheck(); return; }   // ننتظر إغلاق أي احتفالية أخرى
+      checkGoalsReached();
+    }, 700);
+  }
+
+  // ---------- عادات المتلازمات ----------
+  let synHabitCtx = null;   // {synId, synName, habit}
+  const synLabel = s => s.name || 'متلازمة';
+  function pickSyndromeHabit(onBack){
+    ensureSyndromes();
+    openPicker({
+      title:'اختر المتلازمة', sub:'لأي متلازمة هذه العادة؟',
+      empty:'لا توجد متلازمات بعد — أضف متلازمة من صفحة المتلازمات أولًا.',
+      items: state.syndromes.map(x => ({id:x.id, name:synLabel(x), meta:x.track ? trackNameOf(x.track) : ''})),
+      onPick: id => { const x = state.syndromes.find(y => y.id === id); if(!x) return; closePicker(); openSynHabitModal({synId:x.id, synName:synLabel(x)}); },
+      onBack
+    });
+  }
+  function openSynHabitModal(ctx, habit){
+    synHabitCtx = {...ctx, habit:habit || null};
+    document.getElementById('syn-habit-title').textContent = (habit ? 'تعديل العادة' : 'عادة جديدة') + ' — ' + ctx.synName;
+    document.getElementById('confirm-syn-habit-btn').textContent = habit ? 'حفظ التعديل' : 'إضافة العادة';
+    document.getElementById('syn-habit-name').value = habit ? habit.name : '';
+    document.getElementById('syn-habit-err').style.display = 'none';
+    document.getElementById('syn-habit-overlay').classList.add('show');
+    setTimeout(() => document.getElementById('syn-habit-name').focus(), 50);
+  }
+  (function(){
+    const ov = document.getElementById('syn-habit-overlay'), inp = document.getElementById('syn-habit-name');
+    const close = () => ov.classList.remove('show');
+    document.getElementById('cancel-syn-habit-btn').addEventListener('click', close);
+    ov.addEventListener('click', (e) => { if(e.target === ov) close(); });
+    document.getElementById('confirm-syn-habit-btn').addEventListener('click', async () => {
+      const name = inp.value.trim();
+      if(!name){ document.getElementById('syn-habit-err').style.display = 'block'; return; }
+      ensureHabits();
+      if(synHabitCtx.habit) synHabitCtx.habit.name = name;
+      else state.habits.push({ id:'h' + Date.now() + '_' + (taskCounter++), box:'syndrome', synId:synHabitCtx.synId, synName:synHabitCtx.synName, name, desc:'', xp:0, subtasks:[], createdTs:Date.now() });
+      close(); render(); await saveState();
+    });
+    inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('confirm-syn-habit-btn').click(); } });
+  })();
+
   document.getElementById('open-skill-btn').addEventListener('click', openSkillModal);
-  document.getElementById('cancel-skill-btn').addEventListener('click', closeSkillModal);
+  createWizard({
+    overlay:'skill-overlay', dots:'skill-add-wiz-dots', next:'skill-add-next-btn', confirm:'confirm-skill-btn', cancel:'cancel-skill-btn',
+    labels:['الاسم والتصنيف','المسار'],
+    subs:['اكتب اسم المهارة واختر تصنيفها.','اختر مسار المهارة — كل 60 دقيقة تدريب تمنحك XP يتناسب مع مستوى المسار (250 XP في البداية).'],
+    steps:()=>[[document.getElementById('skill-name').closest('.field'),skillCatGrid.closest('.field')],[document.getElementById('skill-track-grid').closest('.field')]],
+    total:()=>2,
+    check:st=>{
+      if(st!==1) return true;
+      let ok = true;
+      if(!document.getElementById('skill-name').value.trim()){ document.getElementById('skill-name-err').style.display='block'; ok=false; }
+      if(!selectedSkillCat){ document.getElementById('skill-cat-err').style.display='block'; ok=false; }
+      return ok;
+    },
+    close:closeSkillModal
+  });
+  document.getElementById('skill-name').addEventListener('keydown', (e) => { if(e.key==='Enter'){ e.preventDefault(); document.getElementById('skill-add-next-btn').click(); } });
   skillOverlay.addEventListener('click', (e) => { if(e.target === skillOverlay) closeSkillModal(); });
 
   document.getElementById('confirm-skill-btn').addEventListener('click', () => {
@@ -5559,12 +6080,13 @@
     let ok = true;
     if(!name){ document.getElementById('skill-name-err').style.display='block'; ok=false; }
     if(!selectedSkillCat){ document.getElementById('skill-cat-err').style.display='block'; ok=false; }
+    if(!skillPath.get()){ document.getElementById('skill-track-err').style.display='block'; ok=false; }
     if(!ok) return;
 
     ensureSkills();
     state.skills.push({
       id: 'sk' + Date.now() + '_' + (taskCounter++),
-      name, category: selectedSkillCat, minutes: 0, createdTs: Date.now()
+      name, category: selectedSkillCat, track: skillPath.get(), minutes: 0, createdTs: Date.now()
     });
     // update the UI immediately — don't make the modal wait on the network/storage save
     render();
@@ -5604,13 +6126,13 @@
     if(!skill) return;
 
     addSkillMinutes(skill, n);
-    const xpGain = skillXp(n);
+    const xpGain = skillXp(n, skill);
     state.xp += xpGain;
     recordTask({
       id: 't' + Date.now() + '_' + (taskCounter++),
       name: `تسجيل دقائق: ${skill.name}`,
       desc: `${n} دقيقة · ${skillCatName(skill.category)}`,
-      xp: xpGain, diffKey:'skill', diffName:'مهارة', createdTs:Date.now(), ts: Date.now()
+      xp: xpGain, diffKey:'skill', diffName:'مهارة', trackKey: skill.track || '', trackName: trackNameOf(skill.track), createdTs:Date.now(), ts: Date.now()
     });
     // update the UI immediately — don't make the button wait on the network/storage save
     render();
@@ -5618,7 +6140,8 @@
     showCelebration('دقائق جديدة!', `سجّلت ${n} دقيقة في "${skill.name}"`, xpGain);
   });
 
-  function skillXp(minutes){ return Math.round(minutes * SKILL_HOUR_XP / 60); }
+  // 60 دقيقة = skillHourXp (يتناسب مع مستوى مسار المهارة)، والدقائق الأقل بالتناسب
+  function skillXp(minutes, skill){ return Math.round(minutes * skillHourXp(skill) / 60); }
   function addSkillMinutes(skill, n){
     skill.minutes = (skill.minutes || 0) + n;
     const awards = [['masteryAwarded', 100 * 60, 'skill'], ['proAwarded', 1000 * 60, 'skill-pro']];
@@ -5652,18 +6175,17 @@
     if(!skill || skill.minutes <= 0) return;
 
     const removed = removeSkillMinutes(skill, n);
-    const xpLoss = skillXp(removed);
+    const xpLoss = skillXp(removed, skill);
     state.xp = Math.max(0, state.xp - xpLoss);
     recordTask({
       id: 't' + Date.now() + '_' + (taskCounter++),
       name: `إنقاص دقائق: ${skill.name}`,
       desc: `${removed} دقيقة · ${skillCatName(skill.category)}`,
-      xp: -xpLoss, diffKey:'skill', diffName:'مهارة', createdTs:Date.now(), ts: Date.now()
+      xp: -xpLoss, diffKey:'skill', diffName:'مهارة', trackKey: skill.track || '', trackName: trackNameOf(skill.track), createdTs:Date.now(), ts: Date.now()
     });
     render();
     saveState();
   });
-
 
   // ---------- syndromes (weekly table) ----------
   const SYN_DAY_NAMES = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -5942,6 +6464,7 @@
         <button class="syn-col-del" type="button" data-syn-del="${s.id}" aria-label="حذف المتلازمة">×</button>
         <div class="syn-col-icon">${synIconSvg(s.icon)}</div>
         ${s.name ? `<div class="syn-col-name">${escapeHtml(s.name)}</div>` : ''}
+        <button class="track-chip syn-col-track ${s.track ? '' : 'none'}" type="button" data-syn-track="${s.id}">${s.track ? trackNameOf(s.track) : 'حدّد المسار'}</button>
       </div></th>`).join('');
     const rows = days.map(d => {
       const key = synKey(d);
@@ -5964,7 +6487,6 @@
       <div class="syn-legend">${[5,4,3,2,1].map(n => `<span>${synDesireSvg(n)}${SYN_DESIRE_NAMES[n]}</span>`).join('')}</div>`;
   }
 
-  
 // ---------- projects ----------
   function projectSubStepHtml(projectId, stepId, sub){
     return `
@@ -5984,7 +6506,9 @@
     const subHtml = subs.length
       ? subs.map(x => projectSubStepHtml(projectId, step.id, x)).join('')
       : '<div class="log-empty" style="padding:6px 4px;font-size:11px;">لا توجد خطوات تحت هذه المحطة بعد.</div>';
-    const meta = step.done ? 'تم إتمام المحطة' : (unlocked ? 'المحطة الحالية' : 'مقفلة حتى إتمام المحطة السابقة');
+    const projForXp = (state.projects || []).find(x => x.id === projectId);
+    const stepXpTxt = projForXp ? ` · +${formatXp(projectStepXp(projForXp))} XP` : '';
+    const meta = step.done ? 'تم إتمام المحطة' : (unlocked ? 'المحطة الحالية' + stepXpTxt : 'مقفلة حتى إتمام المحطة السابقة');
     const subCount = subs.length ? ` · ${subsDone}/${subs.length} خطوات` : '';
     return `
       <div class="project-step ${step.done ? 'done' : ''} ${unlocked ? 'unlocked' : 'locked'} ${expandedProjectSteps.has(step.id) ? 'expanded' : ''}" data-project-step="${step.id}">
@@ -6024,7 +6548,7 @@
       <div class="project-top">
         <div class="project-titles">
           <div class="project-name">${escapeHtml(p.name)}</div>
-          <div class="project-count">${doneCount} / ${total} محطات منجزة</div>
+          <div class="project-count">${doneCount} / ${total} محطات منجزة<button class="track-chip ${p.track ? '' : 'none'}" type="button" data-project-track="${p.id}">${p.track ? 'مسار: ' + trackNameOf(p.track) : 'حدّد المسار'}</button></div>
         </div>
         <button class="project-del" type="button" data-project-del="${p.id}" aria-label="حذف المشروع">×</button>
       </div>
@@ -6055,13 +6579,29 @@
   function openProjectModal(){
     document.getElementById('project-name').value = '';
     document.getElementById('project-goal').value = '';
+    projectPath.reset();
     document.getElementById('project-name-err').style.display = 'none';
     document.getElementById('project-goal-err').style.display = 'none';
     projectOverlay.classList.add('show');
   }
   function closeProjectModal(){ projectOverlay.classList.remove('show'); }
   document.getElementById('open-project-btn').addEventListener('click', openProjectModal);
-  document.getElementById('cancel-project-btn').addEventListener('click', closeProjectModal);
+  createWizard({
+    overlay:'project-overlay', dots:'project-add-wiz-dots', next:'project-add-next-btn', confirm:'confirm-project-btn', cancel:'cancel-project-btn',
+    labels:['الاسم والهدف','المسار'],
+    subs:['اكتب اسم المشروع وهدفه النهائي.','اختر مسار المشروع — وإتمام كل خطوة يمنحك XP على هذا المسار.'],
+    steps:()=>[[document.getElementById('project-name').closest('.field'),document.getElementById('project-goal').closest('.field')],[document.getElementById('project-track-grid').closest('.field')]],
+    total:()=>2,
+    check:st=>{
+      if(st!==1) return true;
+      let ok = true;
+      if(!document.getElementById('project-name').value.trim()){ document.getElementById('project-name-err').style.display='block'; ok=false; }
+      if(!document.getElementById('project-goal').value.trim()){ document.getElementById('project-goal-err').style.display='block'; ok=false; }
+      return ok;
+    },
+    close:closeProjectModal
+  });
+  document.getElementById('project-name').addEventListener('keydown', (e) => { if(e.key==='Enter'){ e.preventDefault(); document.getElementById('project-add-next-btn').click(); } });
   projectOverlay.addEventListener('click', (e) => { if(e.target === projectOverlay) closeProjectModal(); });
 
   document.getElementById('confirm-project-btn').addEventListener('click', () => {
@@ -6070,12 +6610,13 @@
     let ok = true;
     if(!name){ document.getElementById('project-name-err').style.display = 'block'; ok = false; }
     if(!goal){ document.getElementById('project-goal-err').style.display = 'block'; ok = false; }
+    if(!projectPath.get()){ document.getElementById('project-track-err').style.display = 'block'; ok = false; }
     if(!ok) return;
 
     ensureProjects();
     state.projects.push({
       id: 'pr' + Date.now() + '_' + (taskCounter++),
-      name, goal, steps: [], createdTs: Date.now()
+      name, goal, track: projectPath.get(), steps: [], createdTs: Date.now()
     });
     render();
     closeProjectModal();
@@ -6119,7 +6660,16 @@
     saveState();
   });
 
-  // XP قديم كان يُمنح لإتمام المحطة: يُسترجع فقط لو كان مسجّلًا في سجل المهام
+  // اكسبي إتمام الخطوة (يتناسب مع مستوى مسار المشروع)
+  function awardProjectStepXp(p, st){
+    const xp = projectStepXp(p), now = Date.now();
+    st.logId = 'pst' + now + '_' + (taskCounter++);
+    state.xp += xp;
+    recordTask({ id: st.logId, name: st.text, desc: `خطوة مشروع: ${p.name}`, xp, diffKey:'project-step', diffName:'خطوة مشروع',
+      trackKey: p.track || '', trackName: trackNameOf(p.track), createdTs: now, ts: now });
+    showCelebration('أنجزت الخطوة!', `${st.text} — ${p.name}`, xp);
+  }
+  // يُسترجع اكسبي الخطوة عند التراجع عن إتمامها أو حذفها (إن كان مسجّلًا في سجل المهام)
   function refundLegacyStepXp(st){
     if(!st || !st.logId) return;
     const log = (state.tasks || []).find(t => t.id === st.logId);
@@ -6238,8 +6788,8 @@
       if(!st.done && subs.length && !subs.every(x => x.done)) return;
       st.done = !st.done;
       delete st.closedByTaskId;
-      // إتمام المحطة لا يمنح XP — الـXP يأتي من مهام المشروع فقط (نُرجع فقط XP قديم إن كان مسجّلًا)
-      if(!st.done) refundLegacyStepXp(st);
+      // إتمام الخطوة يمنح XP على مسار المشروع (والتراجع عنه يسترجعه)، أما الخطوة المُتمَّة بـ«المهمة الأخيرة» فاكسبيها من المهمة
+      if(st.done) awardProjectStepXp(p, st); else refundLegacyStepXp(st);
       render();
       saveState();
       return;
@@ -6261,7 +6811,6 @@
 
   });
 
-  
 // ---------- syndromes ----------
   const syndromeOverlay = document.getElementById('syndrome-overlay');
   const synIconGrid = document.getElementById('syn-icon-grid');
@@ -6278,6 +6827,7 @@
   function openSyndromeModal(){
     document.getElementById('syndrome-name').value = '';
     document.getElementById('syndrome-name-err').style.display = 'none';
+    synPath.reset();
     synIconSelected = SYN_ICONS[0].key;
     buildSynIconGrid();
     syndromeOverlay.classList.add('show');
@@ -6285,14 +6835,24 @@
   function closeSyndromeModal(){ syndromeOverlay.classList.remove('show'); }
 
   document.getElementById('open-syndrome-btn').addEventListener('click', openSyndromeModal);
-  document.getElementById('cancel-syndrome-btn').addEventListener('click', closeSyndromeModal);
+  createWizard({
+    overlay:'syndrome-overlay', dots:'syn-add-wiz-dots', next:'syn-add-next-btn', confirm:'confirm-syndrome-btn', cancel:'cancel-syndrome-btn',
+    labels:['الاسم والرمز','المسار'],
+    subs:['اختر رمزًا للمتلازمة، واكتب اسمها إن أحببت.','اختر مسار المتلازمة — التجاوز والزلّة يُحسبان على هذا المسار حسب مدى الرغبة أو النفور.'],
+    steps:()=>[[document.getElementById('syndrome-name').closest('.field'),synIconGrid.closest('.field')],[document.getElementById('syn-track-grid').closest('.field')]],
+    total:()=>2,
+    check:()=>true,
+    close:closeSyndromeModal
+  });
+  document.getElementById('syndrome-name').addEventListener('keydown', (e) => { if(e.key==='Enter'){ e.preventDefault(); document.getElementById('syn-add-next-btn').click(); } });
   syndromeOverlay.addEventListener('click', (e) => { if(e.target === syndromeOverlay) closeSyndromeModal(); });
 
   document.getElementById('confirm-syndrome-btn').addEventListener('click', () => {
     // الاسم اختياري: إذا تُرك فارغًا يبقى فارغًا (لا يُكتب اسم الرمز) ويظهر الرمز وحده
     const name = document.getElementById('syndrome-name').value.trim();
+    if(!synPath.get()){ document.getElementById('syn-track-err').style.display = 'block'; return; }
     ensureSyndromes();
-    state.syndromes.push({ id: 'syn' + Date.now() + '_' + (taskCounter++), name, icon: synIconSelected, logs: {}, createdTs: Date.now() });
+    state.syndromes.push({ id: 'syn' + Date.now() + '_' + (taskCounter++), name, icon: synIconSelected, track: synPath.get(), logs: {}, createdTs: Date.now() });
     render();
     closeSyndromeModal();
     saveState();
@@ -6311,10 +6871,12 @@
     const shown = locked ? day.desire : synEntry.desire;
     document.querySelectorAll('#syn-desire-grid .diff-opt').forEach(o => o.classList.toggle('selected', Number(o.dataset.desire) === shown));
     document.querySelectorAll('#syn-result-grid .diff-opt').forEach(o => o.classList.toggle('selected', o.dataset.result === synEntry.result));
+    const pv = document.getElementById('syn-xp-preview');
+    if(syn && syn.track){
+      pv.style.display = '';
+      pv.textContent = `${SYN_DESIRE_NAMES[synDesireKey(shown)]}: ✓ تجاوز +${formatXp(synOvercomeXp(shown, syn.track))} XP · ✕ زلّة −${formatXp(synSlipXp(shown, syn.track))} XP — مسار ${trackNameOf(syn.track)}`;
+    } else pv.style.display = 'none';
   }
-  const SYN_OVERCOME_XP = 250;
-  const SYN_SLIP_XP = 125;
-  const SYN_OVERCOME_TRACKS = ['body', 'mind', 'faith', 'psych'];
   let synLogAll = false;   // false: آخر تسجيلين · true: كل تسجيلات اليوم
   function renderSynEntryList(){
     const el = document.getElementById('syn-entry-list');
@@ -6351,6 +6913,10 @@
     ensureSyndromes();
     const syn = state.syndromes.find(s => s.id === synId);
     if(!syn) return;
+    if(!syn.track){   // متلازمة قديمة بلا مسار: نحدّد المسار أولًا ثم نفتح التسجيل
+      askTrack('حدّد مسار المتلازمة', (syn.name || 'المتلازمة') + ' — يُحسب التجاوز والزلّة على المسار المختار.', null, (k) => { syn.track = k; render(); saveState(); openSynEntry(synId, key); });
+      return;
+    }
     synEntry = { synId, key, desire: null, result: null };
     synLogAll = false;
     const [y, m, d] = key.split('-').map(Number);
@@ -6396,30 +6962,28 @@
     if(synEntry.result){
       const ev = { slip: synEntry.result === 'slip', ts: Date.now() };
       ev.id = 'synev_' + ev.ts + '_' + Math.random().toString(36).slice(2, 6);
+      const tk = syn.track, tkName = trackNameOf(tk), des = day.desire;
+      ev.desire = des;
+      let xpShown = 0;
       if(ev.slip){
-        // كل زلّة: خصم 125 من كل من البدني والعقلي والإيماني والنفسي
+        // الزلّة: خصم يتناسب مع مستوى المسار، ويزيد كلما قلّت الرغبة (نفور) ويقلّ مع الرغبة القوية
         if(!state.penalties) state.penalties = [];
-        SYN_OVERCOME_TRACKS.forEach(k => {
-          const tr = TRACKS.find(t => t.key === k);
-          if(!tr) return;
-          const deductedAmount = Math.min(state.xp, SYN_SLIP_XP);
-          const trackDeductedAmount = Math.min(getTrackXP(k), deductedAmount);
-          state.penalties.push({ id: ev.id + '_' + k, synEv: ev.id, name: 'زلّة متلازمة', amount: SYN_SLIP_XP, deductedAmount, trackKey: k, trackName: tr.name, trackDeductedAmount, reason: 'زلّة متلازمة', ts: ev.ts, restored: false });
-          state.xp = Math.max(0, state.xp - deductedAmount);
-        });
+        const amount = synSlipXp(des, tk);
+        const deductedAmount = Math.min(state.xp, amount);
+        const trackDeductedAmount = Math.min(getTrackXP(tk), deductedAmount);
+        state.penalties.push({ id: ev.id + '_' + tk, synEv: ev.id, name: 'زلّة متلازمة', amount, deductedAmount, trackKey: tk, trackName: tkName, trackDeductedAmount, reason: 'زلّة متلازمة', ts: ev.ts, restored: false });
+        state.xp = Math.max(0, state.xp - deductedAmount);
       } else {
-        // كل تجاوز: 250 اكسبي في كل من البدني والعقلي والإيماني والنفسي
-        SYN_OVERCOME_TRACKS.forEach(k => {
-          const tr = TRACKS.find(t => t.key === k);
-          if(tr) recordTask({ id: ev.id + '_' + k, splitOf: ev.id, synEv: ev.id, name: 'تجاوز متلازمة', desc: 'تجاوز متلازمة', xp: SYN_OVERCOME_XP, trackKey: k, trackName: tr.name, ts: ev.ts, done: true });
-        });
-        state.xp += SYN_OVERCOME_XP * SYN_OVERCOME_TRACKS.length;
+        // التجاوز: اكسبي يتناسب مع مستوى المسار، ويزيد كلما اشتدّت الرغبة التي تجاوزتها
+        xpShown = synOvercomeXp(des, tk);
+        recordTask({ id: ev.id, synEv: ev.id, name: 'تجاوز متلازمة', desc: `تجاوز متلازمة · ${SYN_DESIRE_NAMES[synDesireKey(des)]}`, xp: xpShown, trackKey: tk, trackName: tkName, ts: ev.ts, done: true });
+        state.xp += xpShown;
       }
       day.events.push(ev);
       closeSynEntry();
       render();
       saveState();
-      if(!ev.slip) showCelebration('تجاوز!', 'بدني · عقلي · إيماني · نفسي', SYN_OVERCOME_XP * SYN_OVERCOME_TRACKS.length);
+      if(!ev.slip) showCelebration('تجاوز!', tkName, xpShown);
       return;
     }
     closeSynEntry();
@@ -6440,9 +7004,10 @@
           pens.forEach(pn => { if(!pn.restored) state.xp += Number(pn.deductedAmount) || 0; });
           state.penalties = (state.penalties || []).filter(pn => pn.synEv !== removed.id);
         } else {
+          const awarded = (state.tasks || []).filter(t => t.synEv === removed.id).reduce((a, t) => a + (Number(t.xp) || 0), 0);
           state.tasks = (state.tasks || []).filter(t => t.synEv !== removed.id);
           removeTaskLogById(removed.id);
-          state.xp = Math.max(0, state.xp - SYN_OVERCOME_XP * SYN_OVERCOME_TRACKS.length);
+          state.xp = Math.max(0, state.xp - awarded);
         }
       }
     }
@@ -6502,7 +7067,6 @@
       });
     }
   });
-
 
   // ---------- ربط الأحداث القادمة من core.js (event bus بدل الاستدعاء المباشر) ----------
   document.addEventListener('app:render', renderProgressPage);
@@ -6607,6 +7171,7 @@
   ['exec-back-btn','project-tasks-back-btn','skill-tasks-back-btn','plan-back-btn','count-back-btn'].forEach(id => document.getElementById(id).addEventListener('click', closeTaskBoxViews));
   document.querySelectorAll('[data-habits-box]').forEach(b => b.addEventListener('click', () => openHabitsView(b.dataset.habitsBox)));
   document.getElementById('open-all-habits-btn').addEventListener('click', () => openHabitsView());
+  document.getElementById('syn-habits-btn').addEventListener('click', () => { syndromesView.style.display = 'none'; openHabitsView('syndrome', 'syn'); });
 
   // ---------- picker ----------
   let pickerBack = null, pickerPick = null;
@@ -6666,10 +7231,16 @@
   }
   document.getElementById('open-project-task-btn').addEventListener('click', () => pickProject());
 
-  function nextLevel(key){
-    if(key === SPECIAL.key) return SPECIAL;
+  // الدرجة التالية للمهمة الأخيرة في المشروع: ترتفع الأهمية والصعوبة درجة واحدة (وتتوقف عند 5،5)
+  function nextLevel(key, trackKey){
+    const tk = trackKey ? [trackKey] : [];
+    if(key === SPECIAL.key) return resolveDiff(SPECIAL.key, tk);
+    const c = parseCritKey(key);
+    if(c){
+      return resolveDiff(critKey(Math.min(5, c.imp+1), Math.min(5, c.dif+1)), tk);
+    }
     const i = DIFFS.findIndex(d => d.key === key);
-    return i < 0 ? null : (DIFFS[i+1] || SPECIAL);
+    return i < 0 ? null : (DIFFS[i+1] || resolveDiff(SPECIAL.key, tk));
   }
   function taskStep(t){ return findProjectStep({projectId:t.linkProjectId, stepId:t.linkStepId}); }
   function canBeLast(t){
@@ -6678,7 +7249,7 @@
   }
   function askLastTask(task){
     if(!canBeLast(task)) return;
-    const f = taskStep(task), next = nextLevel(task.diffKey);
+    const f = taskStep(task), next = nextLevel(task.diffKey, task.trackKey);
     openBoxConfirm('المهمة الأخيرة!',
       `ستُنجَز هذه المهمة وتتم خطوة «${f.step.text}» في مشروع «${f.p.name}»، وتحصل على ${formatXp(next.xp)} XP (${next.name}).` +
       '',
@@ -6686,7 +7257,7 @@
         if(task.done || !canBeLast(task)) return;
         const target = taskStep(task);
         task.baseXp = task.xp;
-        task.xp = nextLevel(task.diffKey).xp;
+        task.xp = nextLevel(task.diffKey, task.trackKey).xp;
         task.lastTask = true;
         task.projectId = target.p.id;
         task.projectStepId = target.step.id;
@@ -6722,7 +7293,7 @@
     openPicker({
       title:'اختر المهارة', sub:'على أي مهارة تعمل؟',
       empty:'لا توجد مهارات بعد — أضف مهارة من صفحة التقدم ← المهارات.',
-      items: state.skills.map(s => ({id:s.id, name:s.name, meta:`${skillCatName(s.category)} · ${formatXp(s.minutes)} دقيقة`})),
+      items: state.skills.map(s => ({id:s.id, name:s.name, meta:`${skillCatName(s.category)}${s.track ? ' · ' + trackNameOf(s.track) : ''} · ${formatXp(s.minutes)} دقيقة`})),
       onPick: onDone, onBack
     });
   }
@@ -6759,7 +7330,7 @@
     if(skillHabit){
       ensureHabits();
       const data = {box:'skill', skillId:skill.id, skillName:skill.name, name:document.getElementById('skill-task-name').value.trim() || skill.name,
-        timeMode:skillTimeMode, minutes: open ? 0 : minutes, xp: open ? 0 : skillXp(minutes), diffKey:'skill', diffName:'مهارة', subtasks:[]};
+        timeMode:skillTimeMode, minutes: open ? 0 : minutes, xp: open ? 0 : skillXp(minutes, skill), diffKey:'skill', diffName:'مهارة', subtasks:[]};
       const h = state.habits.find(x => x.id === skillHabit.id);
       if(h) Object.assign(h, data);
       else state.habits.push({id:'h'+now+'_'+(taskCounter++), ...data, createdTs:now});
@@ -6769,7 +7340,7 @@
       id:'t'+now+'_'+(taskCounter++), box:'skill', skillId:skill.id, skillName:skill.name,
       name: document.getElementById('skill-task-name').value.trim() || skill.name,
       timeMode: skillTimeMode, minutes: open ? 0 : minutes, timerStartTs: null,
-      xp: open ? 0 : skillXp(minutes), diffKey:'skill', diffName:'مهارة', createdTs:now
+      xp: open ? 0 : skillXp(minutes, skill), diffKey:'skill', diffName:'مهارة', createdTs:now
     });
     closeSkillTaskModal(); render(); await saveState();
   });
@@ -6794,7 +7365,9 @@
     const minutes = task.timeMode === 'open' ? elapsedMinutes(task) : task.minutes;
     if(!skill || minutes < 1){ task.done = false; task.doneDayKey = null; return; }
     task.minutes = minutes;
-    task.xp = skillXp(minutes);
+    task.xp = skillXp(minutes, skill);
+    task.trackKey = skill.track || '';
+    task.trackName = trackNameOf(skill.track);
     task.desc = `${minutes} دقيقة · ${skill.name}`;
     task.ts = Date.now();
     addSkillMinutes(skill, minutes);
