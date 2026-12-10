@@ -825,6 +825,7 @@
   .plan-split-chip{border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;border-radius:999px;padding:5px 11px;font-size:11.5px;font-family:inherit;cursor:pointer;}
   .plan-split-chip.on{background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent);font-weight:700;}
   .plan-split-xp{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);}
+  .ts-pct{font-family:'Tajawal';font-weight:800;font-size:12px;color:var(--accent-ink);min-width:38px;text-align:start;}
   .plan-split-xp input{width:110px;height:38px;text-align:center;font-family:'Tajawal';font-weight:800;font-size:16px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;}
   .queue-subtask-meta{font-style:normal;font-family:'Tajawal';font-size:10px;font-weight:800;color:var(--accent-ink);white-space:nowrap;}
   .wiz-dots{display:flex; gap:6px; margin:10px 0 14px;}
@@ -900,6 +901,17 @@
   .skill-goal .sg-btn{background:transparent; border:1px solid rgba(var(--accent-rgb),.45); color:var(--accent-ink); border-radius:999px; font-family:'Tajawal'; font-weight:800; font-size:10.5px; line-height:1.4; padding:1px 9px; cursor:pointer; flex-shrink:0;}
   .skill-goal .sg-bar{flex:1; height:5px; border-radius:3px; background:rgba(var(--line-rgb),0.35); overflow:hidden;}
   .skill-goal .sg-bar i{display:block; height:100%; background:var(--accent); border-radius:3px;}
+  .dur-seg{display:flex; gap:6px;}
+  .dur-opt{flex:1; background:transparent; color:var(--text); border:1px solid var(--line); border-radius:12px; padding:9px 6px; font-family:'Tajawal'; font-weight:700; font-size:13px; cursor:pointer;}
+  .dur-opt.on{background:var(--accent); color:var(--on-accent); border-color:var(--accent);}
+  .dur-stepper{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:10px;}
+  .dur-step{width:42px; height:42px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--text); font-size:22px; font-weight:800; line-height:1; cursor:pointer;}
+  .dur-stepper input{width:84px !important; height:42px; text-align:center; font-family:'Tajawal'; font-weight:900; font-size:18px; direction:ltr;}
+  .dur-unit-lbl{font-size:13px; font-weight:700; color:var(--muted); min-width:36px;}
+  .dur-preview{margin-top:10px; white-space:nowrap; font-size:12px; color:var(--muted); line-height:1.8; text-align:center;}
+  .dur-preview b{font-family:'Tajawal'; font-weight:900; color:var(--accent-ink);}
+  .track-card .tp-daily{font-size:9.5px; text-align:center;}
+  .tp-daily,.sg-daily{font-size:10.5px; color:var(--muted); margin-top:4px; font-weight:700;}
   .skill-goal .sg-txt{font-weight:700; color:var(--accent-ink); flex-shrink:0;}
   .track-card .tp-sub{font-size:9px; color:var(--muted); text-align:center; line-height:1.2; position:absolute; left:0; right:0; bottom:0;}
 
@@ -1477,6 +1489,29 @@
   :root[data-theme="light"] .pal-opt[data-palette="orange"] .sw{background:#B85A00;}
   .pal-opt[data-palette="yellow"] .sw{background:#FFD84A;}
   :root[data-theme="light"] .pal-opt[data-palette="yellow"] .sw{background:#8A6B00;}
+  /* مسار وحيد في آخر سطر يملأ عرض الخانة */
+  #track-select-grid .diff-opt:last-child:nth-child(4n+1),
+  .path-grid .diff-opt:last-child:nth-child(4n+1){grid-column:1 / -1;}
+  /* مساران في آخر سطر يتقاسمان العرض بالتساوي */
+  #track-select-grid .diff-opt:nth-last-child(2):nth-child(4n+1),
+  #track-select-grid .diff-opt:last-child:nth-child(4n+2),
+  .path-grid .diff-opt:nth-last-child(2):nth-child(4n+1),
+  .path-grid .diff-opt:last-child:nth-child(4n+2){grid-column:span 2;}
+  #penalty-track-grid .diff-opt:last-child:nth-child(odd),
+  .tracks-grid .track-card:last-child:nth-child(odd){grid-column:1 / -1;}
+  .extra-track-row{display:flex; align-items:flex-start; gap:10px; margin:10px 0 0; cursor:pointer;}
+  .extra-track-row b{display:block; font-size:13.5px; font-weight:800;}
+  .extra-track-row small{display:block; font-size:11px; color:var(--muted); line-height:1.6; margin-top:2px;}
+  .extra-track-row input{
+    appearance:none; -webkit-appearance:none; width:22px; height:22px; flex-shrink:0; margin-top:1px;
+    border-radius:7px; border:1.5px solid rgba(var(--accent-rgb),0.35); background:rgba(var(--ov-rgb),0.03);
+    cursor:pointer; position:relative; transition:background .18s ease, border-color .18s ease;
+  }
+  .extra-track-row input:checked{background:linear-gradient(135deg, var(--olive-light), var(--olive-accent)); border-color:var(--olive-accent);}
+  .extra-track-row input:checked::after{
+    content:""; position:absolute; left:50%; top:45%; width:6px; height:10px;
+    border:solid var(--on-accent); border-width:0 2px 2px 0; transform:translate(-50%,-50%) rotate(45deg);
+  }
   /* ---------- task boxes ---------- */
   #open-exec-btn:disabled{opacity:.45; cursor:not-allowed;}
   .picker-list{display:flex; flex-direction:column; gap:8px;}
@@ -1599,7 +1634,7 @@
       </div>
     </div>
     <div class="version-note">
-      <button type="button" class="version-link" id="open-update-btn">التحديث 2.6</button>
+      <button type="button" class="version-link" id="open-update-btn">التحديث 2.7</button>
       <span>في انتظار التحوّل قريباً ... 3.0</span>
     </div>
     <div class="profile-chip">
@@ -2016,9 +2051,9 @@
     </div>
     <input type="hidden" id="task-desc" value="">
     <div class="field">
-      <label>الفئة</label>
+      <label>المسار (يمكن اختيار أكثر من مسار)</label>
       <div class="diff-grid" id="track-select-grid"></div>
-      <div id="track-multi-hint" style="display:none;font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5;">يمكنك اختيار أكثر من فئة، ثم توزّع المهام الفرعية عليها في الخطوة الأخيرة.</div>
+      <div id="track-multi-hint" style="font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5;">يمكنك اختيار أكثر من مسار للمهمة الواحدة، ثم توزّع الاكسبي بينها في الخطوة الأخيرة.</div>
       <div class="field-err" id="track-select-err">اختر فئة المهمة.</div>
     </div>
     <div class="field">
@@ -2032,6 +2067,13 @@
       <div id="plan-split-rows"></div>
       <button type="button" class="btn btn-ghost subtask-add-btn" id="plan-split-equal">توزيع الاكسبي بالتساوي</button>
       <div class="field-err" id="plan-split-err"></div>
+    </div>
+    <div class="field plan-off" id="track-split-field">
+      <label>توزيع الاكسبي على المسارات</label>
+      <div class="plan-split-sum" id="track-split-sum"></div>
+      <div id="track-split-rows"></div>
+      <button type="button" class="btn btn-ghost subtask-add-btn" id="track-split-equal">توزيع الاكسبي بالتساوي</button>
+      <div class="field-err" id="track-split-err"></div>
     </div>
     <div class="field plan-off" id="count-field">
       <label>طريقة العدّ</label>
@@ -2099,8 +2141,7 @@
     <div class="settings-avatar-row">
       <div class="settings-avatar-lg" id="settings-avatar-preview">A</div>
       <div class="settings-avatar-actions">
-        <label class="btn btn-ghost settings-avatar-btn" id="change-avatar-btn" for="avatar-file-input">تغيير الصورة</label>
-        <button class="btn btn-ghost settings-avatar-btn" id="remove-avatar-btn" type="button">إزالة الصورة</button>
+        <button class="btn btn-ghost settings-avatar-btn" id="open-photo-btn" type="button">الصورة</button>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false"
               aria-label="تبديل المظهر بين الداكن والفاتح" title="المظهر: داكن / فاتح">
@@ -2116,29 +2157,20 @@
         <input type="text" id="settings-name-input" maxlength="40" placeholder="اكتب اسمك">
         <button class="btn btn-primary settings-avatar-btn" id="save-settings-name-btn" type="button">حفظ</button>
       </div>
-      <input type="file" id="avatar-file-input" accept="image/*" class="visually-hidden-file">
     </div>
     <div class="settings-saved-tag" id="settings-saved-tag">تم الحفظ.</div>
 
     <div class="settings-divider"></div>
-    <div class="header-note-settings">
-      <label for="note-text">كتابة تحت البروفايل</label>
-      <textarea id="note-text" rows="2" maxlength="200" placeholder="اكتب ما تحب أن يبقى أمامك"></textarea>
-      <label for="note-font">الخط</label>
-      <select id="note-font">
-        <option value="Tajawal">تجوّل</option>
-        <option value="Cairo">القاهرة</option>
-        <option value="Amiri">أميري</option>
-        <option value="Aref Ruqaa">رقعة</option>
-        <option value="Reem Kufi">كوفي</option>
-      </select>
-      <label for="note-size">الحجم: <span id="note-size-val">16</span></label>
-      <div class="note-size-row"><input type="range" id="note-size" min="11" max="32" step="1" value="16"><button type="button" class="btn btn-ghost" id="note-bold" aria-pressed="false">عريض</button></div>
-    </div>
-
-    <div class="settings-divider"></div>
 
     <div class="settings-actions-list">
+      <button class="settings-action-btn" id="open-note-btn" type="button">
+        <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2"/><path d="M12 5v14M9 19h6"/></svg></span>
+        الكتابة تحت البروفايل
+      </button>
+      <button class="settings-action-btn" id="open-extra-tracks-btn" type="button">
+        <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+        مسارات اختيارية
+      </button>
       <div style="display:flex;gap:6px;width:100%">
         <button class="settings-action-btn" id="xfer-open-btn" type="button" style="flex:1;justify-content:center;padding:10px 4px;font-size:12px;text-align:center">تقرير اليوم</button>
         <button class="settings-action-btn" id="xfer-here-btn" type="button" style="flex:1;justify-content:center;padding:10px 4px;font-size:12px;text-align:center">الانتقال إلى هنا</button>
@@ -2159,6 +2191,48 @@
 
     <div class="modal-actions">
       <button class="btn btn-ghost" id="close-settings-btn">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROFILE PHOTO ================= -->
+<div class="modal-overlay" id="photo-overlay">
+  <div class="modal">
+    <h2>الصورة</h2>
+    <p class="sub">صورة ملفك الشخصي.</p>
+    <div class="settings-avatar-lg" id="photo-modal-preview" style="width:96px;height:96px;font-size:36px;margin:6px auto 16px;">A</div>
+    <div style="display:flex;gap:8px;">
+      <label class="btn btn-primary" id="change-avatar-btn" for="avatar-file-input" style="flex:1;">إضافة</label>
+      <button class="btn btn-ghost" id="remove-avatar-btn" type="button" style="flex:1;display:none;">إزالة</button>
+    </div>
+    <input type="file" id="avatar-file-input" accept="image/*" class="visually-hidden-file">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="close-photo-btn" type="button" style="flex:1;">تم</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROFILE NOTE ================= -->
+<div class="modal-overlay" id="note-overlay">
+  <div class="modal">
+    <h2>الكتابة تحت البروفايل</h2>
+    <p class="sub">نص يبقى ظاهرًا تحت شريط البروفايل.</p>
+    <div class="header-note-settings">
+      <label for="note-text">النص</label>
+      <textarea id="note-text" rows="2" maxlength="200" placeholder="اكتب ما تحب أن يبقى أمامك"></textarea>
+      <label for="note-font">الخط</label>
+      <select id="note-font">
+        <option value="Tajawal">تجوّل</option>
+        <option value="Cairo">القاهرة</option>
+        <option value="Amiri">أميري</option>
+        <option value="Aref Ruqaa">رقعة</option>
+        <option value="Reem Kufi">كوفي</option>
+      </select>
+      <label for="note-size">الحجم: <span id="note-size-val">16</span></label>
+      <div class="note-size-row"><input type="range" id="note-size" min="11" max="32" step="1" value="16"><button type="button" class="btn btn-ghost" id="note-bold" aria-pressed="false">عريض</button></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="close-note-btn" type="button" style="flex:1;">تم</button>
     </div>
   </div>
 </div>
@@ -2287,6 +2361,21 @@
   </div>
 </div>
 
+<!-- ================= OPTIONAL TRACKS ================= -->
+<div class="modal-overlay" id="extra-tracks-overlay">
+  <div class="modal">
+    <h2>مسارات اختيارية</h2>
+    <p class="sub">فعّل المسار ليظهر في الشبكة العنكبوتية وقوائم اختيار المسار، وألغِه ليختفي (تبقى بياناته محفوظة).</p>
+    <div class="extra-tracks-settings">
+      <label class="extra-track-row"><input type="checkbox" id="extra-track-money"><span><b>مالي</b><small>كل مهارة أو مشروع نتيجتها كسب أو حفظ المال.</small></span></label>
+      <label class="extra-track-row"><input type="checkbox" id="extra-track-safety"><span><b>أمني</b><small>كل مهارة تتعلم منها التصرف السليم في حالات الطوارئ المادية أو الرقمية.</small></span></label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="close-extra-tracks-btn" type="button" style="flex:1;">تم</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= EDIT / ASK TRACK ================= -->
 <div class="modal-overlay" id="track-edit-overlay">
   <div class="modal">
@@ -2308,6 +2397,20 @@
       <label>الهدف (نقاط المسار)</label>
       <input type="number" id="track-goal-input" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 5">
       <div class="field-err" id="track-goal-err">اكتب رقمًا أكبر من صفر.</div>
+    </div>
+    <div class="field dur-field" id="tgd-dur-field">
+      <label>المدة (اختياري)</label>
+      <div class="dur-seg" id="tgd-dur-seg">
+        <button type="button" class="dur-opt" data-unit="days">أيام</button>
+        <button type="button" class="dur-opt" data-unit="months">أشهر</button>
+      </div>
+      <div class="dur-stepper plan-off" id="tgd-dur-stepper">
+        <button type="button" class="dur-step" data-d="-1" aria-label="إنقاص">−</button>
+        <input type="number" id="tgd-dur-n" min="1" max="30" step="1" inputmode="numeric">
+        <button type="button" class="dur-step" data-d="1" aria-label="زيادة">+</button>
+        <span class="dur-unit-lbl" id="tgd-dur-lbl">يوم</span>
+      </div>
+      <div class="dur-preview plan-off" id="tgd-dur-prev"></div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="cancel-track-goal-btn" type="button">إلغاء</button>
@@ -2344,6 +2447,20 @@
       <input type="number" id="skill-goal-input" min="1" step="1" inputmode="numeric" placeholder="مثال: 1440">
       <div class="field-err" id="skill-goal-err">اكتب عدد دقائق صحيحًا (1 أو أكثر).</div>
     </div>
+    <div class="field dur-field" id="sgd-dur-field">
+      <label>المدة (اختياري)</label>
+      <div class="dur-seg" id="sgd-dur-seg">
+        <button type="button" class="dur-opt" data-unit="days">أيام</button>
+        <button type="button" class="dur-opt" data-unit="months">أشهر</button>
+      </div>
+      <div class="dur-stepper plan-off" id="sgd-dur-stepper">
+        <button type="button" class="dur-step" data-d="-1" aria-label="إنقاص">−</button>
+        <input type="number" id="sgd-dur-n" min="1" max="30" step="1" inputmode="numeric">
+        <button type="button" class="dur-step" data-d="1" aria-label="زيادة">+</button>
+        <span class="dur-unit-lbl" id="sgd-dur-lbl">يوم</span>
+      </div>
+      <div class="dur-preview plan-off" id="sgd-dur-prev"></div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="cancel-skill-goal-btn" type="button">إلغاء</button>
       <button class="btn btn-ghost" id="clear-skill-goal-btn" type="button" style="display:none;">حذف الهدف</button>
@@ -2356,17 +2473,12 @@
 <div class="modal-overlay" id="skill-overlay">
   <div class="modal">
     <h2>إضافة مهارة جديدة</h2>
-    <p class="sub">اختر تصنيف المهارة ومسارها — كل 60 دقيقة تدريب تمنحك XP يتناسب مع مستوى المسار (250 XP في البداية).</p>
+    <p class="sub">اكتب اسم المهارة واختر مسارها — كل 60 دقيقة تدريب تمنحك XP يتناسب مع مستوى المسار (250 XP في البداية).</p>
     <div class="wiz-dots" id="skill-add-wiz-dots"></div>
     <div class="field">
       <label>اسم المهارة</label>
       <input type="text" id="skill-name" placeholder="مثال: البرمجة، اللغة الإنجليزية...">
       <div class="field-err" id="skill-name-err">اكتب اسم المهارة.</div>
-    </div>
-    <div class="field">
-      <label>التصنيف</label>
-      <div class="diff-grid" id="skill-cat-grid"></div>
-      <div class="field-err" id="skill-cat-err">اختر تصنيف المهارة.</div>
     </div>
     <div class="field">
       <label>المسار</label>
@@ -2590,63 +2702,42 @@
 <!-- ================= UPDATE NOTES ================= -->
 <div class="modal-overlay" id="update-overlay">
   <div class="modal">
-    <h2>التحديث 2.6</h2>
+    <h2>التحديث 2.7</h2>
     <p class="sub">الجديد في هذا الإصدار</p>
     <ul class="update-list">
       <li>
         <span class="u-num">1</span>
-        <div>
-          <div class="u-title">خانة «مهام العدّ» الجديدة.</div>
-          <div class="u-desc">عدّاد بملء الشاشة تعدّ فيه بالضغط في أي مكان، تصاعديًا أو تنازليًا.</div>
-        </div>
-      </li>
-      <li>
-        <span class="u-num">2</span>
-        <div>
-          <div class="u-title">نظام جديد للعادات.</div>
-          <div class="u-desc">تتثبّت العادة بعد 21 يوم إنجاز خلال 28 يومًا، وتُحذف إذا انتهت المدة دون ذلك أو انقطعت عنها 14 يومًا. تختار خانة العادة عند إضافتها، ولكل خانة زر يعرض عاداتها فقط، وفي صفحة المهام قسم «كل العادات» يجمعها كلها في مكان واحد.</div>
-        </div>
-      </li>
-      <li>
-        <span class="u-num">3</span>
-        <div>
-          <div class="u-title">نظام مشاريع جديد.</div>
-          <div class="u-desc">يُبنى المشروع من محطات، ولكل محطة خطواتها الخاصة، ولا تُفتح المحطة التالية حتى تُتمّ الحالية.</div>
-        </div>
-      </li>
-      <li>
-        <span class="u-num">4</span>
-        <div>
-          <div class="u-title">نظام متلازمات جديد.</div>
-          <div class="u-desc">جدول أسبوعي تسجّل فيه كل يوم مدى رغبتك وهل تجاوزت المتلازمة أو زللت، مع تقرير شهري مفصّل.</div>
-        </div>
-      </li>
-      <li>
-        <span class="u-num">5</span>
-        <div>
-          <div class="u-title">نظام نقاط المسار الجديد.</div>
-          <div class="u-desc">نقطة واحدة لكل 10000 XP في كل مسار.</div>
-        </div>
-      </li>
-      <li>
-        <span class="u-num">6</span>
         <div>
           <div class="u-title">هدف نقاط المسار.</div>
           <div class="u-desc">اضغط على بطاقة أي مسار لتحديد هدف بالنقاط، مثلًا 5 نقاط، وتابع تقدّمك نحوه بشريط تحت الرقم.</div>
         </div>
       </li>
       <li>
-        <span class="u-num">7</span>
+        <span class="u-num">2</span>
         <div>
           <div class="u-title">هدف المهارة.</div>
           <div class="u-desc">حدّد لكل مهارة هدفًا بالدقائق وتابع تقدّمك نحوه بشريط على بطاقتها. وعند تحقيق أي هدف (مسار أو مهارة) تظهر شاشة احتفالية ثم نافذة لتحديد هدف جديد.</div>
         </div>
       </li>
       <li>
-        <span class="u-num">8</span>
+        <span class="u-num">3</span>
         <div>
           <div class="u-title">العادات في صفحة المتلازمات.</div>
           <div class="u-desc">زر «العادات» في صفحة المتلازمات يفتح عادات المتلازمات، وكل عادة مرتبطة بمتلازمة وتسجّلها بزر «تم اليوم».</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">4</span>
+        <div>
+          <div class="u-title">مسارات اختيارية: مالي وأمني.</div>
+          <div class="u-desc">من الإعدادات ← «مسارات اختيارية» تفعّل أو تلغي مسار «مالي» (كسب المال وحفظه) ومسار «أمني» (التصرف السليم في الطوارئ المادية والرقمية). عند التفعيل يظهر المسار في الشبكة العنكبوتية وقوائم المسارات، وعند الإلغاء يختفي وتبقى بياناته.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">5</span>
+        <div>
+          <div class="u-title">إزالة تصنيف المهارة.</div>
+          <div class="u-desc">صارت المهارة تُضاف باسمها ومسارها فقط، بدون واجهة التصنيف.</div>
         </div>
       </li>
     </ul>
@@ -2726,7 +2817,7 @@
     { key:'min', name:'وزير'   },
   ];
   const LEVELS_PER_TIER = 10;                                  // كل رتبة = 10 مستويات
-  const GOV_LEVELS = 30;                                       // أقصى عدد خطوط لحاكم = 30 (صفّين × 15)، كل مستوى = خط
+  const GOV_LEVELS = 30;                                       // أقصى عدد خطوط لحاكم = 30 (صفّين × 15)، كل ترقية في عداد حاكم = خط
   const MAX_TIER_LEVEL = RANK_TIERS.length * LEVELS_PER_TIER;  // = 100 (نهاية "وزير")، وبعدها "حاكم" بلا سقف
 
   // عتبات XP التراكمية — تُبنى تدريجيًا وتُمدَّد تلقائيًا كل ما احتجنا مستوى أعلى.
@@ -2753,7 +2844,7 @@
       const idx = Math.min(RANK_TIERS.length-1, Math.floor((level-1)/LEVELS_PER_TIER));
       return { name:RANK_TIERS[idx].name, stars:idx+1, legendary:false, tierIndex:idx };
     }
-    // حاكم: كل مستوى = خط، وأقصاها 30 (15 + 15). بعد المستوى 130 تبقى الخطوط 30.
+    // حاكم: الخطوط تُحسب في getLevelData حسب نقطة حاكم (خط لكل ترقية)، وأقصاها 30 (15 + 15).
     const govLevel = level - MAX_TIER_LEVEL;
     const lines = Math.min(GOV_LEVELS, govLevel);
     return { name:'حاكم', stars:0, lines, govLevel, governor:true, tierIndex:RANK_TIERS.length };
@@ -2765,6 +2856,8 @@
     const floorXp = level === 1 ? 0 : LEVEL_THRESHOLDS[level-1];
     const nextXp = LEVEL_THRESHOLDS[level];
     const rank = rankForLevel(level);
+    // حاكم: خط واحد لكل ترقية في عداد حاكم (النقطة)، وليس خطًا لكل مستوى — يبدأ بخط ويزيد خطًا عند كل ترقية (حتى 30)
+    if(rank.governor){ const gg = govGroupFromXp(xp); rank.govGroup = gg.grp; rank.lines = Math.min(GOV_LEVELS, gg.grp); }
     const into = xp - floorXp;
     const span = nextXp - floorXp;
     const pct = Math.max(0, Math.min(100, Math.round((into/span)*100)));
@@ -2799,13 +2892,14 @@
     for(let k=1; k<=g; k++) span += govDiff(k);
     return Math.round(span * GOV_XP_SCALE);
   }
+  // رتب حاكم تسير بنفس متتالية مجند ← وزير: كل رتبة = 10 مستويات (LEVELS_PER_TIER) بنفس عتبات المستويات، وكل رتبة تزيد خطًا واحدًا
   function govGroupFromXp(xp){
-    ensureLevelThresholds(MAX_TIER_LEVEL);
-    const base = LEVEL_THRESHOLDS[MAX_TIER_LEVEL];        // XP بداية حاكم (المستوى 101)
-    let g = 1, lo = base;
-    while(xp >= lo + govSpan(g)){ lo += govSpan(g); g++; }
-    const span = govSpan(g);
-    return { grp:g, minXp:lo, maxXp:lo+span, frac: Math.max(0, Math.min(1, (xp-lo)/span)) };
+    const lvl = levelFromXp(xp);
+    const grp = Math.max(1, Math.floor((lvl - MAX_TIER_LEVEL - 1) / LEVELS_PER_TIER) + 1);
+    const startLevel = MAX_TIER_LEVEL + (grp - 1) * LEVELS_PER_TIER + 1, endLevel = startLevel + LEVELS_PER_TIER - 1;
+    ensureLevelThresholds(endLevel);
+    const lo = LEVEL_THRESHOLDS[startLevel - 1], hi = LEVEL_THRESHOLDS[endLevel];
+    return { grp, minXp:lo, maxXp:hi, frac: Math.max(0, Math.min(1, (xp - lo) / (hi - lo))) };
   }
   const DIFFS = [
     { key:'lvl1', name:'المستوى الأول',   xp:100  },
@@ -2844,9 +2938,27 @@
   const PIVOT_WEIGHT = 50;          // مِحوَر تغيُّر ≈ ضعف أقصى مهمة (5،5)
   const TASK_UNIT_DIV = 66;
   const TASK_UNIT_MIN = 18;
+  // إعادة توزيع قائمة {xp} بالتناسب على مجموع جديد (والباقي لآخر عنصر)
+  function scaleSplit(arr, total){
+    if(!arr.length) return [];
+    const sum = arr.reduce((a,r) => a + (Number(r.xp)||0), 0);
+    const out = arr.map(r => sum > 0 ? Math.floor((Number(r.xp)||0) * total / sum) : Math.floor(total / arr.length));
+    out[out.length-1] += total - out.reduce((a,b) => a + b, 0);
+    return arr.map((r,i) => ({...r, xp:out[i]}));
+  }
+  function taskSplitParts(task){
+    const sp = Array.isArray(task.trackSplit) ? task.trackSplit.filter(x => x && x.trackKey && Number(x.xp) > 0) : [];
+    const total = Number(task.xp) || 0;
+    if(sp.length < 2 || total <= 0) return null;
+    return sp.reduce((a,x) => a + Number(x.xp), 0) === total ? sp : scaleSplit(sp, total);
+  }
+  function trackLabel(t){
+    if(Array.isArray(t.trackSplit) && t.trackSplit.length > 1) return t.trackSplit.map(x => (trackNameOf(x.trackKey) || x.trackName) + ' ' + formatXp(x.xp)).join(' + ');
+    return t.trackName || '';
+  }
   // نقاط التطوّر المعتمدة: متوسط نقاط المسارات المعنية (أو كل المسارات إن لم يُحدَّد مسار)
   function devXpForTracks(trackKeys){
-    const keys = (trackKeys && trackKeys.length) ? trackKeys : TRACKS.map(t => t.key);
+    const keys = (trackKeys && trackKeys.length) ? trackKeys : activeTracks().map(t => t.key);
     return keys.reduce((a,k) => a + getTrackXP(k), 0) / keys.length;
   }
   function taskUnit(trackKeys){
@@ -2883,7 +2995,8 @@
   let state = null; // {name, code, xp, tasks:[], pending:[]}
   let selectedDiff = null;
   let selectedTrack = null;
-  let selectedTracks = [];      // الخطة المتكاملة: فئات متعددة
+  let selectedTracks = [];      // مسارات متعددة للمهمة الواحدة
+  let trackSplitData = [], trackSplitTotal = 0; // توزيع اكسبي المهمة على مساراتها
   let planSplitData = [], planSplitTotal = 0; // توزيع الاكسبي والفئات على المهام الفرعية
   const expandedProjectSteps = new Set();
   let selectedPenalty = null;
@@ -2919,7 +3032,17 @@
       icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M8 3.5 12 6l4-2.5"/><path d="M7 11.5h4v4H7z"/><path d="M14 11.5h3M14 14.5h3"/></svg>' },
     { key:'social', name:'اجتماعي', sub:'العلاقات والتواصل',
       icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><path d="M2.5 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15.7 13.6c2.6.3 4.8 2.3 4.8 5.1"/></svg>' },
+    { key:'money', name:'مالي', sub:'كسب المال وحفظه', optional:true,
+      desc:'كل مهارة أو مشروع نتيجتها كسب أو حفظ المال.',
+      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.3 14.6c0 1 1.2 1.8 2.7 1.8s2.7-.7 2.7-1.7c0-2.5-5.4-1.2-5.4-3.7 0-1 1.2-1.7 2.7-1.7s2.7.7 2.7 1.5"/></svg>' },
+    { key:'safety', name:'أمني', sub:'التصرف السليم في الطوارئ', optional:true,
+      desc:'كل مهارة تتعلم منها التصرف السليم في حالات الطوارئ المادية أو الرقمية.',
+      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.3 2.3 4.2-4.4"/></svg>' },
   ];
+  // المسارات الاختيارية لا تظهر إلا إذا فعّلها المستخدم من الإعدادات (state.extraTracks)
+  function activeTracks(){
+    return TRACKS.filter(t => !t.optional || !!(typeof state !== 'undefined' && state && state.extraTracks && state.extraTracks[t.key]));
+  }
 
   const SKILL_CATS = [
     { key:'digital', name:'رقمي',
@@ -3069,7 +3192,7 @@
 
   function skillCatName(key){
     const c = SKILL_CATS.find(c => c.key === key);
-    return c ? c.name : key;
+    return c ? c.name : (key || '');
   }
 
   function starsSvg(count, filledColor){
@@ -3660,22 +3783,16 @@
 
   const trackSelectGrid = document.getElementById('track-select-grid');
   function buildTrackSelectGrid(){
-    trackSelectGrid.innerHTML = TRACKS.map(t => `
+    trackSelectGrid.innerHTML = activeTracks().map(t => `
       <div class="diff-opt" data-key="${t.key}">
         <div class="name">${t.name}</div>
       </div>`).join('');
     trackSelectGrid.querySelectorAll('.diff-opt').forEach(el => {
       el.addEventListener('click', () => {
-        if(isPlanModal()){
-          const k = el.dataset.key, i = selectedTracks.indexOf(k);
-          if(i >= 0) selectedTracks.splice(i,1); else selectedTracks.push(k);
-          el.classList.toggle('selected', i < 0);
-          selectedTrack = selectedTracks[0] || null;
-        } else {
-          trackSelectGrid.querySelectorAll('.diff-opt').forEach(o => o.classList.remove('selected'));
-          el.classList.add('selected');
-          selectedTrack = el.dataset.key; selectedTracks = [selectedTrack];
-        }
+        const k = el.dataset.key, i = selectedTracks.indexOf(k);
+        if(i >= 0) selectedTracks.splice(i,1); else selectedTracks.push(k);
+        el.classList.toggle('selected', i < 0);
+        selectedTrack = selectedTracks[0] || null;
         document.getElementById('track-select-err').style.display='none';
         updateDiffPreview();
       });
@@ -3689,7 +3806,6 @@
     document.getElementById('plan-time-field').classList.toggle('plan-off',!on);
     document.getElementById('subtask-more').innerHTML='';
     document.getElementById('subtasks-count-label').style.display = on ? 'none' : '';
-    document.getElementById('track-multi-hint').style.display = on ? '' : 'none';
     ['plan-from','plan-to'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('plan-time-err').style.display='none';
     document.getElementById('subtask-hint').textContent = on ? 'أضف ما تشاء من المهام الفرعية (بلا حد). لا تكتمل المهمة إلا بعد إكمالها كلها.' : PLAN_HINT_DEFAULT;
@@ -3797,7 +3913,7 @@
     setPlanUI(false);
     setCountUI(false);
     habitBox=null;
-    selectedDiff=null; selectedImp=null; selectedDif=null; selectedTrack=null; selectedTracks=[]; planSplitData=[]; planSplitTotal=0; selectedMainSlot=null;
+    selectedDiff=null; selectedImp=null; selectedDif=null; selectedTrack=null; selectedTracks=[]; planSplitData=[]; planSplitTotal=0; trackSplitData=[]; trackSplitTotal=0; selectedMainSlot=null;
     syncDiffGridUI();
     trackSelectGrid.querySelectorAll('.diff-opt').forEach(o=>o.classList.remove('selected'));
     const diffField=diffGrid.closest('.field');
@@ -3815,11 +3931,14 @@
     if((task.subtasks||[]).length>1){document.getElementById('subtask-extra-fields').style.display='block';}
     if((task.subtasks||[]).length>2){document.getElementById('subtask-3').style.display='block';document.getElementById('add-subtask-btn').style.display='none';}
     if((task.subtasks||[]).length>0){document.getElementById('subtasks-field-wrap').classList.add('open');}
-    selectedDiff=task.diffKey||null; selectedTrack=task.trackKey||null; selectedTracks=selectedTrack?[selectedTrack]:[];
+    selectedDiff=task.diffKey||null;
+    selectedTracks=((Array.isArray(task.trackSplit)&&task.trackSplit.length>1) ? task.trackSplit.map(x=>x.trackKey) : (task.trackKeys&&task.trackKeys.length ? task.trackKeys : [task.trackKey])).filter(Boolean);
+    selectedTrack=selectedTracks[0]||null;
+    if(Array.isArray(task.trackSplit)&&task.trackSplit.length>1){ trackSplitData=task.trackSplit.map(x=>({trackKey:x.trackKey,xp:x.xp})); trackSplitTotal=Number(task.xp)||0; }
     { const c=parseCritKey(selectedDiff); const lg=/^lvl([1-5])$/.exec(selectedDiff||'');
       if(c){ selectedImp=c.imp; selectedDif=c.dif; }
       else if(lg){ selectedImp=selectedDif=Number(lg[1]); setSelectedDiffFromCrit(); } }
-    if(selectedTrack) trackSelectGrid.querySelector(`[data-key="${selectedTrack}"]`)?.classList.add('selected');
+    selectedTracks.forEach(k=>trackSelectGrid.querySelector(`[data-key="${k}"]`)?.classList.add('selected'));
     syncDiffGridUI();
     document.querySelector('#modal-overlay h2').textContent = mode==='habit' ? 'إضافة عادة جديدة' : (mode==='editHabit' ? 'تعديل العادة' : (mode==='editTask' ? 'تعديل المهمة' : 'إدراج مهمة جديدة'));
     document.getElementById('confirm-task-btn').textContent = mode==='habit' || mode==='editHabit' ? 'حفظ العادة' : (mode==='editTask' ? 'حفظ التعديل' : 'إضافة إلى القائمة');
@@ -4007,20 +4126,82 @@
     const eq=autoSplit(planSplitData.length,planSplitTotal);
     planSplitData.forEach((r,i)=>r.xp=eq[i]); renderPlanSplit();
   });
+
+  // ---------- توزيع اكسبي المهمة الواحدة على عدّة مسارات ----------
+  function useTrackSplit(){
+    if(taskModalMode==='mainTemplate' || taskModalMode==='editMainTask') return false;
+    if(selectedTracks.length<2) return false;
+    if(isPlanModal() && planSubtaskTexts().length) return false;   // الخطة ذات المهام الفرعية توزّع على فرعياتها
+    return true;
+  }
+  function syncSplitFields(){
+    const subOn = isPlanModal() && planSubtaskTexts().length>0 && !isCountModal();
+    document.getElementById('plan-split-field').classList.toggle('plan-off', !subOn);
+    document.getElementById('track-split-field').classList.toggle('plan-off', !useTrackSplit());
+  }
+  function trackSplitSum(){ return trackSplitData.reduce((a,r)=>a+(Number(r.xp)||0),0); }
+  function updateTrackSplitSum(){
+    const rem=trackSplitTotal-trackSplitSum();
+    document.getElementById('track-split-sum').innerHTML=`إجمالي XP المهمة: <b>${formatXp(trackSplitTotal)}</b> · الموزّع: <b>${formatXp(trackSplitSum())}</b> · المتبقي: <b class="${rem===0?'':'bad'}">${formatXp(rem)}</b>`;
+    document.querySelectorAll('#track-split-rows [data-tspct]').forEach(el=>{
+      const r=trackSplitData[Number(el.dataset.tspct)];
+      el.textContent = trackSplitTotal>0 ? Math.round((Number(r.xp)||0)/trackSplitTotal*100)+'%' : '0%';
+    });
+  }
+  function renderTrackSplit(){
+    document.getElementById('track-split-rows').innerHTML=trackSplitData.map((r,i)=>`
+      <div class="plan-split-row" data-i="${i}">
+        <div class="plan-split-name">${escapeHtml(trackNameOf(r.trackKey))}</div>
+        <label class="plan-split-xp"><span>الاكسبي</span><input type="number" min="0" step="1" inputmode="numeric" dir="ltr" value="${r.xp}" data-tsxp="${i}"><span>XP</span><span class="ts-pct" data-tspct="${i}"></span></label>
+      </div>`).join('');
+    document.getElementById('track-split-err').style.display='none';
+    updateTrackSplitSum();
+  }
+  function buildTrackSplit(){
+    const keys=selectedTracks.slice(), total=planTotalXp();
+    const sameKeys = trackSplitData.length===keys.length && keys.every(k=>trackSplitData.some(r=>r.trackKey===k));
+    if(sameKeys){
+      const ordered=keys.map(k=>trackSplitData.find(r=>r.trackKey===k));
+      trackSplitData = trackSplitSum()===total ? ordered : scaleSplit(ordered,total);
+    } else {
+      trackSplitData = scaleSplit(keys.map(k=>({trackKey:k,xp:1})), total);
+    }
+    trackSplitTotal=total;
+    renderTrackSplit();
+  }
+  function trackSplitError(){
+    if(trackSplitData.some(r=>!(Number(r.xp)>0))) return 'لكل مسار يجب أن يكون الاكسبي أكبر من صفر (أو ألغِ المسار من الخطوة الثانية).';
+    const rem=trackSplitTotal-trackSplitSum();
+    if(rem!==0) return `مجموع اكسبي المسارات يجب أن يساوي ${formatXp(trackSplitTotal)} (${rem>0?'المتبقي':'الزائد'}: ${formatXp(Math.abs(rem))}).`;
+    return '';
+  }
+  document.getElementById('track-split-rows').addEventListener('input',e=>{
+    const inp=e.target.closest('[data-tsxp]'); if(!inp) return;
+    const i=Number(inp.dataset.tsxp);
+    trackSplitData[i].xp=Math.max(0,Math.round(Number(inp.value)||0));
+    if(trackSplitData.length===2){   // مساران: الثاني يأخذ المتبقي تلقائيًا
+      const j=1-i; trackSplitData[j].xp=Math.max(0,trackSplitTotal-trackSplitData[i].xp);
+      const other=document.querySelector(`#track-split-rows [data-tsxp="${j}"]`); if(other) other.value=trackSplitData[j].xp;
+    }
+    document.getElementById('track-split-err').style.display='none';
+    updateTrackSplitSum();
+  });
+  document.getElementById('track-split-equal').addEventListener('click',()=>{
+    trackSplitData=scaleSplit(trackSplitData.map(r=>({...r,xp:1})),trackSplitTotal); renderTrackSplit();
+  });
   const taskWizard=createWizard({
     overlay:'modal-overlay', dots:'task-wiz-dots', next:'task-next-btn', confirm:'confirm-task-btn', cancel:'cancel-modal-btn',
     hideExtraOnFirst:()=>isPlanModal(),
-    labels:()=>['اسم المهمة','الفئة','المستوى',isCountModal()?'العدد':'التوزيع'],
-    subs:()=>['اكتب اسم المهمة'+(isCountModal()?'.':'، ويمكنك إضافة مهام فرعية.'),'اختر فئة المهمة.','اختر أهمية المهمة وصعوبتها لتحديد الخبرة (XP) التي ستحصل عليها عند إنجازها.',isCountModal()?'اختر طريقة العدّ وحدّد العدد.':'وزّع اكسبي المهمة على مهامها الفرعية، وحدّد الفئة التي تخدمها كل مهمة.'],
-    steps:()=>[[document.getElementById('task-name').closest('.field'),document.getElementById('plan-time-field'),document.getElementById('subtasks-field-wrap')],[trackSelectGrid.closest('.field')],[diffGrid.closest('.field')],[document.getElementById('plan-split-field'),document.getElementById('count-field')]],
-    total:()=>(taskModalMode==='mainTemplate'||taskModalMode==='editMainTask')?1:((isCountModal() || (isPlanModal() && planSubtaskTexts().length))?4:3),
-    onShow:n=>{ if(n===4 && isPlanModal()) buildPlanSplit(); },
+    labels:()=>['اسم المهمة','المسار','المستوى',isCountModal()?(useTrackSplit()?'العدد والتوزيع':'العدد'):'التوزيع'],
+    subs:()=>['اكتب اسم المهمة'+(isCountModal()?'.':'، ويمكنك إضافة مهام فرعية.'),'اختر مسارًا واحدًا أو أكثر للمهمة.','اختر أهمية المهمة وصعوبتها لتحديد الخبرة (XP) التي ستحصل عليها عند إنجازها.',isCountModal()?(useTrackSplit()?'اختر طريقة العدّ وحدّد العدد، ثم وزّع الاكسبي على المسارات.':'اختر طريقة العدّ وحدّد العدد.'):(useTrackSplit()?'وزّع اكسبي المهمة على المسارات التي اخترتها.':'وزّع اكسبي المهمة على مهامها الفرعية، وحدّد الفئة التي تخدمها كل مهمة.')],
+    steps:()=>[[document.getElementById('task-name').closest('.field'),document.getElementById('plan-time-field'),document.getElementById('subtasks-field-wrap')],[trackSelectGrid.closest('.field')],[diffGrid.closest('.field')],[document.getElementById('plan-split-field'),document.getElementById('track-split-field'),document.getElementById('count-field')]],
+    total:()=>(taskModalMode==='mainTemplate'||taskModalMode==='editMainTask')?1:((isCountModal() || useTrackSplit() || (isPlanModal() && planSubtaskTexts().length))?4:3),
+    onShow:n=>{ syncSplitFields(); if(n===4 && useTrackSplit()) buildTrackSplit(); else if(n===4 && isPlanModal()) buildPlanSplit(); },
     check:st=>{
       if(st===1 && !document.getElementById('task-name').value.trim()){document.getElementById('task-name-err').style.display='block';return false;}
       if(st===1 && isPlanModal()){ const m=planTimeError(); showPlanErr(m); if(m) return false; }
-      if(st===2 && !selectedTrack){const e=document.getElementById('track-select-err'); e.textContent='اختر فئة المهمة.'; e.style.display='block';return false;}
-      if(st===2 && isPlanModal() && selectedTracks.length>1 && !planSubtaskTexts().length){const e=document.getElementById('track-select-err'); e.textContent='لاختيار أكثر من فئة أضف مهامًا فرعية أولًا (ارجع للخطوة الأولى) لتوزّعها على الفئات.'; e.style.display='block';return false;}
-      if(st===3 && (isPlanModal() || isCountModal()) && !selectedDiff){document.getElementById('diff-err').style.display='block';return false;}
+      if(st===2 && !selectedTrack){const e=document.getElementById('track-select-err'); e.textContent='اختر مسار المهمة.'; e.style.display='block';return false;}
+      if(st===3 && (isPlanModal() || isCountModal() || useTrackSplit()) && !selectedDiff){document.getElementById('diff-err').style.display='block';return false;}
       return true;
     },
     close:closeModal
@@ -4070,6 +4251,16 @@
     const diffObj=resolveDiff(selectedDiff, critTracks());
     let trackObj=TRACKS.find(t=>t.key===selectedTrack);
     const planOn=isPlanModal();
+    // أكثر من مسار للمهمة الواحدة: توزيع الاكسبي عليها
+    let trackSplit=null;
+    if(useTrackSplit()){
+      trackSplitTotal=diffObj.xp;
+      const m=trackSplitError();
+      if(m){ const e=document.getElementById('track-split-err'); e.textContent=m; e.style.display='block'; return; }
+      trackSplit=trackSplitData.map(r=>({trackKey:r.trackKey, trackName:trackNameOf(r.trackKey), xp:Number(r.xp)}));
+      trackObj={key:trackSplit[0].trackKey, name:trackSplit.map(x=>x.trackName).join(' + ')};
+    }
+    const splitExtra = trackSplit ? {trackSplit, trackKeys:trackSplit.map(x=>x.trackKey)} : {trackSplit:null};
     if(planOn){ const m=planTimeError(); showPlanErr(m); if(m) return; }
     let planTrackKeys=null;
     if(planOn && subtasks.length){
@@ -4088,29 +4279,30 @@
     }
     if(taskModalMode==='count'){
       const now=Date.now();
-      state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'count',countMode,target,count:0,name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks});
+      state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'count',countMode,target,count:0,name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks,...splitExtra});
     } else if(taskModalMode==='plan'){
       cleanupCompletedPending();
       const now=Date.now();
-      state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'plan',planDay:mainDayKey(),planFrom,planTo,name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,trackKeys:planTrackKeys||[trackObj.key],createdTs:now,startedTs:now,subtasks});
+      state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'plan',planDay:mainDayKey(),planFrom,planTo,name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,trackKeys:planTrackKeys||[trackObj.key],createdTs:now,startedTs:now,subtasks,...splitExtra});
     } else if(taskModalMode==='daily'){
       if((state.pending||[]).length>=dailyTaskMax()) return;
       const now=Date.now();
-      state.pending.push({id:'t'+now+'_'+(taskCounter++),name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks});
+      state.pending.push({id:'t'+now+'_'+(taskCounter++),name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks,...splitExtra});
     } else if(taskModalMode==='exec'){
       cleanupCompletedPending();
       if(state.pending.filter(t=>t.box==='exec'&&!t.done).length>=EXEC_MAX){ closeModal(); render(); return; }
       const now=Date.now();
-      state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'exec',name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks});
+      state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'exec',name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks,...splitExtra});
     } else if(taskModalMode==='project'){
       const found=findProjectStep(projectDraft);
       if(!found){ closeModal(); return; }
       const now=Date.now();
-      state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'project',linkProjectId:found.p.id,linkStepId:found.step.id,linkProjectName:found.p.name,linkStepName:found.step.text,name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks});
+      state.pending.push({id:'t'+now+'_'+(taskCounter++),box:'project',linkProjectId:found.p.id,linkStepId:found.step.id,linkProjectName:found.p.name,linkStepName:found.step.text,name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,createdTs:now,startedTs:now,subtasks,...splitExtra});
     } else if(isHabitModal()){
       ensureHabits();
       const data={box:habitBox||'exec',name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,subtasks};
       if(planOn) Object.assign(data,{planFrom,planTo,trackKeys:planTrackKeys||[trackObj.key]});
+      Object.assign(data,splitExtra);
       if(countOn) Object.assign(data,{countMode,target});
       if(taskModalMode==='habit'){
         if(data.box==='project'){
@@ -4121,11 +4313,11 @@
         state.habits.push({id:'h'+Date.now()+'_'+(taskCounter++),...data,createdTs:Date.now()});
       } else {
         const h=state.habits.find(x=>x.id===editingHabitId);
-        if(h) Object.assign(h,data);
+        if(h){ Object.assign(h,data); if(!trackSplit && !planOn) delete h.trackKeys; }
       }
     } else if(taskModalMode==='editTask'){
       const t=state.pending.find(x=>x.id===editingTaskId);
-      if(t){Object.assign(t,{name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,subtasks}); if(planOn){ t.planFrom=planFrom; t.planTo=planTo; t.trackKeys=planTrackKeys||[trackObj.key]; } if(countOn){ t.countMode=countMode; t.target=target; t.count=Math.min(t.count||0,target-1); }}
+      if(t){Object.assign(t,{name,desc,xp:diffObj.xp,diffKey:diffObj.key,diffName:diffObj.name,trackKey:trackObj.key,trackName:trackObj.name,subtasks,...splitExtra}); if(!trackSplit && !planOn) delete t.trackKeys; if(planOn){ t.planFrom=planFrom; t.planTo=planTo; t.trackKeys=trackSplit ? trackSplit.map(x=>x.trackKey) : (planTrackKeys||[trackObj.key]); } if(countOn){ t.countMode=countMode; t.target=target; t.count=Math.min(t.count||0,target-1); }}
     }
     await saveState(); render(); closeModal();
   });
@@ -4239,7 +4431,7 @@
   let selectedPenaltyTrack = null;
 
   function buildPenaltyTrackGrid(){
-    penaltyTrackGrid.innerHTML = TRACKS.map(t => `
+    penaltyTrackGrid.innerHTML = activeTracks().map(t => `
       <div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
     penaltyTrackGrid.querySelectorAll('.diff-opt').forEach(el => {
       el.addEventListener('click', () => {
@@ -4408,7 +4600,7 @@
         { l:'المشاريع التي أنجزت', all:J(s.achievements.filter(a=>a.type==='project').map(a=>a.projectName)), today:J(s.achievements.filter(a=>a.type==='project' && isT(a.ts)).map(a=>a.projectName)) },
         { l:'الخطوات المضافة', all:J(allSteps.map(x=>`${x.p.name}: ${x.st.text}`)), today:J(allSteps.filter(x=>isT(x.st.createdTs)).map(x=>`${x.p.name}: ${x.st.text}`)) },
         { l:'الخطوات التي أُنجزت', all:J(stepsDone.map(stepName)), today:J(stepsDone.filter(t=>isT(t.ts)).map(stepName)) },
-        { l:'المهارات المضافة', all:J(s.skills.map(k=>`${skillCatName(k.category)}: ${k.name}`)), today:J(s.skills.filter(k=>isT(k.createdTs)).map(k=>`${skillCatName(k.category)}: ${k.name}`)) },
+        { l:'المهارات المضافة', all:J(s.skills.map(k=>`${trackNameOf(k.track)}: ${k.name}`)), today:J(s.skills.filter(k=>isT(k.createdTs)).map(k=>`${trackNameOf(k.track)}: ${k.name}`)) },
         { l:'الدقائق التي أنجزت', all:J(s.skills.map(k=>`${k.name}: ${k.minutes||0}`)), today:J(Object.keys(minToday).map(k=>`${k}: ${minToday[k]}`)) }
       ];
     }
@@ -4447,7 +4639,7 @@
         listF('xi-projdone','المشاريع التي أنجزت','text') +
         listF('xi-steps','الخطوات المضافة (اختر المشروع)','step') +
         listF('xi-stepsdone','الخطوات التي أُنجزت (اختر المشروع)','step') +
-        listF('xi-skills','المهارات المضافة (اختر الصنف واكتب الاسم)','skill') +
+        listF('xi-skills','المهارات المضافة (اختر المسار واكتب الاسم)','skill') +
         listF('xi-min','الدقائق التي أنجزت (اختر المهارة)','min') + `</div>`;
       $('xi-manual-toggle').addEventListener('click', () => { const b = $('xi-manual'); b.style.display = b.style.display === 'none' ? '' : 'none'; $('xf-apply').style.display = b.style.display; });
     }
@@ -4457,7 +4649,7 @@
       const opt = a => a.map(o => `<option value="${escapeHtml(o[0])}">${escapeHtml(o[1])}</option>`).join('');
       let h = '';
       if(kind === 'step') h = `<select>${opt(state.projects.map(p=>[p.id,p.name]))}</select><input type="text" placeholder="نص الخطوة">`;
-      else if(kind === 'skill') h = `<select>${opt(SKILL_CATS.map(c=>[c.key,c.name]))}</select><input type="text" placeholder="اسم المهارة">`;
+      else if(kind === 'skill') h = `<select>${opt(activeTracks().map(c=>[c.key,c.name]))}</select><input type="text" placeholder="اسم المهارة">`;
       else if(kind === 'min') h = `<select>${opt(state.skills.map(k=>[k.id,k.name]))}</select><input type="number" inputmode="numeric" placeholder="دقائق">`;
       else h = `<input type="text" placeholder="الاسم">`;
       const d = document.createElement('div'); d.className = 'xf-line'; d.innerHTML = h; box.appendChild(d);
@@ -4488,7 +4680,7 @@
       rowsOf('xi-projdone', items(L['المشاريع التي أنجزت']).map(v => [null, v]));
       rowsOf('xi-steps', items(L['الخطوات المضافة']).map(pair));
       rowsOf('xi-stepsdone', items(L['الخطوات التي أُنجزت']).map(pair));
-      rowsOf('xi-skills', items(L['المهارات المضافة']).map(x => { const [c, n] = pair(x); const cat = SKILL_CATS.find(k => k.name === c); return [cat ? cat.key : SKILL_CATS[0].key, n]; }));
+      rowsOf('xi-skills', items(L['المهارات المضافة']).map(x => { const [c, n] = pair(x); const cat = TRACKS.find(k => k.name === c); return [cat ? cat.key : activeTracks()[0].key, n]; }));
       rowsOf('xi-min', items(L['الدقائق التي أنجزت']).map(pair).filter(a => parseInt(a[1]) > 0));
       $('xf-msg').textContent = '';
     }
@@ -4517,7 +4709,7 @@
       vals('xi-projdone').forEach(x => { state.achievements.push({ id:'ach'+uid(), type:'project', projectName:x.v, ts:now }); n++; });
       vals('xi-steps').forEach(x => { const p = state.projects.find(p => p.id === x.sel || p.name === x.sel); if(p){ p.steps.push({ id:'prs'+uid(), text:x.v, done:false, tasks:[], createdTs:now }); n++; } });
       vals('xi-stepsdone').forEach(x => { const p = state.projects.find(p => p.id === x.sel || p.name === x.sel); if(p){ const logId = 'pst'+uid(); p.steps.push({ id:'prs'+uid(), text:x.v, done:true, tasks:[], createdTs:now, logId }); state.tasks.push({ id:logId, name:x.v, desc:`خطوة مشروع: ${p.name}`, xp:0, diffKey:'project-step', diffName:'خطوة مشروع', createdTs:now, ts:now }); n++; } });
-      vals('xi-skills').forEach(x => { state.skills.push({ id:'sk'+uid(), name:x.v, category:x.sel, minutes:0, createdTs:now }); n++; });
+      vals('xi-skills').forEach(x => { state.skills.push({ id:'sk'+uid(), name:x.v, track:x.sel, minutes:0, createdTs:now }); n++; });
       vals('xi-min').forEach(x => { const k = state.skills.find(k => k.id === x.sel || k.name === x.sel), m = Math.floor(Number(x.v)); if(k && m > 0){ addSkillMinutes(k, m); n++; } });
       render(); await saveState();
       $('xf-msg').textContent = n ? `تم تطبيق ${n} تغيير.` : 'ما فيه شي جديد للتطبيق.';
@@ -4681,7 +4873,7 @@
               </label>
               <div class="info">
                 <div class="t" style="${isDone ? 'text-decoration:line-through; opacity:.6;' : ''}">${escapeHtml(t.name)}${t.penaltyTask ? ' <span style="color:var(--accent-2-ink);font-size:10px;font-family:Tajawal;">· مهمة عقاب</span>' : ''}</div>
-                <div class="d">${t.box === 'skill' ? escapeHtml(skillTaskMeta(t)) : t.penaltyTask ? 'إتمامها يسترجع خصم العقوبة' : (t.trackName ? escapeHtml(t.trackName) + ' · ' : '') + escapeHtml(t.desc || t.diffName) + (t.box ? ' · +' + t.xp + ' XP' : '')}</div>
+                <div class="d">${t.box === 'skill' ? escapeHtml(skillTaskMeta(t)) : t.penaltyTask ? 'إتمامها يسترجع خصم العقوبة' : (trackLabel(t) ? escapeHtml(trackLabel(t)) + ' · ' : '') + escapeHtml(t.desc || t.diffName) + (t.box ? ' · +' + t.xp + ' XP' : '')}</div>
                 ${hasSubtasks ? `<div class="queue-progress">${doneCount}/${sts.length} مهام فرعية</div><div class="queue-subtasks">${sts.map((st,i) => `<label class="queue-subtask ${st.done ? 'done' : ''}"><input type="checkbox" data-subtask="${t.id}" data-subindex="${i}" ${st.done ? 'checked' : ''} ${isDone ? 'disabled' : ''}><span>${escapeHtml(st.text)}${(Number.isFinite(st.xp) && st.trackName) ? ` <em class="queue-subtask-meta">· ${escapeHtml(st.trackName)} · ${st.xp} XP</em>` : ''}</span></label>`).join('')}</div>` : ''}
                 ${boxExtraHtml(t)}
               </div>
@@ -4828,7 +5020,7 @@
     if(box==='syndrome') parts.push(h.synName);
     else if(box==='skill') parts.push(h.skillName, h.timeMode==='open' ? 'وقت مفتوح' : h.minutes+' دقيقة');
     else {
-      parts.push(h.trackName, h.diffName, '+'+h.xp+' XP');
+      parts.push(trackLabel(h), h.diffName, '+'+h.xp+' XP');
       if(box==='project') parts.push(h.linkProjectName+' ← '+h.linkStepName);
       if(box==='plan') parts.push(h.planFrom+' – '+h.planTo);
       if(box==='count') parts.push((h.countMode==='down'?'تنازلي ':'تصاعدي ')+h.target);
@@ -4938,7 +5130,7 @@
     const task={...JSON.parse(JSON.stringify(base)), habitId:h.id, box, id:'t'+now+'_'+(taskCounter++), createdTs:now, startedTs:now,
       subtasks:(h.subtasks||[]).map(st=>({...st,id:'st'+now+'_'+(taskCounter++),done:false}))};
     // اكسبي العادة يتبع تطوّرك الحالي في مسارها (للمعيارين الجديدين فقط)
-    if(parseCritKey(h.diffKey) || h.diffKey===SPECIAL.key){ const d=resolveDiff(h.diffKey, h.trackKey?[h.trackKey]:[]); if(d && !(h.subtasks||[]).length){ task.xp=d.xp; h.xp=d.xp; } }
+    if(parseCritKey(h.diffKey) || h.diffKey===SPECIAL.key){ const d=resolveDiff(h.diffKey, (h.trackKeys&&h.trackKeys.length)?h.trackKeys:(h.trackKey?[h.trackKey]:[])); if(d && !(h.subtasks||[]).length){ task.xp=d.xp; h.xp=d.xp; if(Array.isArray(h.trackSplit)&&h.trackSplit.length>1){ h.trackSplit=scaleSplit(h.trackSplit,d.xp); task.trackSplit=scaleSplit(h.trackSplit,d.xp); } } }
     if(box==='plan') task.planDay=mainDayKey();
     if(box==='count') task.count=0;
     if(box==='skill'){ task.timerStartTs=null; if(task.timeMode==='open'){ task.minutes=0; task.xp=0; } }
@@ -5021,6 +5213,17 @@
       task.subtasks.forEach((s, i) => {
         if(!(s.xp > 0)) return;
         recordTask({...task, id:task.id+'_p'+i, splitOf:task.id, name:task.name+' — '+s.text, desc:'مهمة فرعية من خطة', xp:s.xp, trackKey:s.trackKey, trackName:s.trackName, subtasks:[]});
+      });
+      state.xp += task.xp;
+      showCelebration('أنجزت المهمة!', task.name || '', task.xp);
+      return;
+    }
+    // مهمة متعددة المسارات: يُسجَّل لكل مسار نصيبه من الاكسبي
+    const parts = taskSplitParts(task);
+    if(parts){
+      parts.forEach((sp, i) => {
+        recordTask({...task, id:task.id+'_k'+i, splitOf:task.id, xp:sp.xp, trackKey:sp.trackKey, trackName:trackNameOf(sp.trackKey) || sp.trackName,
+          desc:`حصة من ${formatXp(task.xp)} XP موزّعة على ${parts.length} مسارات`, trackSplit:null, trackKeys:null, subtasks:[]});
       });
       state.xp += task.xp;
       showCelebration('أنجزت المهمة!', task.name || '', task.xp);
@@ -5193,8 +5396,8 @@
     const detail=document.getElementById('radar-detail');
     if(!svg || !state) return;
 
-    const W=520,H=430,cx=260,cy=205,R=135,N=TRACKS.length;
-    const counts=TRACKS.map(t=>state.tasks.filter(x=>x.trackKey===t.key).length);
+    const W=520,H=430,cx=260,cy=205,R=135,TR=activeTracks(),N=TR.length;
+    const counts=TR.map(t=>state.tasks.filter(x=>x.trackKey===t.key).length);
     // Percentages are ALWAYS calculated from the same underlying task totals.
     // Changing the radar maximum must never alter, clamp, or otherwise modify them.
     const totalCount=counts.reduce((sum,c)=>sum+c,0);
@@ -5203,29 +5406,29 @@
     const radarMax=Math.max(...scores, 1);
     const angle=i=>(-Math.PI/2)+(i*2*Math.PI/N);
     const pt=(i,r)=>({x:cx+Math.cos(angle(i))*r,y:cy+Math.sin(angle(i))*r});
-    const poly=(r)=>TRACKS.map((_,i)=>{const p=pt(i,r);return `${p.x},${p.y}`}).join(' ');
-    const dataPoly=TRACKS.map((_,i)=>{const p=pt(i,R*(scores[i]/radarMax));return `${p.x},${p.y}`}).join(' ');
+    const poly=(r)=>TR.map((_,i)=>{const p=pt(i,r);return `${p.x},${p.y}`}).join(' ');
+    const dataPoly=TR.map((_,i)=>{const p=pt(i,R*(scores[i]/radarMax));return `${p.x},${p.y}`}).join(' ');
 
     let html='';
     for(let level=1;level<=5;level++) html+=`<polygon class="radar-grid" points="${poly(R*level/5)}"/>`;
-    TRACKS.forEach((t,i)=>{
+    TR.forEach((t,i)=>{
       const p=pt(i,R), box=pt(i,R+58);
-      const boxW=124, boxH=50;
+      const boxW=N>8?104:124, boxH=N>8?46:50;
       html+=`<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}"/>`;
       // Connector visually ties every stat box to its exact radar vertex.
       html+=`<line class="radar-label-connector" x1="${p.x}" y1="${p.y}" x2="${box.x}" y2="${box.y}"/>`;
       html+=`<g class="radar-label-group" data-radar-index="${i}" tabindex="0" role="button" aria-label="${t.name} ${scores[i]}%">`;
       html+=`<rect class="radar-label-box" x="${box.x-boxW/2}" y="${box.y-boxH/2}" width="${boxW}" height="${boxH}" rx="9"/>`;
-      html+=`<text class="radar-label" data-radar-index="${i}" x="${box.x}" y="${box.y}" text-anchor="middle" dominant-baseline="middle">${t.name} <tspan class="radar-value">${scores[i]}%</tspan></text>`;
+      html+=`<text class="radar-label" style="font-size:${N>8?18:23}px" data-radar-index="${i}" x="${box.x}" y="${box.y}" text-anchor="middle" dominant-baseline="middle">${t.name} <tspan class="radar-value">${scores[i]}%</tspan></text>`;
       html+=`</g>`;
     });
     html+=`<polygon class="radar-fill" points="${dataPoly}"/>`;
-    TRACKS.forEach((t,i)=>{const p=pt(i,R*(scores[i]/radarMax)); html+=`<circle class="radar-point" data-radar-index="${i}" cx="${p.x}" cy="${p.y}" r="5"/>`;});
+    TR.forEach((t,i)=>{const p=pt(i,R*(scores[i]/radarMax)); html+=`<circle class="radar-point" data-radar-index="${i}" cx="${p.x}" cy="${p.y}" r="5"/>`;});
     html+=`<circle cx="${cx}" cy="${cy}" r="4" fill="var(--accent)" stroke="var(--base-deep)" stroke-width="2"/>`;
     svg.innerHTML=html;
 
     const show=(i,e)=>{
-      const t=TRACKS[i], c=counts[i], sc=scores[i];
+      const t=TR[i], c=counts[i], sc=scores[i];
       detail && (detail.innerHTML=`<strong style="color:var(--accent-hi-ink)">${t.name}</strong> — ${c} مهمة منجزة · ${sc}% من إجمالي المهام`);
       tooltip.innerHTML=`<strong>${t.name}</strong><br>${c} مهمة · ${sc}%`;
       const rect=wrap.getBoundingClientRect();
@@ -5259,7 +5462,9 @@
     const g = Number((state.trackGoals || {})[key]) || 0;
     if(!g) return '<div class="tp-goal">＋ حدّد هدفًا</div>';
     const cur = netXp / 10000, pct = Math.max(0, Math.min(100, Math.round(cur / g * 100)));
-    return `<div class="tp-goal set">${cur >= g ? '✓ تحقق الهدف' : 'الهدف'} ${g} · ${pct}%<div class="g-bar"><i style="width:${pct}%"></i></div></div>`;
+    const pl = (state.trackGoalPlans || {})[key];
+    const daily = (pl && cur < g && pl.days) ? `<div class="tp-daily">يوميًا ${fmtPtsDay(pl.base / pl.days)}<br>المدة ${durLabel(pl)}</div>` : '';
+    return `<div class="tp-goal set">${cur >= g ? '✓ تحقق الهدف' : 'الهدف'} ${g} · ${pct}%<div class="g-bar"><i style="width:${pct}%"></i></div>${daily}</div>`;
   }
 
   function renderProfilePage(){
@@ -5271,7 +5476,7 @@
 
     document.getElementById('chip-name').textContent = state.name;
     document.getElementById('chip-code').textContent = state.code;
-    ['chip-avatar','status-avatar','settings-avatar-preview'].forEach(id => {
+    ['chip-avatar','status-avatar','settings-avatar-preview','photo-modal-preview'].forEach(id => {
       const el = document.getElementById(id);
       if(!el) return;
       if(state.avatarImage){
@@ -5420,7 +5625,7 @@
 
     const tracksGrid = document.getElementById('tracks-grid');
     if(tracksGrid){
-      const trackData = TRACKS.map(t => ({ track:t, pts:getTrackPoints(t.key) }));
+      const trackData = activeTracks().map(t => ({ track:t, pts:getTrackPoints(t.key) }));
       tracksGrid.innerHTML = trackData.map(({track:t, pts}) => `
         <div class="track-card" data-track-goal="${t.key}">
           <div class="t-side">
@@ -5776,10 +5981,9 @@
     const g = Number(s.goal) || 0;
     if(!g) return `<div class="skill-goal"><button class="sg-btn" type="button" data-skill-goal="${s.id}">＋ حدّد هدفًا</button></div>`;
     const pct = Math.max(0, Math.min(100, Math.round((Number(s.minutes) || 0) / g * 100)));
-    return `<div class="skill-goal"><button class="sg-btn" type="button" data-skill-goal="${s.id}">${(Number(s.minutes) || 0) >= g ? '✓ تحقق الهدف' : 'الهدف'}: ${formatXp(g)} د</button><div class="sg-bar"><i style="width:${pct}%"></i></div><span class="sg-txt">${pct}%</span></div>`;
+    return `<div class="skill-goal"><button class="sg-btn" type="button" data-skill-goal="${s.id}">${(Number(s.minutes) || 0) >= g ? '✓ تحقق الهدف' : 'الهدف'}: ${formatXp(g)} د</button><div class="sg-bar"><i style="width:${pct}%"></i></div><span class="sg-txt">${pct}%</span></div>${(s.goalPlan && s.goalPlan.days && (Number(s.minutes) || 0) < g) ? `<div class="sg-daily">يوميًا ${fmtMinDay(s.goalPlan.base / s.goalPlan.days)}<br>المدة ${durLabel(s.goalPlan)}</div>` : ''}`;
   }
   function skillCardHtml(s){
-    const catName = skillCatName(s.category);
     const stagesHtml = SKILL_STAGES.map(th => {
       const reached = s.minutes >= th * 60;
       const lbl = th === 1000 ? 'الاحتراف' : `${formatXp(th * 60)} د`;
@@ -5790,7 +5994,7 @@
       <div class="skill-top">
         <div>
           <div class="skill-name">${escapeHtml(s.name)}</div>
-          <div class="skill-cat">${catName}<button class="track-chip ${s.track ? '' : 'none'}" type="button" data-skill-track="${s.id}">${s.track ? 'مسار: ' + trackNameOf(s.track) : 'حدّد المسار'}</button></div>
+          <div class="skill-cat"><button class="track-chip ${s.track ? '' : 'none'}" type="button" data-skill-track="${s.id}">${s.track ? 'مسار: ' + trackNameOf(s.track) : 'حدّد المسار'}</button></div>
         </div>
         <div>
           <div class="skill-hours">${formatXp(s.minutes)}<span> دقيقة</span></div>
@@ -5825,29 +6029,12 @@
 
 // ---------- skills ----------
   const skillOverlay = document.getElementById('skill-overlay');
-  const skillCatGrid = document.getElementById('skill-cat-grid');
-  let selectedSkillCat = null;
 
-  function buildSkillCatGrid(){
-    skillCatGrid.innerHTML = SKILL_CATS.map(c => `
-      <div class="diff-opt" data-key="${c.key}">
-        <div class="name">${c.name}</div>
-      </div>`).join('');
-    skillCatGrid.querySelectorAll('.diff-opt').forEach(el => {
-      el.addEventListener('click', () => {
-        skillCatGrid.querySelectorAll('.diff-opt').forEach(o => o.classList.remove('selected'));
-        el.classList.add('selected');
-        selectedSkillCat = el.dataset.key;
-        document.getElementById('skill-cat-err').style.display='none';
-      });
-    });
-  }
-  buildSkillCatGrid();
 
   // ---------- المسار: اختيار عند الإضافة + تعديل لاحقًا ----------
   function mountPathGrid(gridId, errId){
     const g = document.getElementById(gridId), st = { key:null };
-    g.innerHTML = TRACKS.map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
+    g.innerHTML = activeTracks().map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
     g.addEventListener('click', (e) => {
       const o = e.target.closest('.diff-opt'); if(!o) return;
       g.querySelectorAll('.diff-opt').forEach(x => x.classList.toggle('selected', x === o));
@@ -5869,7 +6056,7 @@
     trackEditCb = cb;
     trackEditOverlay.classList.add('show');
   }
-  document.getElementById('track-edit-grid').innerHTML = TRACKS.map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
+  document.getElementById('track-edit-grid').innerHTML = activeTracks().map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
   document.getElementById('track-edit-grid').addEventListener('click', (e) => {
     const o = e.target.closest('.diff-opt'); if(!o) return;
     const cb = trackEditCb; trackEditCb = null;
@@ -5899,20 +6086,55 @@
   function openSkillModal(){
     document.getElementById('skill-name').value='';
     skillPath.reset();
-    selectedSkillCat = null;
-    skillCatGrid.querySelectorAll('.diff-opt').forEach(o => o.classList.remove('selected'));
     document.getElementById('skill-name-err').style.display='none';
-    document.getElementById('skill-cat-err').style.display='none';
     skillOverlay.classList.add('show');
   }
   function closeSkillModal(){ skillOverlay.classList.remove('show'); }
 
   // ---------- أهداف المسار والمهارة ----------
+  // مدة اختيارية للهدف (أيام حتى 30 / أشهر حتى 12، الشهر = 30 يومًا) تُقسَّم عليها المتبقّي إلى هدف يومي
+  function fmtPtsDay(x){ return String(+x.toFixed(x < 0.1 ? 3 : 2)); }
+  function fmtMinDay(m){ return m < 60 ? `${+m.toFixed(1)} د` : `${+(m/60).toFixed(2)} س (${Math.round(m)} د)`; }
+  function durLabel(pl){ return pl.unit === 'months' ? `${pl.count} ${pl.count === 1 ? 'شهر' : 'أشهر'}` : `${pl.count} ${pl.count === 1 ? 'يوم' : 'أيام'}`; }
+  function setupDuration(p, remainingFn, fmt){
+    const $ = id => document.getElementById(p + '-' + id);
+    const seg = $('dur-seg'), stp = $('dur-stepper'), n = $('dur-n'), lbl = $('dur-lbl'), prev = $('dur-prev');
+    let unit = '';
+    const max = () => unit === 'months' ? 12 : 30;
+    function clamp(){ let v = Math.round(Number(n.value) || 1); v = Math.max(1, Math.min(max(), v)); n.value = v; return v; }
+    function refresh(){
+      seg.querySelectorAll('.dur-opt').forEach(b => b.classList.toggle('on', b.dataset.unit === unit));
+      stp.classList.toggle('plan-off', !unit); prev.classList.toggle('plan-off', !unit);
+      if(!unit) return;
+      n.max = max();
+      const v = clamp();
+      lbl.textContent = unit === 'months' ? (v === 1 ? 'شهر' : 'أشهر') : (v === 1 ? 'يوم' : 'أيام');
+      const days = unit === 'months' ? v * 30 : v, rem = remainingFn();
+      prev.innerHTML = rem > 0 ? `المدة ${days} يومًا · الهدف اليومي: <b>${fmt(rem / days)}</b>` : 'اكتب الهدف أولًا ليظهر الهدف اليومي.';
+    }
+    seg.addEventListener('click', e => {
+      const b = e.target.closest('.dur-opt'); if(!b) return;
+      unit = (unit === b.dataset.unit) ? '' : b.dataset.unit; if(unit && !n.value) n.value = 1; refresh();
+    });
+    stp.addEventListener('click', e => {
+      const b = e.target.closest('.dur-step'); if(!b) return;
+      n.value = (Number(n.value) || 1) + Number(b.dataset.d); refresh();
+    });
+    n.addEventListener('input', () => { if(n.value !== '') refresh(); });
+    n.addEventListener('change', refresh);
+    return {
+      refresh,
+      set(pl){ unit = pl ? pl.unit : ''; n.value = pl ? pl.count : 1; refresh(); },
+      get(){ if(!unit) return null; const v = clamp(); return { unit, count: v, days: unit === 'months' ? v * 30 : v }; }
+    };
+  }
   (function(){   // هدف المهارة (بالدقائق)
     const ov = document.getElementById('skill-goal-overlay'), inp = document.getElementById('skill-goal-input');
     const err = document.getElementById('skill-goal-err'), clr = document.getElementById('clear-skill-goal-btn');
     const sub = ov.querySelector('.sub'), SUB0 = sub.textContent;
     let goalSkill = null;
+    const dur = setupDuration('sgd', () => { const v = Number(inp.value), cur = goalSkill ? (Number(goalSkill.minutes) || 0) : 0; return v > cur ? v - cur : 0; }, fmtMinDay);
+    inp.addEventListener('input', dur.refresh);
     const close = () => ov.classList.remove('show');
     window.openSkillGoal = (id, fresh) => {
       const sk = (state.skills || []).find(x => x.id === id); if(!sk) return;
@@ -5921,6 +6143,7 @@
       sub.textContent = fresh ? 'تحقق هدفك! حدّد هدفًا جديدًا لهذه المهارة.' : SUB0;
       document.getElementById('cancel-skill-goal-btn').textContent = fresh ? 'لاحقًا' : 'إلغاء';
       inp.value = fresh ? '' : (sk.goal || ''); err.style.display = 'none'; clr.style.display = (!fresh && sk.goal) ? '' : 'none';
+      dur.set(fresh ? null : sk.goalPlan);
       ov.classList.add('show'); setTimeout(() => inp.focus(), 50);
     };
     document.getElementById('skills-list').addEventListener('click', (e) => {
@@ -5928,12 +6151,13 @@
     });
     document.getElementById('cancel-skill-goal-btn').addEventListener('click', close);
     ov.addEventListener('click', (e) => { if(e.target === ov) close(); });
-    const save = (v) => { if(v) goalSkill.goal = v; else delete goalSkill.goal; delete goalSkill.goalDone; close(); render(); saveState(); };
+    const save = (v, plan) => { if(v){ goalSkill.goal = v; if(plan) goalSkill.goalPlan = plan; else delete goalSkill.goalPlan; } else { delete goalSkill.goal; delete goalSkill.goalPlan; } delete goalSkill.goalDone; close(); render(); saveState(); };
     document.getElementById('confirm-skill-goal-btn').addEventListener('click', () => {
       const v = Number(inp.value), cur = Number(goalSkill.minutes) || 0;
       if(!(Number.isInteger(v) && v >= 1)){ err.textContent = 'اكتب عدد دقائق صحيحًا (1 أو أكثر).'; err.style.display = 'block'; return; }
       if(v <= cur){ err.textContent = 'الهدف يجب أن يكون أكبر من دقائقك الحالية (' + formatXp(cur) + ').'; err.style.display = 'block'; return; }
-      save(v);
+      const plan = dur.get(); if(plan) plan.base = v - cur;
+      save(v, plan);
     });
     clr.addEventListener('click', () => save(0));
     inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('confirm-skill-goal-btn').click(); } });
@@ -5944,6 +6168,8 @@
     const err = document.getElementById('track-goal-err'), clr = document.getElementById('clear-track-goal-btn');
     const sub = ov.querySelector('.sub'), SUB0 = sub.textContent;
     let goalKey = null;
+    const dur = setupDuration('tgd', () => { const v = Number(inp.value), cur = goalKey ? getTrackPoints(goalKey).net / 10000 : 0; return v > cur ? v - cur : 0; }, fmtPtsDay);
+    inp.addEventListener('input', dur.refresh);
     const close = () => ov.classList.remove('show');
     window.openTrackGoal = (key, fresh) => {
       const t = TRACKS.find(x => x.key === key); if(!t) return;
@@ -5953,6 +6179,7 @@
       sub.textContent = fresh ? 'تحقق هدفك! حدّد هدفًا جديدًا لهذا المسار.' : SUB0;
       document.getElementById('cancel-track-goal-btn').textContent = fresh ? 'لاحقًا' : 'إلغاء';
       inp.value = fresh ? '' : (cur || ''); err.style.display = 'none'; clr.style.display = (!fresh && cur) ? '' : 'none';
+      dur.set(fresh ? null : (state.trackGoalPlans || {})[key]);
       ov.classList.add('show'); setTimeout(() => inp.focus(), 50);
     };
     document.getElementById('tracks-grid').addEventListener('click', (e) => {
@@ -5960,9 +6187,10 @@
     });
     document.getElementById('cancel-track-goal-btn').addEventListener('click', close);
     ov.addEventListener('click', (e) => { if(e.target === ov) close(); });
-    const save = (v) => {
-      state.trackGoals = state.trackGoals || {}; state.trackGoalDone = state.trackGoalDone || {};
-      if(v) state.trackGoals[goalKey] = v; else delete state.trackGoals[goalKey];
+    const save = (v, plan) => {
+      state.trackGoals = state.trackGoals || {}; state.trackGoalDone = state.trackGoalDone || {}; state.trackGoalPlans = state.trackGoalPlans || {};
+      if(v){ state.trackGoals[goalKey] = v; if(plan) state.trackGoalPlans[goalKey] = plan; else delete state.trackGoalPlans[goalKey]; }
+      else { delete state.trackGoals[goalKey]; delete state.trackGoalPlans[goalKey]; }
       delete state.trackGoalDone[goalKey];
       close(); render(); saveState();
     };
@@ -5970,7 +6198,8 @@
       const v = Math.round(Number(inp.value) * 100) / 100, net = getTrackPoints(goalKey).net;
       if(!(v > 0)){ err.textContent = 'اكتب رقمًا أكبر من صفر.'; err.style.display = 'block'; return; }
       if(v <= net / 10000){ err.textContent = 'الهدف يجب أن يكون أكبر من نقاطك الحالية (' + fmtTrackPts(net) + ').'; err.style.display = 'block'; return; }
-      save(v);
+      const plan = dur.get(); if(plan) plan.base = Math.round((v - net / 10000) * 10000) / 10000;
+      save(v, plan);
     });
     clr.addEventListener('click', () => save(0));
     inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('confirm-track-goal-btn').click(); } });
@@ -5980,13 +6209,13 @@
   function checkGoalsReached(){
     if(!state) return;
     state.trackGoalDone = state.trackGoalDone || {};
-    for(const t of TRACKS){
+    for(const t of activeTracks()){
       const g = Number((state.trackGoals || {})[t.key]) || 0;
       if(!g || state.trackGoalDone[t.key]) continue;
       if(getTrackPoints(t.key).net / 10000 >= g){
         ensureAchievements();
         state.achievements.push({ id:'ach' + Date.now() + '_' + (taskCounter++), type:'track-goal', trackName:t.name, goal:g, ts:Date.now() });
-        delete state.trackGoals[t.key]; delete state.trackGoalDone[t.key];   // يختفي الهدف المحقَّق من البطاقة ويظهر في الإنجازات
+        delete state.trackGoals[t.key]; delete state.trackGoalDone[t.key]; if(state.trackGoalPlans) delete state.trackGoalPlans[t.key];   // يختفي الهدف المحقَّق من البطاقة ويظهر في الإنجازات
         saveState(); render();
         window.__afterCeleb = () => window.openTrackGoal(t.key, true);
         showCelebration('تحقق هدف المسار', `بلغت ${g} نقاط في مسار ${t.name}.`, 0, { heading:'مبروك!' });
@@ -5999,7 +6228,7 @@
       if((Number(sk.minutes) || 0) >= g){
         ensureAchievements();
         state.achievements.push({ id:'ach' + Date.now() + '_' + (taskCounter++), type:'skill-goal', skillName:sk.name, category:sk.category, goal:g, ts:Date.now() });
-        delete sk.goal; delete sk.goalDone;
+        delete sk.goal; delete sk.goalDone; delete sk.goalPlan;
         saveState(); render();
         window.__afterCeleb = () => window.openSkillGoal(sk.id, true);
         showCelebration('تحقق هدف المهارة', `أتممت ${formatXp(g)} دقيقة في «${sk.name}».`, 0, { heading:'مبروك!' });
@@ -6059,34 +6288,27 @@
   document.getElementById('open-skill-btn').addEventListener('click', openSkillModal);
   createWizard({
     overlay:'skill-overlay', dots:'skill-add-wiz-dots', next:'skill-add-next-btn', confirm:'confirm-skill-btn', cancel:'cancel-skill-btn',
-    labels:['الاسم والتصنيف','المسار'],
-    subs:['اكتب اسم المهارة واختر تصنيفها.','اختر مسار المهارة — كل 60 دقيقة تدريب تمنحك XP يتناسب مع مستوى المسار (250 XP في البداية).'],
-    steps:()=>[[document.getElementById('skill-name').closest('.field'),skillCatGrid.closest('.field')],[document.getElementById('skill-track-grid').closest('.field')]],
-    total:()=>2,
-    check:st=>{
-      if(st!==1) return true;
-      let ok = true;
-      if(!document.getElementById('skill-name').value.trim()){ document.getElementById('skill-name-err').style.display='block'; ok=false; }
-      if(!selectedSkillCat){ document.getElementById('skill-cat-err').style.display='block'; ok=false; }
-      return ok;
-    },
+    labels:['الاسم والمسار'],
+    subs:['اكتب اسم المهارة واختر مسارها.'],
+    steps:()=>[[document.getElementById('skill-name').closest('.field'),document.getElementById('skill-track-grid').closest('.field')]],
+    total:()=>1,
+    check:()=>true,
     close:closeSkillModal
   });
-  document.getElementById('skill-name').addEventListener('keydown', (e) => { if(e.key==='Enter'){ e.preventDefault(); document.getElementById('skill-add-next-btn').click(); } });
+  document.getElementById('skill-name').addEventListener('keydown', (e) => { if(e.key==='Enter'){ e.preventDefault(); document.getElementById('confirm-skill-btn').click(); } });
   skillOverlay.addEventListener('click', (e) => { if(e.target === skillOverlay) closeSkillModal(); });
 
   document.getElementById('confirm-skill-btn').addEventListener('click', () => {
     const name = document.getElementById('skill-name').value.trim();
     let ok = true;
     if(!name){ document.getElementById('skill-name-err').style.display='block'; ok=false; }
-    if(!selectedSkillCat){ document.getElementById('skill-cat-err').style.display='block'; ok=false; }
     if(!skillPath.get()){ document.getElementById('skill-track-err').style.display='block'; ok=false; }
     if(!ok) return;
 
     ensureSkills();
     state.skills.push({
       id: 'sk' + Date.now() + '_' + (taskCounter++),
-      name, category: selectedSkillCat, track: skillPath.get(), minutes: 0, createdTs: Date.now()
+      name, track: skillPath.get(), minutes: 0, createdTs: Date.now()
     });
     // update the UI immediately — don't make the modal wait on the network/storage save
     render();
@@ -6131,7 +6353,7 @@
     recordTask({
       id: 't' + Date.now() + '_' + (taskCounter++),
       name: `تسجيل دقائق: ${skill.name}`,
-      desc: `${n} دقيقة · ${skillCatName(skill.category)}`,
+      desc: `${n} دقيقة · ${trackNameOf(skill.track)}`,
       xp: xpGain, diffKey:'skill', diffName:'مهارة', trackKey: skill.track || '', trackName: trackNameOf(skill.track), createdTs:Date.now(), ts: Date.now()
     });
     // update the UI immediately — don't make the button wait on the network/storage save
@@ -6180,7 +6402,7 @@
     recordTask({
       id: 't' + Date.now() + '_' + (taskCounter++),
       name: `إنقاص دقائق: ${skill.name}`,
-      desc: `${removed} دقيقة · ${skillCatName(skill.category)}`,
+      desc: `${removed} دقيقة · ${trackNameOf(skill.track)}`,
       xp: -xpLoss, diffKey:'skill', diffName:'مهارة', trackKey: skill.track || '', trackName: trackNameOf(skill.track), createdTs:Date.now(), ts: Date.now()
     });
     render();
@@ -7109,7 +7331,7 @@
     const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     return `<div class="queue-item count-card" data-open-counter="${t.id}" role="button" tabindex="0">
       <div class="left"><div class="info"><div class="t">${escapeHtml(t.name)}${t.penaltyTask ? ' <span style="color:var(--accent-2-ink);font-size:10px;font-family:Tajawal;">· مهمة عقاب</span>' : ''}</div>
-        <div class="d">${t.penaltyTask ? 'إتمامها يسترجع خصم العقوبة' : `${escapeHtml(t.trackName)} · ${escapeHtml(t.diffName)} · +${t.xp} XP`}</div>
+        <div class="d">${t.penaltyTask ? 'إتمامها يسترجع خصم العقوبة' : `${escapeHtml(trackLabel(t))} · ${escapeHtml(t.diffName)} · +${t.xp} XP`}</div>
         <div class="queue-progress">${t.countMode === 'down' ? 'تنازلي · المتبقي ' + (t.target - t.count) : 'تصاعدي · ' + t.count} من ${t.target}</div></div></div>
       <div class="actions">
         ${t.penaltyTask ? '' : `<button type="button" class="icon-btn icon-edit" data-edit-task="${t.id}" title="تعديل">${icon('<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>')}</button>`}
@@ -7281,7 +7503,7 @@
     document.getElementById('confirm-skill-task-btn').textContent = skillConfirmText;
     document.getElementById('skill-task-target').textContent = ' — ' + s.name;
     document.getElementById('skill-task-name').value = '';
-    document.getElementById('skill-task-cat').textContent = skillCatName(s.category);
+    document.getElementById('skill-task-cat').textContent = trackNameOf(s.track) || '—';
     document.getElementById('skill-task-minutes').value = '';
     setSkillTimeMode('fixed');
     skillTaskOverlay.classList.add('show');
@@ -7293,7 +7515,7 @@
     openPicker({
       title:'اختر المهارة', sub:'على أي مهارة تعمل؟',
       empty:'لا توجد مهارات بعد — أضف مهارة من صفحة التقدم ← المهارات.',
-      items: state.skills.map(s => ({id:s.id, name:s.name, meta:`${skillCatName(s.category)}${s.track ? ' · ' + trackNameOf(s.track) : ''} · ${formatXp(s.minutes)} دقيقة`})),
+      items: state.skills.map(s => ({id:s.id, name:s.name, meta:`${s.track ? trackNameOf(s.track) + ' · ' : ''}${formatXp(s.minutes)} دقيقة`})),
       onPick: onDone, onBack
     });
   }
@@ -7448,7 +7670,7 @@
     const sts = task.subtasks || [];
     const items = sts.length
       ? sts.filter(x => !x.done).map(x => ({text:x.text, xp:Number.isFinite(x.xp)?x.xp:task.xp, trackKey:x.trackKey||task.trackKey, trackName:x.trackName||task.trackName}))
-      : [{text:task.name, xp:task.xp, trackKey:task.trackKey, trackName:task.trackName}];
+      : [{text:task.name, xp:task.xp, trackKey:task.trackKey, trackName:task.trackName, trackSplit:task.trackSplit||null, trackKeys:task.trackKeys}];
     if(!items.length) return;
     const execActive = () => state.pending.filter(t => t.box === 'exec' && !t.done && !t.waiting).length;
     const spare = Math.max(0, EXEC_MAX - execActive());
@@ -7458,7 +7680,7 @@
         const now = Date.now(); let n = execActive();
         items.forEach((it, i) => {
           const waiting = n >= EXEC_MAX; if(!waiting) n++;
-          state.pending.push({id:'t'+(now+i)+'_'+(taskCounter++),box:'exec',habitId:task.habitId,waiting,name:it.text,desc:'من خطة: '+task.name,xp:it.xp,diffKey:task.diffKey,diffName:task.diffName,trackKey:it.trackKey,trackName:it.trackName,createdTs:now+i,startedTs:now,subtasks:[]});
+          state.pending.push({id:'t'+(now+i)+'_'+(taskCounter++),box:'exec',habitId:task.habitId,waiting,name:it.text,desc:'من خطة: '+task.name,xp:it.xp,diffKey:task.diffKey,diffName:task.diffName,trackKey:it.trackKey,trackName:it.trackName,...(it.trackSplit?{trackSplit:it.trackSplit,trackKeys:it.trackKeys}:{}),createdTs:now+i,startedTs:now,subtasks:[]});
         });
         state.pending = state.pending.filter(t => t.id !== task.id);
         await saveState(); render();
@@ -7613,6 +7835,61 @@
     show();
   });
   document.addEventListener('app:render', show);
+})();
+</script>
+
+<script>
+// نوافذ الصورة والكتابة تحت البروفايل (زر واحد لكل منهما في الإعدادات)
+(function(){
+  const $ = id => document.getElementById(id);
+  function wire(openId, ovId, closeId){
+    const ov = $(ovId);
+    $(openId).addEventListener('click', () => { $('settings-overlay').classList.remove('show'); ov.classList.add('show'); });
+    $(closeId).addEventListener('click', () => ov.classList.remove('show'));
+    ov.addEventListener('click', e => { if(e.target === ov) ov.classList.remove('show'); });
+  }
+  wire('open-photo-btn', 'photo-overlay', 'close-photo-btn');
+  wire('open-note-btn', 'note-overlay', 'close-note-btn');
+  // «إضافة» قبل وجود صورة، و«تغيير» + «إزالة» بعدها
+  function syncPhotoButtons(){
+    const has = !!(state && state.avatarImage);
+    $('change-avatar-btn').textContent = has ? 'تغيير' : 'إضافة';
+    $('remove-avatar-btn').style.display = has ? '' : 'none';
+  }
+  document.addEventListener('app:render', syncPhotoButtons);
+  $('open-photo-btn').addEventListener('click', syncPhotoButtons);
+})();
+</script>
+<script>
+// المسارات الإضافية الاختيارية (مالي / أمني): تفعيل من الإعدادات وإعادة بناء قوائم المسارات
+(function(){
+  const $ = id => document.getElementById(id);
+  const boxes = { money:$('extra-track-money'), safety:$('extra-track-safety') };
+  let sig = null;
+  function syncTrackGrids(){
+    const act = activeTracks(), key = act.map(t => t.key).join(',');
+    if(key === sig) return;
+    sig = key;
+    buildTrackSelectGrid();
+    buildPenaltyTrackGrid();
+    const opts = act.map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
+    ['skill-track-grid','project-track-grid','syn-track-grid','track-edit-grid'].forEach(id => { const g = $(id); if(g) g.innerHTML = opts; });
+  }
+  document.addEventListener('app:render', syncTrackGrids);
+  const ov = $('extra-tracks-overlay');
+  $('open-extra-tracks-btn').addEventListener('click', () => {
+    const e = (state && state.extraTracks) || {};
+    Object.keys(boxes).forEach(k => { boxes[k].checked = !!e[k]; });
+    $('settings-overlay').classList.remove('show');
+    ov.classList.add('show');
+  });
+  $('close-extra-tracks-btn').addEventListener('click', () => ov.classList.remove('show'));
+  ov.addEventListener('click', e => { if(e.target === ov) ov.classList.remove('show'); });
+  Object.keys(boxes).forEach(k => boxes[k].addEventListener('change', () => {
+    if(!state) return;
+    state.extraTracks = Object.assign({}, state.extraTracks, { [k]: boxes[k].checked });
+    render(); saveState();
+  }));
 })();
 </script>
 
