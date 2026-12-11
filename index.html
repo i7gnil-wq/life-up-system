@@ -7967,9 +7967,16 @@
     // أسفل الصف الذي فوق الكتابة (عناصر الهيدر الأخرى)
     let prevBottom = -Infinity;
     [...el.parentElement.children].forEach(c => { if(c === el) return; const r = c.getBoundingClientRect(); if(r.height && r.bottom <= rect.top + 2) prevBottom = Math.max(prevBottom, r.bottom); });
-    // أعلى أول خانة ظاهرة تحت الكتابة
+    // أعلى أول عنصر ظاهر تحت الهيدر مباشرة (أي عنصر: خانة، زر رجوع، عنوان...)
+    const header = el.parentElement;
     let nextTop = Infinity;
-    document.querySelectorAll('#app .panel').forEach(p => { const r = p.getBoundingClientRect(); if(r.height && r.top >= rect.bottom - 2) nextTop = Math.min(nextTop, r.top); });
+    document.querySelectorAll('#app *').forEach(c => {
+      if(header.contains(c) || !(header.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+      const r = c.getBoundingClientRect(); if(!r.height || !r.width) return;
+      if(r.top < rect.bottom - 2 || r.top >= nextTop) return;
+      const pos = getComputedStyle(c).position; if(pos === 'fixed' || pos === 'sticky') return;
+      nextTop = r.top;
+    });
     if(!isFinite(prevBottom) || !isFinite(nextTop)) return;
     const cs = getComputedStyle(el), size = parseFloat(cs.fontSize) || 16;
     const L = parseFloat(cs.lineHeight) || size * 1.6;
@@ -7982,7 +7989,8 @@
     const inkTop = rect.top + half + fA - mFirst.actualBoundingBoxAscent;
     const inkBottom = rect.bottom - (half + fD - mLast.actualBoundingBoxDescent);
     const shift = ((nextTop - inkBottom) - (inkTop - prevBottom)) / 2;
-    if(Math.abs(shift) > 0.3 && Math.abs(shift) < size * 2) el.style.transform = `translateY(${shift.toFixed(2)}px)`;
+    // أمان: الإزاحة محدودة حتى لا تتداخل الكتابة مع ما حولها أبدًا
+    if(Math.abs(shift) > 0.3 && Math.abs(shift) < size * 0.6) el.style.transform = `translateY(${shift.toFixed(2)}px)`;
   }
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(center);
   document.addEventListener('app:font-change', center);
