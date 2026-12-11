@@ -12,6 +12,7 @@
   try{ var s=localStorage.getItem('lifeup-theme'); if(s==='light'||s==='dark') t=s; }catch(e){}
   document.documentElement.setAttribute('data-theme',t);
   try{ var p=localStorage.getItem('lifeup-palette-v2'); if(p && /^(green|lime|blue|purple|red|orange|yellow)$/.test(p)) document.documentElement.setAttribute('data-palette',p); }catch(e){}
+  try{ var f=localStorage.getItem('lifeup-site-font'); if(f && /^(Cairo|Amiri|Aref Ruqaa|Reem Kufi)$/.test(f)){ document.documentElement.setAttribute('data-site-font',f); document.documentElement.style.setProperty('--site-font',"'"+f+"'"); var mm=JSON.parse(localStorage.getItem('lifeup-site-font-m')||'null'); if(mm && mm.f===f){ document.documentElement.style.setProperty('--site-fsa',mm.fsa); document.documentElement.style.setProperty('--site-lh',mm.lh); } } }catch(e){}
   var m=document.getElementById('meta-theme-color'); if(m) m.setAttribute('content', t==='light'?'#FFFFFF':'#000000');
 })();
 </script>
@@ -444,12 +445,15 @@
   .rail.gov-mode::before{display:none;}
   .gov-head{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
   .gov-head .stars{display:flex; gap:2px;}
+  /* عرض أقل في سلّم الرتب: حشو قبل الرتبة من اليمين، شريط المستويات أقرب، ومسافة أقل بين اسمها ونجومها */
+  .rail.rail-compact .gov-head{gap:5px; margin-bottom:12px; padding-inline-start:40px;}
   .gov-head .stars svg{width:11px; height:11px; filter:drop-shadow(0 0 1.5px rgba(var(--accent-rgb),0.55));}
   .rail.gov-mode > .range{font-size:10.5px; color:var(--muted); font-family:'Tajawal'; opacity:.8;}
   .gov-name{font-family:'Tajawal'; font-weight:800; font-size:18px; color:var(--text);}
   .gov-window{position:relative; overflow:hidden; padding:20px 0 20px; margin:-16px 0 -18px;
     -webkit-mask-image:linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%);
             mask-image:linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%);}
+  .gov-window.first-empty{-webkit-mask-image:linear-gradient(to right, transparent 0, #000 24%, #000 100%); mask-image:linear-gradient(to right, transparent 0, #000 24%, #000 100%);}
   .gov-inner{position:relative; display:flex; direction:rtl; width:125%; margin-inline:-12.5%;}
   .gov-line{position:absolute; left:0; top:6px; height:2px; background:rgba(var(--line-rgb),0.25);}
   .gov-line-fill{position:absolute; top:6px; height:2px; background:var(--olive-accent); box-shadow:0 0 8px var(--olive-accent);}
@@ -768,6 +772,14 @@
   #diff-grid .crit-hint{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.5;}
   #diff-grid .diff-opt:nth-child(-n+4){flex-direction:column; flex-wrap:nowrap; justify-content:center; text-align:center;}
   #diff-grid .diff-opt:nth-child(-n+4) .name{flex:none;}
+  /* خط الموقع بالكامل (من الإعدادات) — الكتابة تحت البروفايل تحتفظ بخطها الخاص */
+  :root[data-site-font] body, :root[data-site-font] body *:not(#header-note){font-family:var(--site-font), 'Tajawal', sans-serif !important; font-size-adjust:var(--site-fsa, none) !important;}
+  /* معايرة ارتفاع السطر: العناصر التي لا تحدد ارتفاع سطر تأخذ ارتفاع سطر تجوّل الطبيعي، فتبقى أماكن النصوص كما هي */
+  :root[data-site-font] body{line-height:var(--site-lh, normal);}
+  :where(:root[data-site-font]) :where(button,input,select,textarea){line-height:var(--site-lh, normal);}
+  .site-font-row{display:flex; align-items:center; gap:10px; width:100%; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:rgba(var(--ov-rgb),0.03); color:var(--text); font-size:13px; font-weight:700;}
+  .site-font-row .sa-icon{width:18px; height:18px; flex-shrink:0; display:grid; place-items:center; color:var(--accent-ink);}
+  .site-font-row select{flex:1; min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:7px 10px; color:var(--text); font-size:13px;}
   #header-note{flex:1 1 100%; min-width:0; text-align:center; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; color:var(--accent-ink);}
   .header-note-settings label{display:block; font-size:12.5px; color:var(--muted); font-weight:700; margin:6px 0 3px;}
   .header-note-settings select{width:100%; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px; color:var(--text); font-family:inherit; font-size:13.5px;}
@@ -1091,6 +1103,9 @@
   .syn-col-name{font-size:10px;color:var(--muted);font-weight:700;max-width:70px;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .syn-col-del{position:absolute;top:0;left:0;background:transparent;border:none;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;padding:2px 4px;}
   .syn-col-del:hover{color:var(--accent-2-ink);}
+  .syn-col-edit{position:absolute;top:0;right:0;background:transparent;border:none;color:var(--muted);line-height:1;cursor:pointer;padding:3px 4px;display:flex;}
+  .syn-col-edit svg{width:12px;height:12px;}
+  .syn-col-edit:hover{color:var(--accent-ink);}
   .syn-cell{width:100%;min-height:34px;padding:0 2px;border-radius:9px;border:1px solid var(--line);background:rgba(var(--ov-rgb),0.03);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;font-family:'Tajawal';font-weight:900;font-size:15px;transition:border-color .15s,background .15s;}
   .syn-cell:hover:not(:disabled){border-color:var(--olive-accent);}
   .syn-cell:disabled{opacity:.35;cursor:not-allowed;}
@@ -2167,6 +2182,17 @@
         <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2"/><path d="M12 5v14M9 19h6"/></svg></span>
         الكتابة تحت البروفايل
       </button>
+      <label class="site-font-row" for="site-font-select">
+        <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-16h2l6 16"/><path d="M7 14h10"/></svg></span>
+        خط الموقع
+        <select id="site-font-select">
+          <option value="Tajawal">تجوّل</option>
+          <option value="Cairo">القاهرة</option>
+          <option value="Amiri">أميري</option>
+          <option value="Aref Ruqaa">رقعة</option>
+          <option value="Reem Kufi">كوفي</option>
+        </select>
+      </label>
       <button class="settings-action-btn" id="open-extra-tracks-btn" type="button">
         <span class="sa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
         مسارات اختيارية
@@ -2384,6 +2410,7 @@
     <div class="diff-grid path-grid" id="track-edit-grid"></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="cancel-track-edit-btn" type="button">إلغاء</button>
+      <button class="btn btn-primary" id="confirm-track-edit-btn" type="button" style="display:none;">حفظ</button>
     </div>
   </div>
 </div>
@@ -2481,7 +2508,7 @@
       <div class="field-err" id="skill-name-err">اكتب اسم المهارة.</div>
     </div>
     <div class="field">
-      <label>المسار</label>
+      <label>المسار (يمكن اختيار أكثر من مسار)</label>
       <div class="diff-grid path-grid" id="skill-track-grid"></div>
       <div class="field-err" id="skill-track-err">اختر مسار المهارة.</div>
     </div>
@@ -2496,7 +2523,7 @@
 <!-- ================= ADD SYNDROME ================= -->
 <div class="modal-overlay" id="syndrome-overlay">
   <div class="modal">
-    <h2>إضافة متلازمة</h2>
+    <h2 id="syndrome-modal-title">إضافة متلازمة</h2>
     <p class="sub">اختر رمزًا ومسارًا للمتلازمة، واكتب اسمها إن أحببت — التجاوز والزلّة يُحسبان على هذا المسار حسب مدى الرغبة أو النفور.</p>
     <div class="wiz-dots" id="syn-add-wiz-dots"></div>
     <div class="field">
@@ -2509,7 +2536,7 @@
       <div class="syn-icon-grid" id="syn-icon-grid"></div>
     </div>
     <div class="field">
-      <label>المسار</label>
+      <label>المسار (يمكن اختيار أكثر من مسار)</label>
       <div class="diff-grid path-grid" id="syn-track-grid"></div>
       <div class="field-err" id="syn-track-err">اختر مسار المتلازمة.</div>
     </div>
@@ -2738,6 +2765,20 @@
         <div>
           <div class="u-title">إزالة تصنيف المهارة.</div>
           <div class="u-desc">صارت المهارة تُضاف باسمها ومسارها فقط، بدون واجهة التصنيف.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">6</span>
+        <div>
+          <div class="u-title">تغيير خط الموقع.</div>
+          <div class="u-desc">من الإعدادات ← «خط الموقع» تختار خط الموقع بالكامل من نفس خطوط الكتابة تحت البروفايل: تجوّل، القاهرة، أميري، رقعة، كوفي. والكتابة تحت البروفايل تحتفظ بخطها الخاص.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">7</span>
+        <div>
+          <div class="u-title">تعديل المتلازمة.</div>
+          <div class="u-desc">زر تعديل بجانب زر الحذف في عمود كل متلازمة لتغيير اسمها ورمزها ومسارها، وصار الجدول يعرض الرمز والاسم فقط بدون المسارات.</div>
         </div>
       </li>
     </ul>
@@ -3073,11 +3114,24 @@
   const SYN_OVERCOME_W = {1:8,  2:11,  3:14, 4:20,  5:28};   // نفور قوي → رغبة قوية (تجاوز الرغبة الأقوى يستحق أكثر)
   const SYN_SLIP_W     = {1:10, 2:8.5, 3:7,  4:5.5, 5:4};    // الزلّة مع نفور تُخصم أكثر منها مع رغبة قوية
   function trackNameOf(k){ const t = TRACKS.find(t => t.key === k); return t ? t.name : ''; }
-  function skillHourXp(skill){ return xpFromWeight(SKILL_HOUR_W, skill && skill.track ? [skill.track] : []); }
+  // مهارة/متلازمة بأكثر من مسار: tracks = [مفاتيح] (و track = الأول للتوافق مع البيانات القديمة)
+  function itemTracks(x){
+    if(!x) return [];
+    const arr = (Array.isArray(x.tracks) && x.tracks.length) ? x.tracks : (x.track ? [x.track] : []);
+    return arr.filter(k => TRACKS.some(t => t.key === k));
+  }
+  function itemTrackNames(x){ return itemTracks(x).map(trackNameOf).join(' + '); }
+  // يوزّع اكسبي على n مسارات بالتساوي (الباقي للأول)
+  function splitEvenXp(total, n){
+    const base = Math.trunc(total / n), out = Array(n).fill(base);
+    out[0] += total - base * n; return out;
+  }
+  function skillHourXp(skill){ return xpFromWeight(SKILL_HOUR_W, itemTracks(skill)); }
   function projectStepXp(p){ return xpFromWeight(PROJECT_STEP_W, p && p.track ? [p.track] : []); }
   function synDesireKey(d){ return SYN_OVERCOME_W[d] ? Number(d) : 3; }
-  function synOvercomeXp(desire, trackKey){ return xpFromWeight(SYN_OVERCOME_W[synDesireKey(desire)], trackKey ? [trackKey] : []); }
-  function synSlipXp(desire, trackKey){ return xpFromWeight(SYN_SLIP_W[synDesireKey(desire)], trackKey ? [trackKey] : []); }
+  function synKeys(tk){ return Array.isArray(tk) ? tk : (tk ? [tk] : []); }
+  function synOvercomeXp(desire, trackKey){ return xpFromWeight(SYN_OVERCOME_W[synDesireKey(desire)], synKeys(trackKey)); }
+  function synSlipXp(desire, trackKey){ return xpFromWeight(SYN_SLIP_W[synDesireKey(desire)], synKeys(trackKey)); }
 
   function ensureSkills(){
     if(!state.skills) state.skills = [];
@@ -4600,7 +4654,7 @@
         { l:'المشاريع التي أنجزت', all:J(s.achievements.filter(a=>a.type==='project').map(a=>a.projectName)), today:J(s.achievements.filter(a=>a.type==='project' && isT(a.ts)).map(a=>a.projectName)) },
         { l:'الخطوات المضافة', all:J(allSteps.map(x=>`${x.p.name}: ${x.st.text}`)), today:J(allSteps.filter(x=>isT(x.st.createdTs)).map(x=>`${x.p.name}: ${x.st.text}`)) },
         { l:'الخطوات التي أُنجزت', all:J(stepsDone.map(stepName)), today:J(stepsDone.filter(t=>isT(t.ts)).map(stepName)) },
-        { l:'المهارات المضافة', all:J(s.skills.map(k=>`${trackNameOf(k.track)}: ${k.name}`)), today:J(s.skills.filter(k=>isT(k.createdTs)).map(k=>`${trackNameOf(k.track)}: ${k.name}`)) },
+        { l:'المهارات المضافة', all:J(s.skills.map(k=>`${itemTrackNames(k)}: ${k.name}`)), today:J(s.skills.filter(k=>isT(k.createdTs)).map(k=>`${itemTrackNames(k)}: ${k.name}`)) },
         { l:'الدقائق التي أنجزت', all:J(s.skills.map(k=>`${k.name}: ${k.minutes||0}`)), today:J(Object.keys(minToday).map(k=>`${k}: ${minToday[k]}`)) }
       ];
     }
@@ -5508,6 +5562,28 @@
     document.getElementById('ring-pct').textContent = pct + '%';
     document.getElementById('ring-caption').textContent = caption;
 
+    // توسيط اسم الرتبة طوليًا حسب شكل الحروف الفعلي (يختلف من خط لآخر):
+    // نقيس حدود الحبر الفعلية بالـcanvas ونزيح النص حتى يتوسط منتصفه منتصف سطره
+    function centerRankNameY(){
+      const run = () => {
+        const el = document.querySelector('#rank-rail .gov-name'); if(!el) return;
+        el.style.transform = '';
+        const txt = el.textContent.trim(); if(!txt || !el.firstChild) return;
+        const cs = getComputedStyle(el), size = parseFloat(cs.fontSize) || 18;
+        const ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+        const m = ctx.measureText(txt);
+        if(!m.width || m.fontBoundingBoxAscent === undefined) return;
+        const rg = document.createRange(); rg.selectNodeContents(el);
+        const k = (rg.getBoundingClientRect().width || m.width) / m.width;   // يشمل تعديل الحجم الخاص بخط الموقع
+        const shift = ((m.fontBoundingBoxDescent - m.fontBoundingBoxAscent) - (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent)) / 2 * k;
+        if(Math.abs(shift) > 0.3) el.style.transform = `translateY(${shift.toFixed(2)}px)`;
+      };
+      run();
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+      window.__rankNameCenter = run;   // الدالة تُعرَّف مع كل رسم، فنربط المستمع مرة واحدة فقط
+      if(!window.__rankNameCenterBound){ window.__rankNameCenterBound = true; document.addEventListener('app:font-change', () => window.__rankNameCenter && window.__rankNameCenter()); }
+    }
     // rank rail — قبل "حاكم": تدرّج عمودي (10 رتب + معاينة حاكم). عند بلوغ "حاكم": يختفي العمودي ويظهر تدرّج أفقي (20 مستوى، كل مستوى خط)
     const rail = document.getElementById('rank-rail');
     let railExpanded = false;
@@ -5528,28 +5604,34 @@
     }
     const railCompact = !rank.governor && !railExpanded;
     rail.classList.toggle('gov-mode', !!rank.governor || railCompact);
+    rail.classList.toggle('rail-compact', railCompact);
     if(railCompact){
       // عرض أقل: نفس شكل حاكم الأفقي، لكن الدوائر = المستويات
       const cur = lv.level, frac = lv.pct / 100;
       const start = Math.max(1, cur - 1);
       const slots = [start-1, start, start+1, start+2, start+3];
       const curIdx = slots.indexOf(cur);
+      // قبل المستوى 1 لا يوجد شيء: نضيّق الخانة الفارغة يمين دائرة المستوى 1 ونلغي التلاشي من اليمين
+      const EMPTY_W = 0.35;
+      const firstEmpty = slots[0] < 1;
+      const unitsBefore = i => (firstEmpty ? (i === 0 ? 0 : EMPTY_W + (i - 1)) : i);
+      const totalUnits = firstEmpty ? EMPTY_W + slots.length - 1 : slots.length;
       let steps = '';
       slots.forEach((g, i) => {
         const edge = (i === 0 || i === slots.length-1) ? ' edge' : '';
-        if(g < 1){ steps += `<div class="gov-step empty${edge}"></div>`; return; }
+        if(g < 1){ steps += `<div class="gov-step empty${edge}" style="flex:${EMPTY_W}"></div>`; return; }
         const cls = g < cur ? 'done' : (g === cur ? 'active' : '');
         steps += `<div class="gov-step ${cls}${edge}"><div class="gov-dot"></div><div class="gov-num">${g}</div></div>`;
       });
-      const lineStart = slots[0] < 1 ? 30 : 0;
-      const fillEnd = Math.min(100, ((curIdx + 0.5 + frac) / slots.length) * 100);
+      const lineStart = firstEmpty ? ((unitsBefore(1) + 0.5) / totalUnits) * 100 : 0;
+      const fillEnd = Math.min(100, ((unitsBefore(curIdx) + 0.5 + frac) / totalUnits) * 100);
       const fillW = Math.max(0, fillEnd - lineStart);
       rail.innerHTML = `
         <div class="gov-head">
           <div class="gov-name">${rank.name}</div>
           <div class="stars">${insigniaSvg({stars:rank.tierIndex+1}, 'var(--accent)')}</div>
         </div>
-        <div class="gov-window">
+        <div class="gov-window${firstEmpty ? ' first-empty' : ''}">
           <div class="gov-inner">
             <div class="gov-line" style="right:${lineStart}%"></div>
             <div class="gov-line-fill" style="right:${lineStart}%; width:${fillW}%"></div>
@@ -5557,6 +5639,7 @@
           </div>
         </div>
         <div class="range" style="margin-top:10px">المستوى ${cur} · ${formatXp(lv.floorXp)} – ${formatXp(lv.nextXp)} XP</div>`;
+      centerRankNameY();
     }else if(rank.governor){
       // في عداد الرتب: كل 10 مستويات = نقطة واحدة. نافذة: 3 نقاط كاملة + نقطة نصف مخفية ضبابية يمين ويسار
       const gi = govGroupFromXp(xp);
@@ -5588,6 +5671,7 @@
           </div>
         </div>
         <div class="range" style="margin-top:10px">${formatXp(gMinXp)} – ${formatXp(gMaxXp)} XP</div>`;
+      centerRankNameY();
     }else{
       const baseRows = RANK_TIERS.map((t, i) => {
         const range = tierXpRange(i);
@@ -5994,7 +6078,7 @@
       <div class="skill-top">
         <div>
           <div class="skill-name">${escapeHtml(s.name)}</div>
-          <div class="skill-cat"><button class="track-chip ${s.track ? '' : 'none'}" type="button" data-skill-track="${s.id}">${s.track ? 'مسار: ' + trackNameOf(s.track) : 'حدّد المسار'}</button></div>
+          <div class="skill-cat"><button class="track-chip ${itemTracks(s).length ? '' : 'none'}" type="button" data-skill-track="${s.id}">${itemTracks(s).length ? 'مسار: ' + itemTrackNames(s) : 'حدّد المسار'}</button></div>
         </div>
         <div>
           <div class="skill-hours">${formatXp(s.minutes)}<span> دقيقة</span></div>
@@ -6032,36 +6116,50 @@
 
 
   // ---------- المسار: اختيار عند الإضافة + تعديل لاحقًا ----------
-  function mountPathGrid(gridId, errId){
-    const g = document.getElementById(gridId), st = { key:null };
+  function mountPathGrid(gridId, errId, multi){
+    const g = document.getElementById(gridId), st = { keys:[] };
     g.innerHTML = activeTracks().map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
     g.addEventListener('click', (e) => {
       const o = e.target.closest('.diff-opt'); if(!o) return;
-      g.querySelectorAll('.diff-opt').forEach(x => x.classList.toggle('selected', x === o));
-      st.key = o.dataset.key;
+      const k = o.dataset.key;
+      if(multi){ const i = st.keys.indexOf(k); if(i >= 0) st.keys.splice(i, 1); else st.keys.push(k); o.classList.toggle('selected', i < 0); }
+      else { g.querySelectorAll('.diff-opt').forEach(x => x.classList.toggle('selected', x === o)); st.keys = [k]; }
       document.getElementById(errId).style.display = 'none';
     });
-    return { get:() => st.key, reset:() => { st.key = null; g.querySelectorAll('.diff-opt').forEach(x => x.classList.remove('selected')); document.getElementById(errId).style.display = 'none'; } };
+    return { get:() => st.keys[0] || null, getAll:() => st.keys.slice(), reset:() => { st.keys = []; g.querySelectorAll('.diff-opt').forEach(x => x.classList.remove('selected')); document.getElementById(errId).style.display = 'none'; },
+      set:(ks) => { st.keys = (ks || []).slice(); g.querySelectorAll('.diff-opt').forEach(x => x.classList.toggle('selected', st.keys.includes(x.dataset.key))); document.getElementById(errId).style.display = 'none'; } };
   }
-  const skillPath = mountPathGrid('skill-track-grid', 'skill-track-err');
+  const skillPath = mountPathGrid('skill-track-grid', 'skill-track-err', true);
   const projectPath = mountPathGrid('project-track-grid', 'project-track-err');
-  const synPath = mountPathGrid('syn-track-grid', 'syn-track-err');
+  const synPath = mountPathGrid('syn-track-grid', 'syn-track-err', true);
 
   const trackEditOverlay = document.getElementById('track-edit-overlay');
   let trackEditCb = null;
-  function askTrack(title, sub, current, cb){
+  let trackEditMulti = false;
+  function askTrack(title, sub, current, cb, multi){
     document.getElementById('track-edit-title').textContent = title;
     document.getElementById('track-edit-sub').textContent = sub || '';
-    document.querySelectorAll('#track-edit-grid .diff-opt').forEach(o => o.classList.toggle('selected', o.dataset.key === current));
+    const cur = Array.isArray(current) ? current : (current ? [current] : []);
+    trackEditMulti = !!multi;
+    document.querySelectorAll('#track-edit-grid .diff-opt').forEach(o => o.classList.toggle('selected', cur.includes(o.dataset.key)));
+    document.getElementById('confirm-track-edit-btn').style.display = multi ? '' : 'none';
     trackEditCb = cb;
     trackEditOverlay.classList.add('show');
   }
   document.getElementById('track-edit-grid').innerHTML = activeTracks().map(t => `<div class="diff-opt" data-key="${t.key}"><div class="name">${t.name}</div></div>`).join('');
   document.getElementById('track-edit-grid').addEventListener('click', (e) => {
     const o = e.target.closest('.diff-opt'); if(!o) return;
+    if(trackEditMulti){ o.classList.toggle('selected'); return; }
     const cb = trackEditCb; trackEditCb = null;
     trackEditOverlay.classList.remove('show');
     if(cb) cb(o.dataset.key);
+  });
+  document.getElementById('confirm-track-edit-btn').addEventListener('click', () => {
+    const ks = [...document.querySelectorAll('#track-edit-grid .diff-opt.selected')].map(o => o.dataset.key);
+    if(!ks.length) return;
+    const cb = trackEditCb; trackEditCb = null;
+    trackEditOverlay.classList.remove('show');
+    if(cb) cb(ks);
   });
   function closeTrackEdit(){ trackEditCb = null; trackEditOverlay.classList.remove('show'); }
   document.getElementById('cancel-track-edit-btn').addEventListener('click', closeTrackEdit);
@@ -6070,7 +6168,7 @@
   document.getElementById('skills-list').addEventListener('click', (e) => {
     const b = e.target.closest('[data-skill-track]'); if(!b) return;
     const s = (state.skills || []).find(x => x.id === b.dataset.skillTrack); if(!s) return;
-    askTrack('مسار المهارة', s.name + ' — الاكسبي القادم يُحسب على هذا المسار.', s.track, (k) => { s.track = k; render(); saveState(); });
+    askTrack('مسار المهارة', s.name + ' — الاكسبي القادم يُحسب على هذه المسارات (يمكن اختيار أكثر من مسار، ويُوزَّع بينها بالتساوي).', itemTracks(s), (ks) => { s.tracks = ks; s.track = ks[0]; render(); saveState(); }, true);
   });
   document.getElementById('projects-list').addEventListener('click', (e) => {
     const b = e.target.closest('[data-project-track]'); if(!b) return;
@@ -6080,7 +6178,7 @@
   document.getElementById('syndromes-list').addEventListener('click', (e) => {
     const b = e.target.closest('[data-syn-track]'); if(!b) return;
     const s = (state.syndromes || []).find(x => x.id === b.dataset.synTrack); if(!s) return;
-    askTrack('مسار المتلازمة', (s.name || 'المتلازمة') + ' — التجاوز والزلّات القادمة تُحسب على هذا المسار.', s.track, (k) => { s.track = k; render(); saveState(); });
+    askTrack('مسار المتلازمة', (s.name || 'المتلازمة') + ' — التجاوز والزلّات القادمة تُحسب على هذه المسارات (يمكن اختيار أكثر من مسار، ويُوزَّع بينها بالتساوي).', itemTracks(s), (ks) => { s.tracks = ks; s.track = ks[0]; render(); saveState(); }, true);
   });
 
   function openSkillModal(){
@@ -6255,7 +6353,7 @@
     openPicker({
       title:'اختر المتلازمة', sub:'لأي متلازمة هذه العادة؟',
       empty:'لا توجد متلازمات بعد — أضف متلازمة من صفحة المتلازمات أولًا.',
-      items: state.syndromes.map(x => ({id:x.id, name:synLabel(x), meta:x.track ? trackNameOf(x.track) : ''})),
+      items: state.syndromes.map(x => ({id:x.id, name:synLabel(x), meta:itemTrackNames(x)})),
       onPick: id => { const x = state.syndromes.find(y => y.id === id); if(!x) return; closePicker(); openSynHabitModal({synId:x.id, synName:synLabel(x)}); },
       onBack
     });
@@ -6308,7 +6406,7 @@
     ensureSkills();
     state.skills.push({
       id: 'sk' + Date.now() + '_' + (taskCounter++),
-      name, track: skillPath.get(), minutes: 0, createdTs: Date.now()
+      name, track: skillPath.get(), tracks: skillPath.getAll(), minutes: 0, createdTs: Date.now()
     });
     // update the UI immediately — don't make the modal wait on the network/storage save
     render();
@@ -6350,12 +6448,12 @@
     addSkillMinutes(skill, n);
     const xpGain = skillXp(n, skill);
     state.xp += xpGain;
-    recordTask({
+    recordSkillXp(skill, {
       id: 't' + Date.now() + '_' + (taskCounter++),
       name: `تسجيل دقائق: ${skill.name}`,
-      desc: `${n} دقيقة · ${trackNameOf(skill.track)}`,
-      xp: xpGain, diffKey:'skill', diffName:'مهارة', trackKey: skill.track || '', trackName: trackNameOf(skill.track), createdTs:Date.now(), ts: Date.now()
-    });
+      desc: `${n} دقيقة · ${itemTrackNames(skill)}`,
+      diffKey:'skill', diffName:'مهارة', createdTs:Date.now(), ts: Date.now()
+    }, xpGain);
     // update the UI immediately — don't make the button wait on the network/storage save
     render();
     saveState();
@@ -6364,6 +6462,12 @@
 
   // 60 دقيقة = skillHourXp (يتناسب مع مستوى مسار المهارة)، والدقائق الأقل بالتناسب
   function skillXp(minutes, skill){ return Math.round(minutes * skillHourXp(skill) / 60); }
+  // يسجّل اكسبي المهارة: مسار واحد = سجل واحد، وأكثر من مسار = سجل لكل مسار بحصته
+  function recordSkillXp(skill, base, total){
+    const tks = itemTracks(skill);
+    if(tks.length < 2){ recordTask({...base, xp:total, trackKey:tks[0] || '', trackName:trackNameOf(tks[0])}); return; }
+    splitEvenXp(total, tks.length).forEach((x, i) => { if(x) recordTask({...base, id:base.id + '_k' + i, splitOf:base.id, xp:x, trackKey:tks[i], trackName:trackNameOf(tks[i])}); });
+  }
   function addSkillMinutes(skill, n){
     skill.minutes = (skill.minutes || 0) + n;
     const awards = [['masteryAwarded', 100 * 60, 'skill'], ['proAwarded', 1000 * 60, 'skill-pro']];
@@ -6399,12 +6503,12 @@
     const removed = removeSkillMinutes(skill, n);
     const xpLoss = skillXp(removed, skill);
     state.xp = Math.max(0, state.xp - xpLoss);
-    recordTask({
+    recordSkillXp(skill, {
       id: 't' + Date.now() + '_' + (taskCounter++),
       name: `إنقاص دقائق: ${skill.name}`,
-      desc: `${removed} دقيقة · ${trackNameOf(skill.track)}`,
-      xp: -xpLoss, diffKey:'skill', diffName:'مهارة', trackKey: skill.track || '', trackName: trackNameOf(skill.track), createdTs:Date.now(), ts: Date.now()
-    });
+      desc: `${removed} دقيقة · ${itemTrackNames(skill)}`,
+      diffKey:'skill', diffName:'مهارة', createdTs:Date.now(), ts: Date.now()
+    }, -xpLoss);
     render();
     saveState();
   });
@@ -6684,9 +6788,9 @@
     const head = syns.map(s => `
       <th><div class="syn-col">
         <button class="syn-col-del" type="button" data-syn-del="${s.id}" aria-label="حذف المتلازمة">×</button>
+        <button class="syn-col-edit" type="button" data-syn-edit="${s.id}" aria-label="تعديل المتلازمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
         <div class="syn-col-icon">${synIconSvg(s.icon)}</div>
         ${s.name ? `<div class="syn-col-name">${escapeHtml(s.name)}</div>` : ''}
-        <button class="track-chip syn-col-track ${s.track ? '' : 'none'}" type="button" data-syn-track="${s.id}">${s.track ? trackNameOf(s.track) : 'حدّد المسار'}</button>
       </div></th>`).join('');
     const rows = days.map(d => {
       const key = synKey(d);
@@ -7046,17 +7150,22 @@
     synIconSelected = b.dataset.synIcon;
     buildSynIconGrid();
   });
-  function openSyndromeModal(){
-    document.getElementById('syndrome-name').value = '';
+  let synEditId = null;   // معرّف المتلازمة عند التعديل، null عند الإضافة
+  function openSyndromeModal(editId){
+    const syn = typeof editId === 'string' ? (state.syndromes || []).find(s => s.id === editId) : null;
+    synEditId = syn ? syn.id : null;
+    document.getElementById('syndrome-modal-title').textContent = syn ? 'تعديل المتلازمة' : 'إضافة متلازمة';
+    document.getElementById('confirm-syndrome-btn').textContent = syn ? 'حفظ التعديل' : 'إضافة المتلازمة';
+    document.getElementById('syndrome-name').value = syn ? (syn.name || '') : '';
     document.getElementById('syndrome-name-err').style.display = 'none';
-    synPath.reset();
-    synIconSelected = SYN_ICONS[0].key;
+    if(syn) synPath.set(itemTracks(syn)); else synPath.reset();
+    synIconSelected = syn && syn.icon ? syn.icon : SYN_ICONS[0].key;
     buildSynIconGrid();
     syndromeOverlay.classList.add('show');
   }
   function closeSyndromeModal(){ syndromeOverlay.classList.remove('show'); }
 
-  document.getElementById('open-syndrome-btn').addEventListener('click', openSyndromeModal);
+  document.getElementById('open-syndrome-btn').addEventListener('click', () => openSyndromeModal());
   createWizard({
     overlay:'syndrome-overlay', dots:'syn-add-wiz-dots', next:'syn-add-next-btn', confirm:'confirm-syndrome-btn', cancel:'cancel-syndrome-btn',
     labels:['الاسم والرمز','المسار'],
@@ -7074,7 +7183,12 @@
     const name = document.getElementById('syndrome-name').value.trim();
     if(!synPath.get()){ document.getElementById('syn-track-err').style.display = 'block'; return; }
     ensureSyndromes();
-    state.syndromes.push({ id: 'syn' + Date.now() + '_' + (taskCounter++), name, icon: synIconSelected, track: synPath.get(), logs: {}, createdTs: Date.now() });
+    const editing = synEditId && state.syndromes.find(s => s.id === synEditId);
+    if(editing){
+      editing.name = name; editing.icon = synIconSelected; editing.track = synPath.get(); editing.tracks = synPath.getAll();
+      synEditId = null; render(); closeSyndromeModal(); saveState(); return;
+    }
+    state.syndromes.push({ id: 'syn' + Date.now() + '_' + (taskCounter++), name, icon: synIconSelected, track: synPath.get(), tracks: synPath.getAll(), logs: {}, createdTs: Date.now() });
     render();
     closeSyndromeModal();
     saveState();
@@ -7094,9 +7208,10 @@
     document.querySelectorAll('#syn-desire-grid .diff-opt').forEach(o => o.classList.toggle('selected', Number(o.dataset.desire) === shown));
     document.querySelectorAll('#syn-result-grid .diff-opt').forEach(o => o.classList.toggle('selected', o.dataset.result === synEntry.result));
     const pv = document.getElementById('syn-xp-preview');
-    if(syn && syn.track){
+    if(syn && itemTracks(syn).length){
       pv.style.display = '';
-      pv.textContent = `${SYN_DESIRE_NAMES[synDesireKey(shown)]}: ✓ تجاوز +${formatXp(synOvercomeXp(shown, syn.track))} XP · ✕ زلّة −${formatXp(synSlipXp(shown, syn.track))} XP — مسار ${trackNameOf(syn.track)}`;
+      const stks = itemTracks(syn);
+      pv.textContent = `${SYN_DESIRE_NAMES[synDesireKey(shown)]}: ✓ تجاوز +${formatXp(synOvercomeXp(shown, stks))} XP · ✕ زلّة −${formatXp(synSlipXp(shown, stks))} XP — ${stks.length > 1 ? 'مسارات' : 'مسار'} ${itemTrackNames(syn)}${stks.length > 1 ? ' (يُوزَّع بالتساوي)' : ''}`;
     } else pv.style.display = 'none';
   }
   let synLogAll = false;   // false: آخر تسجيلين · true: كل تسجيلات اليوم
@@ -7135,8 +7250,8 @@
     ensureSyndromes();
     const syn = state.syndromes.find(s => s.id === synId);
     if(!syn) return;
-    if(!syn.track){   // متلازمة قديمة بلا مسار: نحدّد المسار أولًا ثم نفتح التسجيل
-      askTrack('حدّد مسار المتلازمة', (syn.name || 'المتلازمة') + ' — يُحسب التجاوز والزلّة على المسار المختار.', null, (k) => { syn.track = k; render(); saveState(); openSynEntry(synId, key); });
+    if(!itemTracks(syn).length){   // متلازمة قديمة بلا مسار: نحدّد المسار أولًا ثم نفتح التسجيل
+      askTrack('حدّد مسار المتلازمة', (syn.name || 'المتلازمة') + ' — يُحسب التجاوز والزلّة على المسارات المختارة.', [], (ks) => { syn.tracks = ks; syn.track = ks[0]; render(); saveState(); openSynEntry(synId, key); }, true);
       return;
     }
     synEntry = { synId, key, desire: null, result: null };
@@ -7184,21 +7299,28 @@
     if(synEntry.result){
       const ev = { slip: synEntry.result === 'slip', ts: Date.now() };
       ev.id = 'synev_' + ev.ts + '_' + Math.random().toString(36).slice(2, 6);
-      const tk = syn.track, tkName = trackNameOf(tk), des = day.desire;
+      const tks = itemTracks(syn), tk = tks[0], tkName = itemTrackNames(syn), des = day.desire;
       ev.desire = des;
       let xpShown = 0;
       if(ev.slip){
         // الزلّة: خصم يتناسب مع مستوى المسار، ويزيد كلما قلّت الرغبة (نفور) ويقلّ مع الرغبة القوية
         if(!state.penalties) state.penalties = [];
-        const amount = synSlipXp(des, tk);
-        const deductedAmount = Math.min(state.xp, amount);
-        const trackDeductedAmount = Math.min(getTrackXP(tk), deductedAmount);
-        state.penalties.push({ id: ev.id + '_' + tk, synEv: ev.id, name: 'زلّة متلازمة', amount, deductedAmount, trackKey: tk, trackName: tkName, trackDeductedAmount, reason: 'زلّة متلازمة', ts: ev.ts, restored: false });
-        state.xp = Math.max(0, state.xp - deductedAmount);
+        const amounts = splitEvenXp(synSlipXp(des, tks), tks.length);   // أكثر من مسار: الخصم يُوزَّع بالتساوي
+        let left = state.xp;
+        tks.forEach((k, i) => {
+          const amount = amounts[i], deductedAmount = Math.min(left, amount);
+          left -= deductedAmount;
+          const trackDeductedAmount = Math.min(getTrackXP(k), deductedAmount);
+          state.penalties.push({ id: ev.id + '_' + k, synEv: ev.id, name: 'زلّة متلازمة', amount, deductedAmount, trackKey: k, trackName: trackNameOf(k), trackDeductedAmount, reason: 'زلّة متلازمة', ts: ev.ts, restored: false });
+        });
+        state.xp = Math.max(0, left);
       } else {
         // التجاوز: اكسبي يتناسب مع مستوى المسار، ويزيد كلما اشتدّت الرغبة التي تجاوزتها
-        xpShown = synOvercomeXp(des, tk);
-        recordTask({ id: ev.id, synEv: ev.id, name: 'تجاوز متلازمة', desc: `تجاوز متلازمة · ${SYN_DESIRE_NAMES[synDesireKey(des)]}`, xp: xpShown, trackKey: tk, trackName: tkName, ts: ev.ts, done: true });
+        xpShown = synOvercomeXp(des, tks);
+        const sdesc = `تجاوز متلازمة · ${SYN_DESIRE_NAMES[synDesireKey(des)]}`;
+        if(tks.length > 1){
+          splitEvenXp(xpShown, tks.length).forEach((x, i) => { if(x) recordTask({ id: ev.id + '_k' + i, splitOf: ev.id, synEv: ev.id, name: 'تجاوز متلازمة', desc: sdesc, xp: x, trackKey: tks[i], trackName: trackNameOf(tks[i]), ts: ev.ts, done: true }); });
+        } else recordTask({ id: ev.id, synEv: ev.id, name: 'تجاوز متلازمة', desc: sdesc, xp: xpShown, trackKey: tk, trackName: tkName, ts: ev.ts, done: true });
         state.xp += xpShown;
       }
       day.events.push(ev);
@@ -7277,6 +7399,8 @@
     }
     const cell = e.target.closest('[data-syn-cell]');
     if(cell && !cell.disabled){ openSynEntry(cell.dataset.synCell, cell.dataset.synDay); return; }
+    const edit = e.target.closest('[data-syn-edit]');
+    if(edit){ ensureSyndromes(); openSyndromeModal(edit.dataset.synEdit); return; }
     const del = e.target.closest('[data-syn-del]');
     if(del){
       ensureSyndromes();
@@ -7503,7 +7627,7 @@
     document.getElementById('confirm-skill-task-btn').textContent = skillConfirmText;
     document.getElementById('skill-task-target').textContent = ' — ' + s.name;
     document.getElementById('skill-task-name').value = '';
-    document.getElementById('skill-task-cat').textContent = trackNameOf(s.track) || '—';
+    document.getElementById('skill-task-cat').textContent = itemTrackNames(s) || '—';
     document.getElementById('skill-task-minutes').value = '';
     setSkillTimeMode('fixed');
     skillTaskOverlay.classList.add('show');
@@ -7515,7 +7639,7 @@
     openPicker({
       title:'اختر المهارة', sub:'على أي مهارة تعمل؟',
       empty:'لا توجد مهارات بعد — أضف مهارة من صفحة التقدم ← المهارات.',
-      items: state.skills.map(s => ({id:s.id, name:s.name, meta:`${s.track ? trackNameOf(s.track) + ' · ' : ''}${formatXp(s.minutes)} دقيقة`})),
+      items: state.skills.map(s => ({id:s.id, name:s.name, meta:`${itemTracks(s).length ? itemTrackNames(s) + ' · ' : ''}${formatXp(s.minutes)} دقيقة`})),
       onPick: onDone, onBack
     });
   }
@@ -7588,14 +7712,17 @@
     if(!skill || minutes < 1){ task.done = false; task.doneDayKey = null; return; }
     task.minutes = minutes;
     task.xp = skillXp(minutes, skill);
-    task.trackKey = skill.track || '';
-    task.trackName = trackNameOf(skill.track);
+    const tks = itemTracks(skill);
+    task.trackKey = tks[0] || '';
+    task.trackName = itemTrackNames(skill);
     task.desc = `${minutes} دقيقة · ${skill.name}`;
     task.ts = Date.now();
     addSkillMinutes(skill, minutes);
     if(task.habitId) habitTaskDone(task);
     state.xp += task.xp;
-    recordTask(task);
+    if(tks.length > 1){
+      splitEvenXp(task.xp, tks.length).forEach((x, i) => { if(x) recordTask({...task, id:task.id + '_k' + i, splitOf:task.id, xp:x, trackKey:tks[i], trackName:trackNameOf(tks[i])}); });
+    } else recordTask(task);
     showCelebration('أنجزت المهمة!', `أُضيفت ${minutes} دقيقة إلى "${skill.name}"`, task.xp);
   }
   function confirmOpenSkillTask(task){
@@ -7811,6 +7938,12 @@
     el.style.fontFamily = `'${n.font}', 'Tajawal', sans-serif`;
     el.style.fontSize = n.size + 'px';
     el.style.fontWeight = n.bold ? '700' : '400';
+    // أميري له فراغ علوي كبير في تصميم الخط: نرفع النص للأعلى فقط
+    // (ارتفاع السطر يبقى كما هو حتى تبقى المسافة السفلية والمسافة بين الأسطر بلا تغيير)
+    el.style.lineHeight = '';
+    // مقدار الرفع لكل خط (أميري ورقعة فيهم فراغ علوي أكبر)
+    const TOP_TRIM = { 'Amiri':'-0.6em', 'Aref Ruqaa':'-0.4em', 'Tajawal':'-0.25em', 'Cairo':'-0.25em', 'Reem Kufi':'-0.25em' };
+    el.style.marginTop = TOP_TRIM[n.font] || '-0.25em';
     $('note-bold').setAttribute('aria-pressed', String(!!n.bold));
     // المسافة تحت الكتابة تتناسب مع حجم الخط
     el.parentElement.style.paddingBottom = n.text.trim() ? Math.round(n.size * 0.1) + 'px' : '';
@@ -7838,6 +7971,61 @@
 })();
 </script>
 
+<script>
+// خط الموقع بالكامل (يُحفظ على هذا الجهاز مثل نمط الألوان)
+(function(){
+  const KEY = 'lifeup-site-font', sel = document.getElementById('site-font-select');
+  const ok = f => /^(Tajawal|Cairo|Amiri|Aref Ruqaa|Reem Kufi)$/.test(f || '');
+  const MKEY = 'lifeup-site-font-m';
+  const SAMPLE = 'نظام الحياة والتقدّم في المهام اليومية 123';
+  // قياس الخط: عرض وارتفاع نص عربي، ونسبة ex، وارتفاع السطر الطبيعي
+  function measure(font){
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `100px '${font}'`;
+    const m = ctx.measureText(SAMPLE);
+    const h = (m.actualBoundingBoxAscent || 0) + (m.actualBoundingBoxDescent || 0);
+    const d = document.createElement('div');
+    d.style.cssText = `position:absolute;visibility:hidden;left:-9999px;top:0;font-family:'${font}';font-size:100px;font-size-adjust:none;line-height:normal;width:1ex;white-space:nowrap;`;
+    d.textContent = 'ن';
+    document.documentElement.appendChild(d);   // خارج body حتى لا تؤثر عليه قواعد خط الموقع
+    const ex = d.getBoundingClientRect().width / 100, lh = d.getBoundingClientRect().height / 100;
+    d.remove();
+    return { w: m.width, h, ex, lh };
+  }
+  let token = 0;
+  async function calibrate(f){
+    const my = ++token, r = document.documentElement;
+    try{ await Promise.all([document.fonts.load(`100px 'Tajawal'`, SAMPLE), document.fonts.load(`100px '${f}'`, SAMPLE)]); }catch(e){}
+    if(my !== token) return;
+    const base = measure('Tajawal'), cur = measure(f);
+    if(!cur.w || !cur.ex || !base.w) return;
+    // معامل التكبير/التصغير: متوسط هندسي لنسبة العرض ونسبة الارتفاع حتى يتساوى حجم النص طولًا وعرضًا
+    const rw = base.w / cur.w, rh = (base.h && cur.h) ? base.h / cur.h : rw;
+    const k = Math.min(1.5, Math.max(0.65, Math.sqrt(rw * rh)));
+    const fsa = (cur.ex * k).toFixed(4), lh = base.lh.toFixed(3);
+    r.style.setProperty('--site-fsa', fsa);
+    r.style.setProperty('--site-lh', lh);
+    try{ localStorage.setItem(MKEY, JSON.stringify({ f, fsa, lh })); }catch(e){}
+    requestAnimationFrame(() => document.dispatchEvent(new Event('app:font-change')));
+  }
+  function apply(f){
+    const r = document.documentElement;
+    if(!ok(f) || f === 'Tajawal'){
+      token++;
+      r.removeAttribute('data-site-font'); ['--site-font','--site-fsa','--site-lh'].forEach(v => r.style.removeProperty(v)); f = 'Tajawal';
+      requestAnimationFrame(() => document.dispatchEvent(new Event('app:font-change')));
+    } else {
+      r.setAttribute('data-site-font', f); r.style.setProperty('--site-font', `'${f}'`);
+      calibrate(f);
+    }
+    sel.value = f;
+  }
+  let cur = 'Tajawal'; try{ cur = localStorage.getItem(KEY) || 'Tajawal'; }catch(e){}
+  apply(cur);
+  sel.addEventListener('change', () => { apply(sel.value); try{ localStorage.setItem(KEY, sel.value); }catch(e){} });
+  window.addEventListener('storage', e => { if(e.key === KEY) apply(e.newValue); });
+})();
+</script>
 <script>
 // نوافذ الصورة والكتابة تحت البروفايل (زر واحد لكل منهما في الإعدادات)
 (function(){
