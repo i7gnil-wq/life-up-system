@@ -236,13 +236,13 @@
   .app-nav-item.active{color:var(--accent-ink);background:linear-gradient(180deg,rgba(var(--accent-rgb),.13),rgba(var(--accent-rgb),.045));box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.14)}
   .app-nav-icon{width:23px;height:23px;display:grid;place-items:center}.app-nav-icon svg{width:21px;height:21px}
   .app-nav-item.active .app-nav-icon svg{filter:drop-shadow(0 0 6px rgba(var(--accent-rgb),.45))}
-  @media(max-width:560px){body.app-active{padding-bottom:82px}.app-bottom-nav{bottom:7px;border-radius:18px;padding:5px}.app-nav-item{min-height:56px;font-size:9.5px}.app-nav-icon{width:22px;height:22px}#dashboard-view,#habits-view,#skills-view,#syndromes-view,#projects-view{padding-bottom:125px}}
+  @media(max-width:560px){body.app-active{padding-bottom:82px}.app-bottom-nav{bottom:7px;border-radius:18px;padding:5px}.app-nav-item{min-height:56px;font-size:9.5px}.app-nav-icon{width:22px;height:22px}#dashboard-view,#habits-view,#skills-view,#syndromes-view,#projects-view,#trackers-view{padding-bottom:125px}}
 
   /* ---------- APP ---------- */
   #app{display:none; position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:18px 18px 60px;}
   /* مساحة أمان أسفل المحتوى حتى لا تغطيه قائمة التنقل الثابتة */
   #dashboard-view{padding-bottom:110px;}
-  #habits-view,#skills-view,#syndromes-view,#projects-view{padding-bottom:110px;}
+  #habits-view,#skills-view,#syndromes-view,#projects-view,#trackers-view{padding-bottom:110px;}
   header.topbar{
     display:flex; align-items:center; justify-content:space-between;
     padding:10px 4px 20px; flex-wrap:wrap; gap:12px;
@@ -1139,6 +1139,49 @@
   .syn-entry-row .x{background:transparent;border:none;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:0 2px;}
   .syn-entry-row .x:hover{color:var(--accent-2-ink);}
   .syn-legend{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:10.5px;color:var(--muted);}
+  /* ملاحظات وهدف + متابعات */
+  .syn-cell{position:relative;}
+  .syn-cell.has-note::after{content:'';position:absolute;top:3px;left:3px;width:5px;height:5px;border-radius:50%;background:var(--accent-ink);}
+  #syndrome-goal,#tracker-goal,#syn-entry-note,#trk-entry-note{width:100%;min-height:72px;resize:vertical;box-sizing:border-box;background:rgba(var(--ov-rgb),0.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;font-size:13px;line-height:1.7;}
+  #syndrome-goal:focus,#tracker-goal:focus,#syn-entry-note:focus,#trk-entry-note:focus{outline:none;border-color:var(--olive-accent);box-shadow:0 0 0 3px var(--cyan-dim);}
+  .goal-line{font-size:12px;line-height:1.7;color:var(--accent-ink);border:1px dashed rgba(var(--accent-rgb),.45);border-radius:10px;padding:7px 10px;margin:0 0 12px;white-space:pre-wrap;word-break:break-word;}
+  .goal-line b{font-weight:800;}
+  .goal-box{border:1px dashed rgba(var(--accent-rgb),.45);border-radius:12px;padding:9px 11px;margin:0 0 12px;}
+  .goal-box .gl-head{font-size:11.5px;font-weight:800;color:var(--accent-ink);margin-bottom:7px;line-height:1.6;}
+  .goal-row{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:6px;}
+  .goal-row .gl-t{min-width:58px;font-weight:700;}
+  .goal-row .gl-bar{flex:1;height:6px;border-radius:4px;background:rgba(var(--ov-rgb),0.08);overflow:hidden;}
+  .goal-row .gl-bar i{display:block;height:100%;background:var(--olive-accent);border-radius:4px;}
+  .goal-row .gl-n{min-width:34px;text-align:left;color:var(--muted);font-family:'Tajawal';font-size:11px;}
+  .goal-row.done .gl-t,.goal-row.done .gl-n{color:var(--accent-ink);}
+  .syn-col-goal{font-size:9.5px;color:var(--accent-ink);font-family:'Tajawal';font-weight:800;margin-top:1px;}
+  .goals-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px;min-height:26px;}
+  .goals-empty{font-size:11px;color:var(--muted);}
+  .goal-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--accent);background:rgba(var(--accent-rgb),.12);color:var(--accent-ink);border-radius:999px;font-size:12px;font-weight:700;}
+  .goal-chip button{background:transparent;border:none;color:inherit;font-size:15px;line-height:1;cursor:pointer;padding:0 2px;}
+  .goals-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .goals-presets button{min-width:42px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(var(--ov-rgb),0.04);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+  .goals-presets button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);color:var(--accent-ink);}
+  .goals-add{display:flex;gap:8px;}
+  .goals-add input{flex:1;min-width:0;}
+  .goals-add .btn{padding:8px 14px;}
+  .goals-hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px;}
+  .trk-sym{width:20px;height:20px;display:block;}
+  .syn-legend .trk-sym{width:13px;height:13px;}
+  .syn-cell.st-full{border-color:var(--accent);background:rgba(var(--accent-rgb),0.24);color:var(--accent-ink);}
+  .syn-cell.st-most{border-color:var(--accent);background:rgba(var(--accent-rgb),0.13);color:var(--accent-ink);}
+  .syn-cell.st-least{border-color:rgba(var(--accent-2-rgb),0.55);background:rgba(var(--accent-2-rgb),0.07);color:var(--accent-2-ink);}
+  .syn-cell.st-none{border-color:var(--accent-2);background:rgba(var(--accent-2-rgb),0.16);color:var(--accent-2-ink);}
+  .trk-status-grid .diff-opt{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px 6px;}
+  .trk-status-grid .diff-opt .name{display:flex;align-items:center;gap:6px;font-weight:700;}
+  .trk-status-grid .diff-opt .trk-sym{width:18px;height:18px;flex-shrink:0;}
+  #trk-entry-icon{display:inline-flex;vertical-align:middle;color:var(--accent-ink);}
+  #trk-entry-icon svg{width:28px;height:28px;}
+  .trk-notebook-btn{background:transparent;border:none;color:var(--accent-ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer;text-decoration:underline;padding:6px 0 0;}
+  #trk-notebook-list{max-height:220px;overflow-y:auto;margin:8px 0 0;}
+  #trk-notebook-list .syn-entry-row{flex-direction:column;align-items:stretch;gap:3px;}
+  #trk-notebook-list .nb-date{font-size:10.5px;color:var(--muted);font-weight:700;}
+  #trk-notebook-list .nb-text{white-space:pre-wrap;word-break:break-word;line-height:1.7;}
 
   /* ---------- syndromes: monthly report ---------- */
   :root{--synr-slip:var(--muted);--synr-slip-rgb:var(--muted-rgb);}
@@ -1860,7 +1903,7 @@
   <!-- quick nav: skills & syndromes & projects (own box, separate from tracks) -->
   <div class="panel log-panel" id="progress-sections-panel">
     <div class="corner tl"></div><div class="corner br"></div>
-    <div class="panel-title"><span class="bar"></span> المهارات والمتلازمات والمشاريع</div>
+    <div class="panel-title"><span class="bar"></span> المهارات والمتلازمات والمشاريع والمتابعة</div>
     <p class="queue-desc">افتح واجهة كل قسم لإدارة عناصره وخياراته الخاصة.</p>
     <div class="quick-nav-grid">
       <button class="quick-nav-card qn-full" id="open-projects-view-btn" type="button">
@@ -1884,6 +1927,14 @@
         <span class="qn-text">
           <span class="qn-name">متلازمات</span>
           <span class="qn-count" id="qn-syndromes-count">0 متلازمة</span>
+        </span>
+        <span class="qn-arrow">‹</span>
+      </button>
+      <button class="quick-nav-card qn-full" id="open-trackers-view-btn" type="button">
+        <span class="qn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8.5 4V2.5M15.5 4V2.5"/><path d="m8 15 2.2 2.2L16 12"/></svg></span>
+        <span class="qn-text">
+          <span class="qn-name">متابعات</span>
+          <span class="qn-count" id="qn-trackers-count">0 عادة</span>
         </span>
         <span class="qn-arrow">‹</span>
       </button>
@@ -1994,6 +2045,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M7.5 16v-3.5M12 16V8.5M16.5 16v-5.5"/></svg>
       </button>
       <span class="syn-report-word">الشهر</span>
+    </div>
+  </div>
+
+  <!-- ================= TRACKERS VIEW ================= -->
+  <div id="trackers-view" style="display:none;">
+    <button class="btn btn-ghost back-btn" id="trackers-back-btn">→ رجوع للوحة الرئيسية</button>
+    <div class="panel log-panel">
+      <div class="corner tl"></div><div class="corner br"></div>
+      <div class="panel-title"><span class="bar"></span> متابعات</div>
+      <p class="queue-desc">أضف عادة جديدة تريد ترسيخها، وسجّل كل يوم هل فعلتها كاملة أو أكثرها أو أقلها أو لم تفعلها، مع دفتر لملاحظاتك. كل تسجيل يكسبك XP على مسار العادة.</p>
+      <button class="btn add-task-btn" id="open-tracker-btn" style="margin-bottom:14px;"><svg class="icon-inline" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> إضافة عادة للمتابعة</button>
+      <div id="trackers-list"><div class="log-empty">لا توجد عادات للمتابعة بعد — أضف أول عادة.</div></div>
     </div>
   </div>
 
@@ -2538,6 +2601,11 @@
       <div class="field-err" id="syndrome-name-err">اكتب اسم المتلازمة.</div>
     </div>
     <div class="field">
+      <label>أهداف صغيرة (اختياري)</label>
+      <div id="syndrome-goals"></div>
+      <div class="goals-hint">اختر عدد أيام تريد بلوغها، ويُحسب تقدّمك تلقائيًا من أيام التجاوز (يوم فيه تجاوز دون زلّة).</div>
+    </div>
+    <div class="field">
       <label>الرمز</label>
       <div class="syn-icon-grid" id="syn-icon-grid"></div>
     </div>
@@ -2559,6 +2627,7 @@
   <div class="modal">
     <h2><span id="syn-entry-icon"></span> <span id="syn-entry-name"></span></h2>
     <p class="sub" id="syn-entry-day"></p>
+    <div class="goal-box" id="syn-entry-goal" style="display:none;"></div>
     <div class="syn-entry-list" id="syn-desire-fixed"></div>
     <div class="field">
       <label>تقييم الرغبة (مرة واحدة في اليوم)</label>
@@ -2571,7 +2640,7 @@
       </div>
       <div class="syn-desire-hint"><span>نفور قوي</span><span>عادي</span><span>رغبة شديدة</span></div>
       <div class="penalty-task-hint" id="syn-desire-locked" style="display:none;">سُجّلت رغبة هذا اليوم ولا يمكن تسجيل غيرها. احذفها من القائمة بالأعلى إن أردت تغييرها.</div>
-      <div class="field-err" id="syn-desire-err">اختر مدى الرغبة أو النتيجة (زلّة / تجاوز).</div>
+      <div class="field-err" id="syn-desire-err">اختر مدى الرغبة أو النتيجة (زلّة / تجاوز) أو اكتب ملاحظة.</div>
     </div>
     <div class="field">
       <label>النتيجة (اختياري — يمكن إضافة أكثر من مرة)</label>
@@ -2582,11 +2651,70 @@
       <div class="penalty-task-hint" id="syn-xp-preview" style="display:none;"></div>
       <div class="field-err" id="syn-result-err">اختر هل تجاوزتها أو زللت.</div>
     </div>
+    <div class="field">
+      <label>ملاحظات (اختياري)</label>
+      <textarea id="syn-entry-note" maxlength="1500" placeholder="اكتب ملاحظاتك عن هذا اليوم..."></textarea>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="cancel-syn-entry-btn">إلغاء</button>
       <button class="btn btn-primary" id="confirm-syn-entry-btn">تأكيد</button>
     </div>
     <div class="syn-entry-list" id="syn-entry-list" style="margin:14px 0 0;"></div>
+  </div>
+</div>
+
+<!-- ================= ADD / EDIT TRACKER ================= -->
+<div class="modal-overlay" id="tracker-overlay">
+  <div class="modal">
+    <h2 id="tracker-modal-title">إضافة عادة للمتابعة</h2>
+    <p class="sub">اكتب اسم العادة الجديدة وحدّد أهدافًا صغيرة لها، واختر رمزًا — ثم سجّل كل يوم هل فعلتها.</p>
+    <div class="field">
+      <label>اسم العادة</label>
+      <input type="text" id="tracker-name" maxlength="40" placeholder="مثال: قراءة 10 صفحات، المشي، الاستيقاظ المبكر...">
+      <div class="field-err" id="tracker-name-err">اكتب اسم العادة.</div>
+    </div>
+    <div class="field">
+      <label>أهداف صغيرة (اختياري)</label>
+      <div id="tracker-goals"></div>
+      <div class="goals-hint">اختر عدد أيام تريد بلوغها، ويُحسب تقدّمك تلقائيًا من الأيام التي سجّلت فيها «فعلته» أو «فعلت أكثره» أو «فعلت أقله».</div>
+    </div>
+    <div class="field">
+      <label>الرمز</label>
+      <div class="syn-icon-grid" id="trk-icon-grid"></div>
+    </div>
+    <div class="field">
+      <label>المسار (يمكن اختيار أكثر من مسار)</label>
+      <div class="diff-grid path-grid" id="trk-track-grid"></div>
+      <div class="field-err" id="trk-track-err">اختر مسار العادة.</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-tracker-btn">إلغاء</button>
+      <button class="btn btn-primary" id="confirm-tracker-btn">إضافة العادة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TRACKER DAY ENTRY ================= -->
+<div class="modal-overlay" id="trk-entry-overlay">
+  <div class="modal">
+    <h2><span id="trk-entry-icon"></span> <span id="trk-entry-name"></span></h2>
+    <p class="sub" id="trk-entry-day"></p>
+    <div class="goal-box" id="trk-entry-goal" style="display:none;"></div>
+    <div class="field">
+      <label>هل فعلتها؟ (اضغط على الخيار المحدد مرة أخرى لإلغائه)</label>
+      <div class="diff-grid trk-status-grid" id="trk-status-grid"></div>
+    </div>
+    <div class="penalty-task-hint" id="trk-xp-preview" style="display:none;"></div>
+    <div class="field">
+      <label>دفتر الملاحظات</label>
+      <textarea id="trk-entry-note" maxlength="1500" placeholder="اكتب ما تريد تذكّره عن هذا اليوم..."></textarea>
+      <button type="button" class="trk-notebook-btn" id="trk-notebook-btn">عرض كل ملاحظات هذه العادة</button>
+      <div class="syn-entry-list" id="trk-notebook-list"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancel-trk-entry-btn">إلغاء</button>
+      <button class="btn btn-primary" id="confirm-trk-entry-btn">حفظ</button>
+    </div>
   </div>
 </div>
 
@@ -2785,6 +2913,20 @@
         <div>
           <div class="u-title">تعديل المتلازمة.</div>
           <div class="u-desc">زر تعديل بجانب زر الحذف في عمود كل متلازمة لتغيير اسمها ورمزها ومسارها، وصار الجدول يعرض الرمز والاسم فقط بدون المسارات.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">8</span>
+        <div>
+          <div class="u-title">متابعات.</div>
+          <div class="u-desc">خانة رابعة في الإحصائيات بنفس فكرة المتلازمات لكن للعادات الجديدة: تسجّل كل يوم «فعلته» أو «فعلت أكثره» أو «فعلت أقله» أو «لم أفعله»، مع دفتر ملاحظات لكل يوم.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">9</span>
+        <div>
+          <div class="u-title">هدف وملاحظات.</div>
+          <div class="u-desc">صار للمتلازمة وللمتابعة أهداف صغيرة (3 أيام، 7 أيام، 30 يومًا... أو أي عدد) تضيفها عند الإضافة أو التعديل، وتقدّمك نحوها يُحسب تلقائيًا ويظهر في نافذة تسجيل اليوم وتحت اسم العمود. وفي نافذة تسجيل يوم المتلازمة حقل ملاحظات.</div>
         </div>
       </li>
     </ul>
@@ -3172,7 +3314,7 @@
   const SYN_DESIRE_NAMES = {5:'رغبة قوية', 4:'رغبة', 3:'عادي', 2:'نفور', 1:'نفور قوي'};
   function synDayOf(s, key){
     const v = s.logs && s.logs[key];
-    return v && Array.isArray(v.events) ? v : { desire: null, events: [] };
+    return v && Array.isArray(v.events) ? v : { desire: null, events: [], note: '' };
   }
   function synDesireSvg(n){
     const k = SYN_DESIRE_NAMES[n] ? Number(n) : 3;
@@ -3225,9 +3367,11 @@
     });
   }
   function ensureSyndromes(){
+    ensureTrackers();
     if(!Array.isArray(state.syndromes)) state.syndromes = [];
     delete state.syndrome;
     state.syndromes.forEach(s => {
+      s.goals = cleanGoals(s.goals); delete s.goal;
       // ترحيل من النظام القديم (تحدي 90 يوم): نحتفظ بالاسم فقط
       ['day','tasks','history','relapses','completed'].forEach(k => { delete s[k]; });
       if(!SYN_ICONS.some(i => i.key === s.icon)) s.icon = SYN_EMOJI_MAP[s.icon] || SYN_ICONS[0].key;
@@ -3235,6 +3379,7 @@
       // كل يوم: {desire: مدى رغبة واحد أو null، events: [زلّات وتجاوزات متعددة]}
       Object.keys(s.logs).forEach(k => {
         const v = s.logs[k];
+        const note = v && typeof v.note === 'string' ? v.note : '';
         let day;
         if(Array.isArray(v)){
           const withD = v.filter(e => e && Number.isFinite(e.desire));
@@ -3245,7 +3390,99 @@
         } else if(v && typeof v === 'object'){
           day = { desire: Number.isFinite(v.desire) ? v.desire : null, events: typeof v.slip === 'boolean' ? [{ slip: v.slip }] : [] };
         } else day = { desire: null, events: [] };
-        if(day.desire === null && !day.events.length) delete s.logs[k]; else s.logs[k] = day;
+        day.note = note;
+        if(day.desire === null && !day.events.length && !note) delete s.logs[k]; else s.logs[k] = day;
+      });
+    });
+  }
+  // ---------- أهداف صغيرة (عدد أيام) للمتلازمات والمتابعات ----------
+  function synGoalCount(sn){   // أيام التجاوز: يوم فيه تجاوز واحد على الأقل بلا أي زلّة
+    return Object.keys(sn.logs || {}).filter(k => { const ev = (sn.logs[k] && sn.logs[k].events) || []; return ev.some(e => !e.slip) && !ev.some(e => e.slip); }).length;
+  }
+  function trkGoalCount(t){    // أيام «فعلته» و«فعلت أكثره» و«فعلت أقله» (غير «لم أفعله»)
+    return Object.keys(t.logs || {}).filter(k => ['full','most','least'].includes(t.logs[k].status)).length;
+  }
+  function cleanGoals(arr){
+    const seen = new Set();
+    return (Array.isArray(arr) ? arr : []).map(g => ({ id: 'g' + Math.floor(Number(g && g.days)), days: Math.floor(Number(g && g.days)) }))
+      .filter(g => g.days >= 1 && g.days <= 3650 && !seen.has(g.days) && seen.add(g.days)).sort((a, b) => a.days - b.days);
+  }
+  const dayWord = n => n === 1 ? 'يوم' : 'أيام';
+  function goalBoxHtml(goals, n, unit){
+    if(!goals || !goals.length) return '';
+    return `<div class="gl-head">أهداف صغيرة — ${unit}: ${n}</div>` + goals.map(g => {
+      const done = n >= g.days, pct = Math.min(100, Math.round(n / g.days * 100));
+      return `<div class="goal-row${done ? ' done' : ''}"><span class="gl-t">${done ? '✓ ' : ''}${g.days} ${dayWord(g.days)}</span><div class="gl-bar"><i style="width:${pct}%"></i></div><span class="gl-n">${Math.min(n, g.days)}/${g.days}</span></div>`;
+    }).join('');
+  }
+  function goalsTitleAttr(goals, n){
+    if(!goals || !goals.length) return '';
+    return ` title="${escapeHtml('الأهداف: ' + goals.map(g => `${g.days} ${dayWord(g.days)} (${Math.min(n, g.days)}/${g.days})`).join('، '))}"`;
+  }
+  function goalMini(goals, n){
+    if(!goals || !goals.length) return '';
+    const next = goals.find(g => n < g.days);
+    return `<div class="syn-col-goal">${next ? n + '/' + next.days : '✓'}</div>`;
+  }
+  function makeGoalsField(id){
+    const box = document.getElementById(id);
+    let list = [];
+    box.innerHTML = `<div class="goals-chips"></div><div class="goals-presets">${[3,7,14,30,60,90].map(n => `<button type="button" data-g="${n}">${n}</button>`).join('')}</div><div class="goals-add"><input type="number" min="1" max="3650" inputmode="numeric" placeholder="عدد أيام آخر"><button type="button" class="btn btn-ghost">إضافة</button></div>`;
+    const chips = box.querySelector('.goals-chips'), inp = box.querySelector('input');
+    const paint = () => {
+      list.sort((a, b) => a - b);
+      chips.innerHTML = list.length ? list.map(n => `<span class="goal-chip">${n} ${dayWord(n)}<button type="button" data-rm="${n}" aria-label="حذف">×</button></span>`).join('') : '<span class="goals-empty">لا توجد أهداف بعد</span>';
+      box.querySelectorAll('.goals-presets button').forEach(b => b.classList.toggle('on', list.includes(Number(b.dataset.g))));
+    };
+    const addCustom = () => { const n = Math.floor(Number(inp.value)); if(n >= 1 && n <= 3650 && !list.includes(n)) list.push(n); inp.value = ''; paint(); };
+    box.addEventListener('click', e => {
+      const pr = e.target.closest('[data-g]');
+      if(pr){ const n = Number(pr.dataset.g); list = list.includes(n) ? list.filter(x => x !== n) : [...list, n]; paint(); return; }
+      const rm = e.target.closest('[data-rm]');
+      if(rm){ list = list.filter(x => x !== Number(rm.dataset.rm)); paint(); return; }
+      if(e.target.closest('.goals-add button')) addCustom();
+    });
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); addCustom(); } });
+    paint();
+    return {
+      get(){ if(inp.value) addCustom(); return cleanGoals(list.map(d => ({ days: d }))); },
+      set(gs){ list = cleanGoals(gs).map(g => g.days); inp.value = ''; paint(); }
+    };
+  }
+  // ---------- متابعات (عادات جديدة) ----------
+  const TRK_ICONS = [
+    { key:'sun', name:'صباح', svg:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
+    { key:'moon', name:'نوم', svg:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>' },
+    { key:'pen', name:'كتابة', svg:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>' },
+    { key:'dumbbell', name:'رياضة', svg:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>' },
+    { key:'leaf', name:'طبيعة', svg:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/>' }
+  ];
+  const TRK_STATUS = { full:'فعلته', most:'فعلت أكثره', least:'فعلت أقله', none:'لم أفعله' };
+  function trkIconSvg(key){
+    const ic = TRK_ICONS.find(x => x.key === key) || TRK_ICONS[0];
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic.svg}</svg>`;
+  }
+  // رموز الحالة: دائرة ممتلئة بعلامة ✓ (كامل) · ¾ دائرة (أكثره) · ¼ دائرة (أقله) · دائرة بعلامة ✕ (لم أفعله)
+  function trkStatusSvg(k){
+    const head = '<svg class="trk-sym" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    const ring = '<circle cx="12" cy="12" r="9" fill="none" stroke-width="2"/>';
+    if(k === 'full') return head + '<circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="M7.8 12.4l2.8 2.8 5.6-6" fill="none" stroke="var(--panel)" stroke-width="2.4"/></svg>';
+    if(k === 'most') return head + ring + '<path d="M12 12V3a9 9 0 1 1-9 9z" fill="currentColor" stroke="none"/></svg>';
+    if(k === 'least') return head + ring + '<path d="M12 12V3a9 9 0 0 1 9 9z" fill="currentColor" stroke="none"/></svg>';
+    return head + ring + '<path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" fill="none" stroke-width="2.2"/></svg>';
+  }
+  function ensureTrackers(){
+    if(!state) return;
+    if(!Array.isArray(state.trackers)) state.trackers = [];
+    state.trackers.forEach(t => {
+      if(!TRK_ICONS.some(i => i.key === t.icon)) t.icon = TRK_ICONS[0].key;
+      t.goals = cleanGoals(t.goals); delete t.goal;
+      if(!t.logs || typeof t.logs !== 'object') t.logs = {};
+      Object.keys(t.logs).forEach(k => {
+        const v = t.logs[k] || {};
+        const st = TRK_STATUS[v.status] ? v.status : null;
+        const note = typeof v.note === 'string' ? v.note : '';
+        if(!st && !note) delete t.logs[k]; else t.logs[k] = { status: st, note, evId: st && v.evId ? v.evId : null };
       });
     });
   }
@@ -3509,7 +3746,7 @@
     err.style.display='none';
 
     const newCode = code();
-    state = { name, code:newCode, xp:0, tasks:[], pending:[], mainTasks:[], mainTasksDay:mainDayKey(), taskListMode:'main', penalties:[], skills:[], syndromes:[], achievements:[], habits:[] };
+    state = { name, code:newCode, xp:0, tasks:[], pending:[], mainTasks:[], mainTasksDay:mainDayKey(), taskListMode:'main', penalties:[], skills:[], syndromes:[], trackers:[], achievements:[], habits:[] };
     ensureSkills();
     ensureSyndromes();
     await saveState();
@@ -3665,7 +3902,7 @@
       settingsSavedTag.classList.remove('show');
       closeSettingsModal();
       // الرجوع للشاشة الرئيسية بعد الحفظ
-      ['habits-view','skills-view','syndromes-view','projects-view'].forEach(id => {
+      ['habits-view','skills-view','syndromes-view','projects-view','trackers-view'].forEach(id => {
         const v = document.getElementById(id);
         if(v) v.style.display = 'none';
       });
@@ -4422,7 +4659,7 @@
   mainNavItems.forEach(btn => {
     btn.addEventListener('click', () => {
       // If a sub-view is open, close it before switching the main tab.
-      [habitsView, skillsView, syndromesView, projectsView, ...document.querySelectorAll('.task-box-view')].forEach(v => { if(v) v.style.display='none'; });
+      [habitsView, skillsView, syndromesView, projectsView, document.getElementById('trackers-view'), ...document.querySelectorAll('.task-box-view')].forEach(v => { if(v) v.style.display='none'; });
       applyMainPage(btn.dataset.mainPage, true, true);
       if(btn.dataset.mainPage === 'profile') maybeShowGovernorCelebration();
     });
@@ -4852,6 +5089,7 @@
       penalties: [],
       skills: keepSkills, // skills are preserved across the reset
       syndromes: [],
+      trackers: [],
       achievements: keepAchievements, // achievements are preserved across the reset
       habits: [],
       projects: [],
@@ -6015,6 +6253,10 @@
     renderSyndromes();
     document.getElementById('qn-syndromes-count').textContent = `${state.syndromes.length} متلازمة`;
 
+    // متابعات
+    renderTrackers();
+    document.getElementById('qn-trackers-count').textContent = `${state.trackers.length} عادة`;
+
     // projects
     renderProjects();
     document.getElementById('qn-projects-count').textContent = `${state.projects.length} مشروع`;
@@ -6793,19 +7035,20 @@
       return;
     }
     const head = syns.map(s => `
-      <th><div class="syn-col">
+      <th><div class="syn-col"${goalsTitleAttr(s.goals, synGoalCount(s))}>
         <button class="syn-col-del" type="button" data-syn-del="${s.id}" aria-label="حذف المتلازمة">×</button>
         <button class="syn-col-edit" type="button" data-syn-edit="${s.id}" aria-label="تعديل المتلازمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
         <div class="syn-col-icon">${synIconSvg(s.icon)}</div>
         ${s.name ? `<div class="syn-col-name">${escapeHtml(s.name)}</div>` : ''}
+        ${goalMini(s.goals, synGoalCount(s))}
       </div></th>`).join('');
     const rows = days.map(d => {
       const key = synKey(d);
       const future = d.getTime() > today.getTime();
       const cells = syns.map(s => {
         const it = synDayOf(s, key);
-        const cls = (it.desire !== null || it.events.length) ? 'has' : '';
-        const inner = it.desire !== null ? `<span class="desire">${synDesireSvg(it.desire)}</span>` : (it.events.length ? '•' : '·');
+        const cls = ((it.desire !== null || it.events.length || it.note) ? 'has' : '') + (it.note ? ' has-note' : '');
+        const inner = it.desire !== null ? `<span class="desire">${synDesireSvg(it.desire)}</span>` : (it.events.length ? '•' : (it.note ? '✎' : '·'));
         return `<td><button class="syn-cell ${cls}" type="button" data-syn-cell="${s.id}" data-syn-day="${key}" ${future ? 'disabled' : ''}>${inner}</button></td>`;
       }).join('');
       return `<tr><th class="syn-day ${key === todayKey ? 'today' : ''}"><div class="syn-day-name">${SYN_DAY_NAMES[d.getDay()]}</div><div class="syn-day-date">${d.getDate()}/${d.getMonth()+1}</div></th>${cells}</tr>`;
@@ -7144,7 +7387,247 @@
 
   });
 
+// ---------- متابعات ----------
+  const trackersView = document.getElementById('trackers-view');
+  function openTrackersView(){
+    dashboardView.style.display = 'none';
+    trackersView.style.display = 'block';
+    render();
+  }
+  function closeTrackersView(){
+    trackersView.style.display = 'none';
+    dashboardView.style.display = 'block';
+    applyMainPage(currentMainPage, false, false);
+    render();
+  }
+  document.getElementById('open-trackers-view-btn').addEventListener('click', openTrackersView);
+  document.getElementById('trackers-back-btn').addEventListener('click', closeTrackersView);
+
+  let trkWeekOffset = 0;
+  function trkWeekDays(){
+    const t = new Date(); t.setHours(0,0,0,0);
+    const back = (t.getDay() + 2) % 7;              // الأسبوع يبدأ الجمعة
+    const start = new Date(t); start.setDate(t.getDate() - back + trkWeekOffset * 7);
+    return Array.from({length:7}, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
+  }
+  function trkDayOf(t, key){
+    const v = t.logs && t.logs[key];
+    return v ? { status: v.status || null, note: v.note || '' } : { status: null, note: '' };
+  }
+  function renderTrackers(){
+    const el = document.getElementById('trackers-list');
+    if(!el || !state) return;
+    ensureTrackers();
+    const trks = state.trackers;
+    const days = trkWeekDays();
+    const today = new Date(); today.setHours(0,0,0,0);
+    const todayKey = synKey(today);
+    const fmt = d => d.toLocaleDateString('ar', {day:'numeric', month:'short'});
+    const nav = `
+      <div class="syn-week-nav">
+        <button type="button" data-trk-week="-1" ${trkWeekOffset <= -SYN_MAX_WEEKS_BACK ? 'disabled' : ''}>→ السابق</button>
+        <button type="button" class="syn-week-label" data-trk-week="0">${fmt(days[0])} – ${fmt(days[6])}</button>
+        ${trkWeekOffset < 0 ? '<button type="button" data-trk-week="1">التالي ←</button>' : ''}
+      </div>`;
+    if(!trks.length){
+      el.innerHTML = nav + '<div class="log-empty">لا توجد عادات للمتابعة بعد — أضف أول عادة.</div>';
+      return;
+    }
+    const head = trks.map(t => `
+      <th><div class="syn-col"${goalsTitleAttr(t.goals, trkGoalCount(t))}>
+        <button class="syn-col-del" type="button" data-trk-del="${t.id}" aria-label="حذف العادة">×</button>
+        <button class="syn-col-edit" type="button" data-trk-edit="${t.id}" aria-label="تعديل العادة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+        <div class="syn-col-icon">${trkIconSvg(t.icon)}</div>
+        <div class="syn-col-name">${escapeHtml(t.name)}</div>
+        ${goalMini(t.goals, trkGoalCount(t))}
+      </div></th>`).join('');
+    const rows = days.map(d => {
+      const key = synKey(d);
+      const future = d.getTime() > today.getTime();
+      const cells = trks.map(t => {
+        const it = trkDayOf(t, key);
+        const cls = (it.status ? 'st-' + it.status : '') + (it.note ? ' has-note' : '') + (!it.status && it.note ? ' has' : '');
+        const inner = it.status ? trkStatusSvg(it.status) : (it.note ? '✎' : '·');
+        return `<td><button class="syn-cell ${cls}" type="button" data-trk-cell="${t.id}" data-trk-day="${key}" ${future ? 'disabled' : ''}>${inner}</button></td>`;
+      }).join('');
+      return `<tr><th class="syn-day ${key === todayKey ? 'today' : ''}"><div class="syn-day-name">${SYN_DAY_NAMES[d.getDay()]}</div><div class="syn-day-date">${d.getDate()}/${d.getMonth()+1}</div></th>${cells}</tr>`;
+    }).join('');
+    el.innerHTML = nav + `
+      <div class="syn-table-wrap">
+        <table class="syn-table">
+          <thead><tr><th class="syn-day"></th>${head}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <div class="syn-legend">${Object.keys(TRK_STATUS).map(k => `<span>${trkStatusSvg(k)}${TRK_STATUS[k]}</span>`).join('')}</div>`;
+  }
+
+  // ---- إضافة/تعديل عادة ----
+  const trkGoalsField = makeGoalsField('tracker-goals');
+  const trkPath = mountPathGrid('trk-track-grid', 'trk-track-err', true);
+  const trackerOverlay = document.getElementById('tracker-overlay');
+  const trkIconGrid = document.getElementById('trk-icon-grid');
+  let trkIconSelected = TRK_ICONS[0].key, trkEditId = null;
+  function buildTrkIconGrid(){
+    trkIconGrid.innerHTML = TRK_ICONS.map(ic => `<button type="button" class="syn-icon-opt ${ic.key === trkIconSelected ? 'selected' : ''}" data-trk-icon="${ic.key}" title="${ic.name}" aria-label="${ic.name}">${trkIconSvg(ic.key)}</button>`).join('');
+  }
+  trkIconGrid.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-trk-icon]'); if(!b) return;
+    trkIconSelected = b.dataset.trkIcon; buildTrkIconGrid();
+  });
+  function openTrackerModal(editId){
+    ensureTrackers();
+    const t = typeof editId === 'string' ? state.trackers.find(x => x.id === editId) : null;
+    trkEditId = t ? t.id : null;
+    document.getElementById('tracker-modal-title').textContent = t ? 'تعديل العادة' : 'إضافة عادة للمتابعة';
+    document.getElementById('confirm-tracker-btn').textContent = t ? 'حفظ التعديل' : 'إضافة العادة';
+    document.getElementById('tracker-name').value = t ? t.name : '';
+    trkGoalsField.set(t ? t.goals : []);
+    if(t) trkPath.set(itemTracks(t)); else trkPath.reset();
+    document.getElementById('tracker-name-err').style.display = 'none';
+    trkIconSelected = t ? t.icon : TRK_ICONS[0].key;
+    buildTrkIconGrid();
+    trackerOverlay.classList.add('show');
+  }
+  function closeTrackerModal(){ trackerOverlay.classList.remove('show'); }
+  document.getElementById('open-tracker-btn').addEventListener('click', () => openTrackerModal());
+  document.getElementById('cancel-tracker-btn').addEventListener('click', closeTrackerModal);
+  trackerOverlay.addEventListener('click', (e) => { if(e.target === trackerOverlay) closeTrackerModal(); });
+  document.getElementById('tracker-name').addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('confirm-tracker-btn').click(); } });
+  document.getElementById('confirm-tracker-btn').addEventListener('click', () => {
+    const name = document.getElementById('tracker-name').value.trim();
+    const goals = trkGoalsField.get();
+    if(!name){ document.getElementById('tracker-name-err').style.display = 'block'; return; }
+    if(!trkPath.get()){ document.getElementById('trk-track-err').style.display = 'block'; return; }
+    ensureTrackers();
+    const editing = trkEditId && state.trackers.find(x => x.id === trkEditId);
+    if(editing){ editing.name = name; editing.goals = goals; editing.icon = trkIconSelected; editing.track = trkPath.get(); editing.tracks = trkPath.getAll(); }
+    else state.trackers.push({ id: 'trk' + Date.now() + '_' + (taskCounter++), name, goals, icon: trkIconSelected, track: trkPath.get(), tracks: trkPath.getAll(), logs: {}, createdTs: Date.now() });
+    trkEditId = null;
+    closeTrackerModal();
+    render();
+    saveState();
+  });
+
+  // ---- تسجيل يوم: فعلته / أكثره / أقله / لم أفعله + دفتر ملاحظات ----
+  const trkEntryOverlay = document.getElementById('trk-entry-overlay');
+  const trkStatusGrid = document.getElementById('trk-status-grid');
+  trkStatusGrid.innerHTML = Object.keys(TRK_STATUS).map(k => `<div class="diff-opt" data-status="${k}"><div class="name">${trkStatusSvg(k)}${TRK_STATUS[k]}</div></div>`).join('');
+  let trkEntry = null;   // {id, key, status}
+  function trkEntryTrk(){ return trkEntry && state.trackers.find(x => x.id === trkEntry.id); }
+  // اكسبي المتابعة: «فعلته» بوزن التجاوز العادي، و«أكثره» ثلاثة أرباعه، و«أقله» 40٪ منه، و«لم أفعله» بلا خصم
+  const TRK_XP_F = { full:1, most:0.75, least:0.4 };
+  function trkStatusXp(st, tks){ return TRK_XP_F[st] ? xpFromWeight(SYN_OVERCOME_W[3] * TRK_XP_F[st], tks) : 0; }
+  function trkRevoke(evId){
+    if(!evId) return;
+    const awarded = (state.tasks || []).filter(x => x.trkEv === evId).reduce((a, x) => a + (Number(x.xp) || 0), 0);
+    state.tasks = (state.tasks || []).filter(x => x.trkEv !== evId);
+    removeTaskLogById(evId);
+    state.xp = Math.max(0, state.xp - awarded);
+  }
+  function paintTrkEntry(){
+    trkStatusGrid.querySelectorAll('.diff-opt').forEach(o => o.classList.toggle('selected', o.dataset.status === trkEntry.status));
+    const t = trkEntryTrk(), pv = document.getElementById('trk-xp-preview'), tks = t ? itemTracks(t) : [];
+    if(t && tks.length){
+      pv.style.display = '';
+      pv.textContent = `فعلته +${formatXp(trkStatusXp('full', tks))} · أكثره +${formatXp(trkStatusXp('most', tks))} · أقله +${formatXp(trkStatusXp('least', tks))} XP — ${tks.length > 1 ? 'مسارات' : 'مسار'} ${itemTrackNames(t)}${tks.length > 1 ? ' (يُوزَّع بالتساوي)' : ''}`;
+    } else pv.style.display = 'none';
+  }
+  function renderTrkNotebook(){
+    const t = trkEntryTrk(), box = document.getElementById('trk-notebook-list');
+    if(!t){ box.innerHTML = ''; return; }
+    const keys = Object.keys(t.logs).filter(k => t.logs[k].note).sort().reverse();
+    box.innerHTML = keys.length ? keys.map(k => {
+      const [y, m, d] = k.split('-').map(Number), dt = new Date(y, m - 1, d);
+      const st = t.logs[k].status;
+      return `<div class="syn-entry-row"><div class="nb-date">${SYN_DAY_NAMES[dt.getDay()]} · ${dt.toLocaleDateString('ar', {day:'numeric', month:'long', year:'numeric'})}${st ? ' · ' + TRK_STATUS[st] : ''}</div><div class="nb-text">${escapeHtml(t.logs[k].note)}</div></div>`;
+    }).join('') : '<div class="syn-entry-title">لا توجد ملاحظات محفوظة بعد.</div>';
+  }
+  function openTrkEntry(id, key){
+    ensureTrackers();
+    const t = state.trackers.find(x => x.id === id); if(!t) return;
+    if(!itemTracks(t).length){   // متابعة قديمة بلا مسار: نحدّد المسار أولًا
+      askTrack('حدّد مسار العادة', t.name + ' — يُحسب إنجاز العادة على المسارات المختارة.', [], (ks) => { t.tracks = ks; t.track = ks[0]; render(); saveState(); openTrkEntry(id, key); }, true);
+      return;
+    }
+    const day = trkDayOf(t, key);
+    trkEntry = { id, key, status: day.status };
+    const [y, m, d] = key.split('-').map(Number), date = new Date(y, m - 1, d);
+    document.getElementById('trk-entry-icon').innerHTML = trkIconSvg(t.icon);
+    document.getElementById('trk-entry-name').textContent = t.name;
+    document.getElementById('trk-entry-day').textContent = SYN_DAY_NAMES[date.getDay()] + ' · ' + date.toLocaleDateString('ar', {day:'numeric', month:'long'}) + (itemTracks(t).length ? ' · ' + itemTrackNames(t) : '');
+    const gEl = document.getElementById('trk-entry-goal');
+    gEl.innerHTML = goalBoxHtml(t.goals, trkGoalCount(t), 'أيام الفعل');
+    gEl.style.display = (t.goals || []).length ? '' : 'none';
+    document.getElementById('trk-entry-note').value = day.note;
+    document.getElementById('trk-notebook-list').innerHTML = '';
+    document.getElementById('trk-notebook-btn').textContent = 'عرض كل ملاحظات هذه العادة';
+    paintTrkEntry();
+    trkEntryOverlay.classList.add('show');
+  }
+  function closeTrkEntry(){ trkEntryOverlay.classList.remove('show'); trkEntry = null; }
+  document.getElementById('cancel-trk-entry-btn').addEventListener('click', closeTrkEntry);
+  trkEntryOverlay.addEventListener('click', (e) => { if(e.target === trkEntryOverlay) closeTrkEntry(); });
+  trkStatusGrid.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-status]'); if(!o || !trkEntry) return;
+    trkEntry.status = trkEntry.status === o.dataset.status ? null : o.dataset.status;
+    paintTrkEntry();
+  });
+  document.getElementById('trk-notebook-btn').addEventListener('click', () => {
+    const box = document.getElementById('trk-notebook-list'), btn = document.getElementById('trk-notebook-btn');
+    if(box.innerHTML){ box.innerHTML = ''; btn.textContent = 'عرض كل ملاحظات هذه العادة'; }
+    else { renderTrkNotebook(); btn.textContent = 'إخفاء الملاحظات'; }
+  });
+  document.getElementById('confirm-trk-entry-btn').addEventListener('click', () => {
+    const t = trkEntryTrk(); if(!t) return closeTrkEntry();
+    const note = document.getElementById('trk-entry-note').value.trim(), status = trkEntry.status;
+    const prev = t.logs[trkEntry.key] || {}, changed = (prev.status || null) !== status;
+    let evId = changed ? null : (prev.evId || null), gained = 0, tkNames = itemTrackNames(t);
+    if(changed){
+      trkRevoke(prev.evId);
+      const tks = itemTracks(t), xp = trkStatusXp(status, tks);
+      if(xp > 0){
+        const ts = Date.now();
+        evId = 'trkev_' + ts + '_' + Math.random().toString(36).slice(2, 6);
+        const desc = t.name + ' · ' + TRK_STATUS[status];
+        if(tks.length > 1) splitEvenXp(xp, tks.length).forEach((x, i) => { if(x) recordTask({ id: evId + '_k' + i, splitOf: evId, trkEv: evId, name: 'متابعة عادة', desc, xp: x, trackKey: tks[i], trackName: trackNameOf(tks[i]), ts, done: true }); });
+        else recordTask({ id: evId, trkEv: evId, name: 'متابعة عادة', desc, xp, trackKey: tks[0], trackName: tkNames, ts, done: true });
+        state.xp += xp; gained = xp;
+      }
+    }
+    if(!status && !note) delete t.logs[trkEntry.key]; else t.logs[trkEntry.key] = { status, note, evId };
+    closeTrkEntry();
+    render();
+    saveState();
+    if(gained) showCelebration('أحسنت!', tkNames, gained);
+  });
+
+  document.getElementById('trackers-list').addEventListener('click', (e) => {
+    const wk = e.target.closest('[data-trk-week]');
+    if(wk && !wk.disabled){
+      const v = Number(wk.dataset.trkWeek);
+      trkWeekOffset = v === 0 ? 0 : Math.max(-SYN_MAX_WEEKS_BACK, Math.min(0, trkWeekOffset + v));
+      renderTrackers();
+      return;
+    }
+    const cell = e.target.closest('[data-trk-cell]');
+    if(cell && !cell.disabled){ openTrkEntry(cell.dataset.trkCell, cell.dataset.trkDay); return; }
+    const edit = e.target.closest('[data-trk-edit]');
+    if(edit){ openTrackerModal(edit.dataset.trkEdit); return; }
+    const del = e.target.closest('[data-trk-del]');
+    if(del){
+      ensureTrackers();
+      const t = state.trackers.find(x => x.id === del.dataset.trkDel); if(!t) return;
+      openBoxConfirm('حذف العادة؟', 'سيُحذف عمود «' + t.name + '» مع كل سجله وملاحظاته.', async () => {
+        state.trackers = state.trackers.filter(x => x.id !== t.id);
+        render();
+        await saveState();
+      });
+    }
+  });
+
 // ---------- syndromes ----------
+  const synGoalsField = makeGoalsField('syndrome-goals');
   const syndromeOverlay = document.getElementById('syndrome-overlay');
   const synIconGrid = document.getElementById('syn-icon-grid');
   let synIconSelected = SYN_ICONS[0].key;
@@ -7164,6 +7647,7 @@
     document.getElementById('syndrome-modal-title').textContent = syn ? 'تعديل المتلازمة' : 'إضافة متلازمة';
     document.getElementById('confirm-syndrome-btn').textContent = syn ? 'حفظ التعديل' : 'إضافة المتلازمة';
     document.getElementById('syndrome-name').value = syn ? (syn.name || '') : '';
+    synGoalsField.set(syn ? syn.goals : []);
     document.getElementById('syndrome-name-err').style.display = 'none';
     if(syn) synPath.set(itemTracks(syn)); else synPath.reset();
     synIconSelected = syn && syn.icon ? syn.icon : SYN_ICONS[0].key;
@@ -7175,9 +7659,9 @@
   document.getElementById('open-syndrome-btn').addEventListener('click', () => openSyndromeModal());
   createWizard({
     overlay:'syndrome-overlay', dots:'syn-add-wiz-dots', next:'syn-add-next-btn', confirm:'confirm-syndrome-btn', cancel:'cancel-syndrome-btn',
-    labels:['الاسم والرمز','المسار'],
-    subs:['اختر رمزًا للمتلازمة، واكتب اسمها إن أحببت.','اختر مسار المتلازمة — التجاوز والزلّة يُحسبان على هذا المسار حسب مدى الرغبة أو النفور.'],
-    steps:()=>[[document.getElementById('syndrome-name').closest('.field'),synIconGrid.closest('.field')],[document.getElementById('syn-track-grid').closest('.field')]],
+    labels:['الاسم والهدف','المسار'],
+    subs:['اختر رمزًا للمتلازمة، واكتب اسمها وحدّد أهدافًا صغيرة إن أحببت.','اختر مسار المتلازمة — التجاوز والزلّة يُحسبان على هذا المسار حسب مدى الرغبة أو النفور.'],
+    steps:()=>[[document.getElementById('syndrome-name').closest('.field'),document.getElementById('syndrome-goals').closest('.field'),synIconGrid.closest('.field')],[document.getElementById('syn-track-grid').closest('.field')]],
     total:()=>2,
     check:()=>true,
     close:closeSyndromeModal
@@ -7188,14 +7672,15 @@
   document.getElementById('confirm-syndrome-btn').addEventListener('click', () => {
     // الاسم اختياري: إذا تُرك فارغًا يبقى فارغًا (لا يُكتب اسم الرمز) ويظهر الرمز وحده
     const name = document.getElementById('syndrome-name').value.trim();
+    const goals = synGoalsField.get();
     if(!synPath.get()){ document.getElementById('syn-track-err').style.display = 'block'; return; }
     ensureSyndromes();
     const editing = synEditId && state.syndromes.find(s => s.id === synEditId);
     if(editing){
-      editing.name = name; editing.icon = synIconSelected; editing.track = synPath.get(); editing.tracks = synPath.getAll();
+      editing.name = name; editing.goals = goals; editing.icon = synIconSelected; editing.track = synPath.get(); editing.tracks = synPath.getAll();
       synEditId = null; render(); closeSyndromeModal(); saveState(); return;
     }
-    state.syndromes.push({ id: 'syn' + Date.now() + '_' + (taskCounter++), name, icon: synIconSelected, track: synPath.get(), tracks: synPath.getAll(), logs: {}, createdTs: Date.now() });
+    state.syndromes.push({ id: 'syn' + Date.now() + '_' + (taskCounter++), name, goals, icon: synIconSelected, track: synPath.get(), tracks: synPath.getAll(), logs: {}, createdTs: Date.now() });
     render();
     closeSyndromeModal();
     saveState();
@@ -7270,7 +7755,11 @@
     document.getElementById('syn-entry-day').textContent = SYN_DAY_NAMES[date.getDay()] + ' · ' + date.toLocaleDateString('ar', {day:'numeric', month:'long'});
     document.getElementById('syn-desire-err').style.display = 'none';
     document.getElementById('syn-result-err').style.display = 'none';
-    document.getElementById('syn-desire-err').textContent = 'اختر مدى الرغبة أو النتيجة (زلّة / تجاوز).';
+    document.getElementById('syn-desire-err').textContent = 'اختر مدى الرغبة أو النتيجة (زلّة / تجاوز) أو اكتب ملاحظة.';
+    const gEl = document.getElementById('syn-entry-goal');
+    gEl.innerHTML = goalBoxHtml(syn.goals, synGoalCount(syn), 'أيام التجاوز');
+    gEl.style.display = (syn.goals || []).length ? '' : 'none';
+    document.getElementById('syn-entry-note').value = synDayOf(syn, key).note || '';
     renderSynEntryList();
     paintSynEntry();
     synEntryOverlay.classList.add('show');
@@ -7300,8 +7789,11 @@
     if(!syn) return closeSynEntry();
     const day = synDayOf(syn, synEntry.key);
     const addDesire = synEntry.desire && day.desire === null;
-    if(!addDesire && !synEntry.result){ document.getElementById('syn-desire-err').style.display = 'block'; return; }
+    const newNote = document.getElementById('syn-entry-note').value.trim();
+    const noteChanged = newNote !== (day.note || '');
+    if(!addDesire && !synEntry.result && !noteChanged){ document.getElementById('syn-desire-err').style.display = 'block'; return; }
     if(!syn.logs[synEntry.key]) syn.logs[synEntry.key] = day;
+    day.note = newNote;
     if(addDesire) day.desire = synEntry.desire;
     if(synEntry.result){
       const ev = { slip: synEntry.result === 'slip', ts: Date.now() };
@@ -7337,6 +7829,7 @@
       if(!ev.slip) showCelebration('تجاوز!', tkName, xpShown);
       return;
     }
+    if(day.desire === null && !day.events.length && !day.note) delete syn.logs[synEntry.key];
     closeSynEntry();
     render();
     saveState();
@@ -7364,7 +7857,7 @@
     }
     else if(e.target.closest('[data-syn-desire-del]')) day.desire = null;
     else return;
-    if(day.desire === null && !day.events.length) delete syn.logs[synEntry.key];
+    if(day.desire === null && !day.events.length && !day.note) delete syn.logs[synEntry.key];
     renderSynEntryList();
     paintSynEntry();
     render();
