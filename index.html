@@ -657,6 +657,29 @@
   .log-item .meta .xp{font-family:'Tajawal'; font-weight:800; color:var(--accent-ink); font-size:13.5px;}
   .log-item .meta .time{color:var(--muted); font-size:10px; margin-top:2px;}
 
+  .log-item{flex-wrap:wrap;}
+  .log-item .left{flex:1 1 0;}
+  .log-actions{display:flex; gap:6px; justify-content:flex-end; margin-top:6px;}
+  .log-btn{min-width:34px; height:34px; padding:0 7px; display:inline-flex; align-items:center; justify-content:center; gap:3px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font:800 12px 'Tajawal'; cursor:pointer;}
+  .log-btn svg{width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .log-btn.rated{color:var(--accent-ink); border-color:rgba(var(--accent-rgb),.45);}
+  .rate-overlay{position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:20px; background:rgba(var(--scrim-rgb),.75);}
+  .rate-overlay[hidden]{display:none;}
+  .rate-box{width:min(340px,100%); max-height:100%; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; text-align:center; color:var(--text);}
+  .rate-box h3{margin:0 0 4px; font-size:16px;}
+  .rate-name{color:var(--muted); font-size:13px; overflow-wrap:anywhere;}
+  .rate-big{width:200px; max-width:100%; margin:12px auto 4px; display:block;}
+  .rate-big polygon{fill:var(--surf-3); stroke:var(--panel); stroke-width:3; stroke-linejoin:round; cursor:pointer; transition:fill .25s;}
+  :root[data-theme="light"] .rate-big polygon{fill:rgba(0,0,0,.12);}
+  .rate-big polygon.on, :root[data-theme="light"] .rate-big polygon.on{fill:var(--accent);}
+  .rate-label{min-height:22px; font-weight:800; font-size:14px; color:var(--accent-ink);}
+  .rate-row{display:flex; justify-content:center; gap:6px; margin:12px 0;}
+  .rate-row .log-btn{width:42px; height:42px; font-size:20px;}
+  .rate-done{width:100%; padding:11px; border:0; border-radius:12px; background:var(--accent); color:var(--on-accent); font:800 14px 'Tajawal'; cursor:pointer;}
+  .log-btn svg{flex-shrink:0; display:block;}
+  .log-score{display:block; height:17px; line-height:17px; font-size:15px; font-variant-numeric:lining-nums tabular-nums; unicode-bidi:isolate;}
+  .log-msg{flex-basis:100%; text-align:left; font-size:12px; color:var(--muted);}
+
   /* modal */
   .modal-overlay{
     display:none; position:fixed; inset:0; background:rgba(var(--scrim-rgb),0.72); backdrop-filter:blur(4px);
@@ -1620,6 +1643,42 @@
   .plan-time-tag{font-weight:800; color:var(--accent-ink); direction:ltr; unicode-bidi:isolate; display:inline-block; font-size:13px;}
   /* توحيد المسافة بين شريط البروفايل وأول خانة في كل الصفحات */
   #task-boxes-nav-panel, #daily-progress-panel, #progress-sections-panel{margin-top:0;}
+  .rank-col{display:flex;flex-direction:column;gap:16px;min-width:0;}
+  .rank-col > .panel{margin:0;}
+  /* اختبار HALT */
+  .halt-sub{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 12px;}
+  .halt-row{padding:10px 0;border-top:1px solid var(--line);}
+  .halt-row:first-of-type{border-top:none;padding-top:2px;}
+  .halt-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+  .halt-letter{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-family:'Tajawal';font-weight:800;font-size:13px;color:var(--accent-ink);border:1px solid var(--accent);background:rgba(var(--accent-rgb),.12);flex-shrink:0;}
+  .halt-name{font-weight:800;font-size:14px;}
+  .halt-q{font-size:11.5px;color:var(--muted);}
+  .halt-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+  .halt-v{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:10px;border:1px solid var(--line);background:rgba(var(--ov-rgb),0.04);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s, background .15s;}
+  .halt-v b{font-family:'Tajawal';font-size:15px;line-height:1;}
+  .halt-ic{display:flex;line-height:0;}
+  .halt-ic svg,.halt-tile .halt-score svg{width:22px;height:22px;display:block;}
+  .halt-tile .halt-score{display:flex;justify-content:center;}
+  .halt-v span{font-size:9.5px;color:var(--muted);}
+  .halt-v.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18);color:var(--accent-ink);}
+  .halt-v.on span{color:inherit;}
+  .halt-result{margin-top:12px;padding:10px 12px;border:1px dashed rgba(var(--accent-rgb),.45);border-radius:12px;font-size:12.5px;line-height:1.8;}
+  .halt-result .hr-title{font-weight:800;color:var(--accent-ink);margin-bottom:4px;}
+  .halt-result.warn{border-color:var(--accent-2);}
+  .halt-result.warn .hr-title{color:var(--accent-2-ink);}
+  .halt-result ul{margin:4px 0 0;padding:0 18px 0 0;}
+  .halt-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .halt-tile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--ov-rgb),0.04);color:var(--text);font:inherit;cursor:pointer;text-align:right;transition:border-color .15s, background .15s;}
+  .halt-tile:hover{border-color:rgba(var(--accent-rgb),.5);}
+  .halt-tile .halt-name{flex:1;min-width:0;}
+  .halt-tile .halt-score{font-family:'Tajawal';font-weight:800;font-size:22px;line-height:1;min-width:26px;text-align:center;color:var(--muted);}
+  .halt-tile.rated{border-color:var(--accent);background:rgba(var(--accent-rgb),.12);}
+  .halt-tile.rated .halt-score{color:var(--accent-ink);}
+  .halt-total{margin-top:10px;font-size:12px;color:var(--muted);text-align:center;}
+  #halt-modal-scale{margin:4px 0 12px;}
+  .halt-actions{display:flex;gap:8px;margin-top:12px;}
+  .halt-actions .btn{flex:1;}
+  .halt-last{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.7;}
   .figure-col{display:flex;flex-direction:column;gap:16px;min-width:0;}
   .figure-col > .panel{margin:0;}
   .figure-col > .panel:last-child{flex:1;}
@@ -1723,6 +1782,7 @@
 
   <div id="dashboard-view">
   <div class="grid" id="profile-section">
+    <div class="rank-col">
     <!-- ranks -->
     <div class="panel">
       <div class="corner tl"></div><div class="corner br"></div>
@@ -1732,6 +1792,15 @@
         </button>
       </div>
       <div class="rail" id="rank-rail"></div>
+    </div>
+
+    <!-- HALT -->
+    <div class="panel" id="halt-panel">
+      <div class="corner tl"></div><div class="corner br"></div>
+      <div class="panel-title"><span class="bar"></span> اختبار HALT</div>
+      <p class="halt-sub">قبل أي قرار أو إغراء، اسأل نفسك: هل أنا جائع؟ غاضب؟ وحيد؟ متعب؟ اضغط على كل معيار لتقييمه من 1 إلى 5.</p>
+      <div id="halt-body"></div>
+    </div>
     </div>
 
     <!-- chart + figure column -->
@@ -2663,6 +2732,19 @@
   </div>
 </div>
 
+<!-- ================= HALT RATING ================= -->
+<div class="modal-overlay" id="halt-overlay">
+  <div class="modal">
+    <h2 id="halt-modal-title"></h2>
+    <p class="sub" id="halt-modal-q"></p>
+    <div class="halt-scale" id="halt-modal-scale" role="radiogroup"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="halt-confirm-btn" type="button">تأكيد</button>
+      <button class="btn btn-ghost" id="halt-clear-btn" type="button">مسح التقييم</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= ADD / EDIT TRACKER ================= -->
 <div class="modal-overlay" id="tracker-overlay">
   <div class="modal">
@@ -2927,6 +3009,13 @@
         <div>
           <div class="u-title">هدف وملاحظات.</div>
           <div class="u-desc">صار للمتلازمة وللمتابعة أهداف صغيرة (3 أيام، 7 أيام، 30 يومًا... أو أي عدد) تضيفها عند الإضافة أو التعديل، وتقدّمك نحوها يُحسب تلقائيًا ويظهر في نافذة تسجيل اليوم وتحت اسم العمود. وفي نافذة تسجيل يوم المتلازمة حقل ملاحظات.</div>
+        </div>
+      </li>
+      <li>
+        <span class="u-num">10</span>
+        <div>
+          <div class="u-title">اختبار HALT.</div>
+          <div class="u-desc">قسم جديد تحت سلّم الرتب في الصفحة الرئيسية: أربعة أزرار (الجوع والغضب والوحدة والتعب)، كل زر يفتح نافذة تقييم من 1 إلى 5، ويظهر على الزر التقييم فقط. ويبقى تقييمك محفوظًا.</div>
         </div>
       </li>
     </ul>
@@ -5687,6 +5776,68 @@
     state.taskLog = state.taskLog.filter(t => t.id !== id && t.splitOf !== id);
   }
 
+  // ---------- أزرار السجل: تقييم الأداء + إلغاء الإنجاز ----------
+  const LOG_GAUGE = '<svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.5"/></svg>';
+  const LOG_UNDO = '<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/></svg>';
+  function logUndoable(item){
+    return (state.pending || []).find(t => t.id === item.id && t.done && (t.box !== 'plan' || (t.subtasks || []).length));
+  }
+  function logActionsHtml(item){
+    const r = item.rating || 0, task = logUndoable(item);
+    const undoLabel = task && task.box === 'plan' ? 'إرجاع المهام الفرعية' : 'إلغاء الإنجاز';
+    return `<div class="log-actions">
+      <button type="button" class="log-btn${r ? ' rated' : ''}" data-rate-open data-id="${item.id}" aria-label="تقييم الأداء" title="تقييم الأداء">${LOG_GAUGE}${r ? `<span class="log-score" dir="ltr">${r}/5</span>` : ''}</button>
+      ${task ? `<button type="button" class="log-btn" data-undo-log="${item.id}" aria-label="${undoLabel}" title="${undoLabel}">${LOG_UNDO}</button>` : ''}
+    </div>`;
+  }
+  // واجهة التقييم: كل درجة تضيف ضلعًا من أضلاع النجمة الخمسة
+  const RATE_LABELS = ['اضغط على درجة', 'ضعيف', 'مقبول', 'جيد', 'جيد جدًا', 'ممتاز — اكتملت النجمة'];
+  let rateId = null, rateOverlay = null;
+  function rateParts(){
+    const pt = (deg, r) => { const a = deg * Math.PI / 180; return `${(100 + r * Math.sin(a)).toFixed(1)},${(100 - r * Math.cos(a)).toFixed(1)}`; };
+    return [0,1,2,3,4].map(i => `<polygon data-rate="${i+1}" points="100,100 ${pt(i*72-36,40)} ${pt(i*72,95)} ${pt(i*72+36,40)}"/>`).join('');
+  }
+  function paintRate(){
+    const entry = state.taskLog.find(t => String(t.id) === rateId);
+    const v = (entry && entry.rating) || 0;
+    rateOverlay.querySelectorAll('polygon').forEach(el => el.classList.toggle('on', Number(el.dataset.rate) <= v));
+    rateOverlay.querySelectorAll('.rate-row button').forEach(el => { el.classList.toggle('rated', Number(el.dataset.rate) === v); el.setAttribute('aria-pressed', Number(el.dataset.rate) === v); });
+    rateOverlay.querySelector('.rate-label').textContent = RATE_LABELS[v];
+    rateOverlay.querySelector('.rate-name').textContent = entry ? entry.name : '';
+  }
+  function openRate(id){
+    if(!rateOverlay){
+      rateOverlay = document.createElement('div');
+      rateOverlay.className = 'rate-overlay';
+      rateOverlay.innerHTML = `<div class="rate-box" role="dialog" aria-modal="true" aria-label="تقييم الأداء"><h3>تقييم الأداء</h3><div class="rate-name"></div><svg class="rate-big" viewBox="0 0 200 190">${rateParts()}</svg><div class="rate-label" aria-live="polite"></div><div class="rate-row" dir="ltr">${[1,2,3,4,5].map(n => `<button type="button" class="log-btn" data-rate="${n}">${n}</button>`).join('')}</div><button type="button" class="rate-done">تم</button></div>`;
+      document.body.appendChild(rateOverlay);
+      rateOverlay.addEventListener('click', async e => {
+        if(e.target === rateOverlay || e.target.closest('.rate-done')){ rateOverlay.hidden = true; return; }
+        const part = e.target.closest('[data-rate]');
+        const entry = state.taskLog.find(t => String(t.id) === rateId);
+        if(!part || !entry) return;
+        const n = Number(part.dataset.rate);
+        const value = entry.rating === n ? 0 : n; // الضغط على نفس الدرجة يمسحها
+        [...state.taskLog, ...(state.tasks || [])].forEach(t => { if(t.id === entry.id) t.rating = value; });
+        paintRate();
+        render();
+        if(taskHistoryOverlay.classList.contains('show')) renderTaskHistory();
+        await saveState();
+      });
+      document.addEventListener('keydown', e => { if(e.key === 'Escape') rateOverlay.hidden = true; });
+    }
+    rateId = id;
+    rateOverlay.hidden = false;
+    paintRate();
+  }
+
+  function logMessage(btn, text){
+    const row = btn.closest('.log-item');
+    let m = row.querySelector('.log-msg');
+    if(!m){ m = document.createElement('div'); m.className = 'log-msg'; row.appendChild(m); }
+    m.textContent = text;
+  }
+
   function renderLifeRadar(){
     const svg=document.getElementById('life-radar-svg');
     const wrap=document.getElementById('life-radar');
@@ -5982,7 +6133,7 @@
     const logEl = document.getElementById('log-list');
     const penalties = state.penalties || [];
     const combined = [
-      ...state.taskLog.map(t => ({ type:'task', ts:t.ts, name:t.name, sub:(t.trackName ? t.trackName + ' · ' : '') + (t.desc || t.diffName), amount:t.xp, special: t.diffKey === 'pivot' })),
+      ...state.taskLog.map(t => ({ type:'task', entry:t, ts:t.ts, name:t.name, sub:(t.trackName ? t.trackName + ' · ' : '') + (t.desc || t.diffName), amount:t.xp, special: t.diffKey === 'pivot' })),
       ...penalties.map(p => ({ type:'penalty', ts:p.ts, name:p.name, sub:(p.restored ? 'تم استرجاع الخصم' : (p.reason || 'عقوبة')), amount:(p.deductedAmount ?? p.amount), special:false, restored:!!p.restored })),
     ].sort((a,b) => b.ts - a.ts).slice(0,10);
 
@@ -6008,6 +6159,7 @@
           <div class="meta">
             <div class="xp" style="${isPenalty ? (item.restored ? 'color:var(--accent-ink)' : 'color:var(--warn)') : ''}">${isPenalty ? (item.restored ? '+' : '−') : '+'}${item.amount} XP${isPenalty && item.restored ? ' مسترجع' : ''}</div>
             <div class="time">${timeStr}</div>
+            ${isPenalty ? '' : logActionsHtml(item.entry)}
           </div>
         </div>`;
       }).join('');
@@ -6100,7 +6252,7 @@
           <div class="diff-chip" style="color:${chipColor}; border:1px solid ${chipBorder};">${chip}</div>
           <div class="info"><div class="t">${escapeHtml(item.name)}</div><div class="d">${escapeHtml((item.trackName ? item.trackName + ' · ' : '') + (item.desc || item.diffName || ''))}</div></div>
         </div>
-        <div class="meta">${(state.pending || []).some(t => t.id === item.id && t.done && (t.box !== 'plan' || (t.subtasks || []).length)) ? `<button type="button" class="habit-mini-btn" data-undo-log="${item.id}">${(state.pending || []).some(t => t.id === item.id && t.box === 'plan') ? 'إرجاع المهام الفرعية' : 'إلغاء الإنجاز'}</button>` : `<div class="xp" style="${item.xp < 0 ? 'color:var(--warn)' : ''}">${item.xp >= 0 ? '+' : '−'}${Math.abs(item.xp)} XP</div>`}<div class="time">${timeStr}</div></div>
+        <div class="meta"><div class="xp" style="${item.xp < 0 ? 'color:var(--warn)' : ''}">${item.xp >= 0 ? '+' : '−'}${Math.abs(item.xp)} XP</div><div class="time">${timeStr}</div>${logActionsHtml(item)}</div>
       </div>`;
     }).join('');
   }
@@ -6108,17 +6260,19 @@
     renderTaskHistory();
     taskHistoryOverlay.classList.add('show');
   });
-  taskHistoryList.addEventListener('click', async e => {
+  async function onLogClick(e){
+    const rateBtn = e.target.closest('[data-rate-open]');
+    if(rateBtn){ openRate(rateBtn.dataset.id); return; }
     const btn = e.target.closest('[data-undo-log]');
     if(!btn) return;
     const task = (state.pending || []).find(t => t.id === btn.dataset.undoLog && t.done);
     if(!task) return;
     if(task.box === 'exec' && state.pending.filter(t => t.box === 'exec' && !t.done).length >= EXEC_MAX){
-      btn.textContent = 'الخانات الثلاث ممتلئة';
+      logMessage(btn, 'الخانات الثلاث ممتلئة');
       return;
     }
     if(task.box === 'plan'){
-      if(state.pending.filter(t => (!t.box || t.box === 'exec') && !t.done && t.box === 'exec').length >= EXEC_MAX){ btn.textContent = 'الخانة التنفيذية ممتلئة'; return; }
+      if(state.pending.filter(t => (!t.box || t.box === 'exec') && !t.done && t.box === 'exec').length >= EXEC_MAX){ logMessage(btn, 'الخانة التنفيذية ممتلئة'); return; }
       await undoPendingTask(task.id);
       task.box = 'exec'; delete task.planFrom; delete task.planTo; delete task.planDay;
       await saveState(); render(); renderTaskHistory();
@@ -6126,13 +6280,15 @@
     }
     if(task.box === 'project' && task.lastTask){
       const f = taskStep(task);
-      if(f && f.p.steps[f.index + 1]?.done){ btn.textContent = 'ألغِ الخطوة التالية أولًا'; return; }
+      if(f && f.p.steps[f.index + 1]?.done){ logMessage(btn, 'ألغِ الخطوة التالية أولًا'); return; }
     }
     await undoPendingTask(task.id);
     render();
     renderTaskHistory();
     await saveState();
-  });
+  }
+  taskHistoryList.addEventListener('click', onLogClick);
+  document.getElementById('log-list').addEventListener('click', onLogClick);
   document.getElementById('close-task-history-btn').addEventListener('click', () => taskHistoryOverlay.classList.remove('show'));
   taskHistoryOverlay.addEventListener('click', (e) => { if(e.target === taskHistoryOverlay) taskHistoryOverlay.classList.remove('show'); });
 
@@ -6254,6 +6410,7 @@
     document.getElementById('qn-syndromes-count').textContent = `${state.syndromes.length} متلازمة`;
 
     // متابعات
+    renderHalt();
     renderTrackers();
     document.getElementById('qn-trackers-count').textContent = `${state.trackers.length} عادة`;
 
@@ -7385,6 +7542,75 @@
       return;
     }
 
+  });
+
+// ---------- اختبار HALT ----------
+  const HALT_GLYPHS = Object.fromEntries(Object.entries({
+    h:'M9 8v10M17 8v10M9 13h8', a:'M8 18l5-10 5 10M10 14.5h6', l:'M9.5 8v10h7', t:'M8 8h10M13 8v10'
+  }).map(([k,d]) => [k, `<svg viewBox="0 0 26 26" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`]));
+  const HALT_ITEMS = [
+    { k:'h', letter:'H', name:'الجوع', q:'هل أنا جائع؟', tip:'كل وجبة متوازنة أو وجبة خفيفة قبل أي قرار مهم.' },
+    { k:'a', letter:'A', name:'الغضب', q:'هل أنا غاضب؟', tip:'خذ نفسًا عميقًا وابتعد دقائق، وأجّل الرد والقرارات حتى تهدأ.' },
+    { k:'l', letter:'L', name:'الوحدة', q:'هل أشعر بالوحدة؟', tip:'تواصل مع شخص تثق به — رسالة أو مكالمة قصيرة تكفي.' },
+    { k:'t', letter:'T', name:'التعب', q:'هل أنا متعب؟', tip:'ارتح أو نم قليلًا، وخفّف المهام الثقيلة الآن.' }
+  ];
+  const HALT_LEVELS = ['لا شيء','خفيف','متوسط','قوي','شديد'];
+  // شعار بسيط: أربعة أعمدة متصاعدة — «لا شيء» تمتلئ الأربعة، وكل درجة أعلى تنقص عمودًا، و«شديد» بلا أي عمود
+  function haltSvg(n){
+    const filled = 5 - n;
+    const bars = [0,1,2,3].map(i => { const h = 5 + i * 4, x = 5 + i * 4.7; return `<path d="M${x} 20 V${20 - h}" stroke-width="2.8" opacity="${i < filled ? 1 : 0.22}"/>`; }).join('');
+    return `<svg class="syn-dsym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">${bars}</svg>`;
+  }
+  let haltSel = { h:0, a:0, l:0, t:0 }, haltLoaded = false;
+  function haltPersist(){ ensureHalt(); state.halt.cur = { ...haltSel }; saveState(); }
+  function ensureHalt(){
+    if(!state) return;
+    if(!state.halt || typeof state.halt !== 'object') state.halt = {};
+    delete state.halt.log;
+    const c = state.halt.cur || {};
+    state.halt.cur = {};
+    ['h','a','l','t'].forEach(k => { const n = Math.floor(Number(c[k])); state.halt.cur[k] = n >= 1 && n <= 5 ? n : 0; });
+    if(!haltLoaded){ haltLoaded = true; haltSel = { ...state.halt.cur }; }
+  }
+  function renderHalt(){
+    const el = document.getElementById('halt-body');
+    if(!el || !state) return;
+    ensureHalt();
+    const tiles = HALT_ITEMS.map(it => `
+      <button type="button" class="halt-tile ${haltSel[it.k] ? 'rated' : ''}" data-halt-open="${it.k}" aria-label="تقييم ${it.name}">
+        <span class="halt-letter" role="img" aria-label="${it.letter}">${HALT_GLYPHS[it.k]}</span>
+        <span class="halt-name">${it.name}</span>
+        <span class="halt-score">${haltSel[it.k] ? haltSvg(haltSel[it.k]) : '—'}</span>
+      </button>`).join('');
+    const rated = HALT_ITEMS.filter(it => haltSel[it.k]), all = rated.length === 4;
+    const total = rated.reduce((a, it) => a + haltSel[it.k], 0);
+    el.innerHTML = `<div class="halt-tiles">${tiles}</div>`;
+  }
+  // نافذة تقييم معيار واحد
+  const haltOverlay = document.getElementById('halt-overlay');
+  let haltOpenKey = null, haltPick = 0;
+  function paintHaltModal(){
+    document.getElementById('halt-modal-scale').innerHTML = [1,2,3,4,5].map(v => `<button type="button" class="halt-v lv${v} ${haltPick === v ? 'on' : ''}" role="radio" aria-checked="${haltPick === v}" data-halt-pick="${v}"><i class="halt-ic">${haltSvg(v)}</i><span>${HALT_LEVELS[v-1]}</span></button>`).join('');
+  }
+  function openHaltModal(k){
+    const it = HALT_ITEMS.find(x => x.k === k); if(!it) return;
+    haltOpenKey = k; haltPick = haltSel[k] || 0;
+    document.getElementById('halt-modal-title').textContent = `${it.letter} — ${it.name}`;
+    document.getElementById('halt-modal-q').textContent = it.q + ' قيّم من 1 (لا شيء) إلى 5 (شديد).';
+    paintHaltModal();
+    haltOverlay.classList.add('show');
+  }
+  function closeHaltModal(){ haltOverlay.classList.remove('show'); haltOpenKey = null; }
+  haltOverlay.addEventListener('click', (e) => {
+    if(e.target === haltOverlay){ closeHaltModal(); return; }
+    const pk = e.target.closest('[data-halt-pick]');
+    if(pk){ const n = Number(pk.dataset.haltPick); haltPick = haltPick === n ? 0 : n; paintHaltModal(); }
+  });
+  document.getElementById('halt-confirm-btn').addEventListener('click', () => { haltSel[haltOpenKey] = haltPick; closeHaltModal(); renderHalt(); haltPersist(); });
+  document.getElementById('halt-clear-btn').addEventListener('click', () => { haltSel[haltOpenKey] = 0; closeHaltModal(); renderHalt(); haltPersist(); });
+  document.getElementById('halt-body').addEventListener('click', (e) => {
+    const o = e.target.closest('[data-halt-open]');
+    if(o){ openHaltModal(o.dataset.haltOpen); return; }
   });
 
 // ---------- متابعات ----------
